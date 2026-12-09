@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-10-24",
+  "description": "Carbon 공식 Foundations HTML 원문의 URL, 수집일과 파일 해시. 응답을 수정하지 않고 저장했다.",
+  "pages": [
+    {
+      "translation": "foundations/2x-grid/code.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/code",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/code",
+      "file": "foundations/2x-grid/code.html",
+      "bytes": 202309,
+      "sha256": "2ce04d063b476c774370e5385d27d70bbab87a4aa80ae0db116b01e2469a92bc"
+    },
+    {
+      "translation": "foundations/2x-grid/guidelines.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/guidelines",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/guidelines",
+      "file": "foundations/2x-grid/guidelines.html",
+      "bytes": 405660,
+      "sha256": "bc864d8fc1783965899e127f9e54dd0e18d9364462fe8ef1c08f46e282802918"
+    },
+    {
+      "translation": "foundations/2x-grid/overview.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview",
+      "file": "foundations/2x-grid/overview.html",
+      "bytes": 314750,
+      "sha256": "bda4dcbc7fd0a72d74b463d8f8f71799d53cd86b86380983e2faf04edf24bd87"
+    },
+    {
+      "translation": "foundations/accessibility/color.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/accessibility/color",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/accessibility/color",
+      "file": "foundations/accessibility/color.html",
+      "bytes": 187359,
+      "sha256": "619009881f26ecb14d8f59948a8bd4c98199651f1ec1b33c74e339f8401cb30d"
+    },
+    {
+      "translation": "foundations/accessibility/developers.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/accessibility/developers",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/accessibility/developers",
+      "file": "foundations/accessibility/developers.html",
+      "bytes": 224924,
+      "sha256": "cafc45625ce901921dc8d6804219cd222c9bb2ec1628045eb8bf1bd52abc467c"
+    },
+    {
+      "translation": "foundations/accessibility/keyboard.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/accessibility/keyboard",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/accessibility/keyboard",
+      "file": "foundations/accessibility/keyboard.html",
+      "bytes": 173097,
+      "sha256": "f2d4c2ba7fa71cf2341fc90a3b65608ab7a4df191aab51fc4a9e0f035bfeffd4"
+    },
+    {
+      "translation": "foundations/accessibility/overview.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/accessibility/overview",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/accessibility/overview",
+      "file": "foundations/accessibility/overview.html",
+      "bytes": 250932,
+      "sha256": "3e2817f46aef9f73487ed871d5ecd8bc4553c0c035e04167b1a2255c4583c18d"
+    },
+    {
+      "translation": "foundations/carbon-for-ai/README.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/carbon-for-ai",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/carbon-for-ai",
+      "file": "foundations/carbon-for-ai/README.html",
+      "bytes": 331667,
+      "sha256": "6322ee326c85438fbd80900e755871b56526c2cbf78c3c089dd592755b57b5f8"
+    },
+    {
+      "translation": "foundations/color/code.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/color/code",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/color/code",
+      "file": "foundations/color/code.html",
+      "bytes": 183205,
+      "sha256": "563e933a6f69e2e8f03f18fc7578a4d4afd813a551cd8e4302200bcf769183c5"
+    },
+    {
+      "translation": "foundations/color/guidelines.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/color/guidelines",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/color/guidelines",
+      "file": "foundations/color/guidelines.html",
+      "bytes": 355199,
+      "sha256": "3ac79133ef245651dd0460f10e842284e43b626085900b8a1756541a54258352"
+    },
+    {
+      "translation": "foundations/color/overview.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/color/overview",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/color/overview",
+      "file": "foundations/color/overview.html",
+      "bytes": 398886,
+      "sha256": "5b87cdf2c41a90086a56a73eafb407ee7c86f2e3bd26f39b161f2b757737c7a7"
+    },
+    {
+      "translation": "foundations/color/tokens.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/color/tokens",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/color/tokens",
+      "file": "foundations/color/tokens.html",
+      "bytes": 553330,
+      "sha256": "5bb8e3a76f85aa2809c5ee8b1aaa7236eebe2607c7504ec2a9cee9474ba48200"
+    },
+    {
+      "translation": "foundations/content/README.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/content",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/content",
+      "file": "foundations/content/README.html",
+      "bytes": 189945,
+      "sha256": "0b9d65045785e1ec85b16fd311c573dbf321e54b4c6287da0294970dcc4872af"
+    },
+    {
+      "translation": "foundations/icons/code.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/icons/code",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/icons/code",
+      "file": "foundations/icons/code.html",
+      "bytes": 199318,
+      "sha256": "e3d6a8682f01bfa8c5df4031940d607211cf2ecbbdbb003a0375a9ad7f950457"
+    },
+    {
+      "translation": "foundations/icons/guidelines.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/icons/guidelines",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/icons/guidelines",
+      "file": "foundations/icons/guidelines.html",
+      "bytes": 196896,
+      "sha256": "73962da52eca916a2bbced5aa310fa2881776bed1a597de6e972b9a55420545a"
+    },
+    {
+      "translation": "foundations/motion/choreography.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/motion/choreography",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/motion/choreography",
+      "file": "foundations/motion/choreography.html",
+      "bytes": 189303,
+      "sha256": "5eea66b9de770983e4aa076c5028e24b8e5f8588809e5eecdb5d835197213ffd"
+    },
+    {
+      "translation": "foundations/motion/code.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/motion/code",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/motion/code",
+      "file": "foundations/motion/code.html",
+      "bytes": 192694,
+      "sha256": "f25327697bbeb31749397e206b3d3f0d616f5fd45045f239e0d3921daf484fc7"
+    },
+    {
+      "translation": "foundations/motion/overview.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview",
+      "file": "foundations/motion/overview.html",
+      "bytes": 268731,
+      "sha256": "546f1f64bca181882096996ae91a663417f8156efbc307fa103d7b7a7b7986fb"
+    },
+    {
+      "translation": "foundations/pictograms/code.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/pictograms/code",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/pictograms/code",
+      "file": "foundations/pictograms/code.html",
+      "bytes": 191213,
+      "sha256": "b484fd0365cedab7abe5b03f00ec5d948eb46215a6ecf07308a9e9cb5bf46999"
+    },
+    {
+      "translation": "foundations/pictograms/guidelines.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/pictograms/guidelines",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/pictograms/guidelines",
+      "file": "foundations/pictograms/guidelines.html",
+      "bytes": 290297,
+      "sha256": "3171f15a16f59434f972be15005a85c823b224506452426b9c10064dbe9f9034"
+    },
+    {
+      "translation": "foundations/spacing/code.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/spacing/code",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/spacing/code",
+      "file": "foundations/spacing/code.html",
+      "bytes": 201716,
+      "sha256": "d13d0d04a40967c959402eeffa6d3f99d6af505a60c36ac44760fe2d61304d0c"
+    },
+    {
+      "translation": "foundations/spacing/overview.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview",
+      "file": "foundations/spacing/overview.html",
+      "bytes": 245521,
+      "sha256": "b3ef033a57932c474b31f59dffae9fb45433f5a506980258eb9477282451d54b"
+    },
+    {
+      "translation": "foundations/themes/code.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/themes/code",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/themes/code",
+      "file": "foundations/themes/code.html",
+      "bytes": 188966,
+      "sha256": "5361aa918dba520b61f688e58d6d33d1453ba6949eec8496f84dfde590a17813"
+    },
+    {
+      "translation": "foundations/themes/overview.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/themes/overview",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/themes/overview",
+      "file": "foundations/themes/overview.html",
+      "bytes": 221797,
+      "sha256": "f416a4657dc278c7dab3ed792543798c6e475c85eb384d5feb4e98130db17cc6"
+    },
+    {
+      "translation": "foundations/typography/code.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/typography/code",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/typography/code",
+      "file": "foundations/typography/code.html",
+      "bytes": 209488,
+      "sha256": "97f99ee89d7a5e4ec309d2917e0ad37965e38468c9a0e1d25c1f8117e39c3df8"
+    },
+    {
+      "translation": "foundations/typography/overview.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview",
+      "file": "foundations/typography/overview.html",
+      "bytes": 222227,
+      "sha256": "faf4e6c8327b5327ecf498e5452be3db441e8bd7cffe3dbad3fe2d8da3279e9d"
+    },
+    {
+      "translation": "foundations/typography/style-strategies.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/typography/style-strategies",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/typography/style-strategies",
+      "file": "foundations/typography/style-strategies.html",
+      "bytes": 231585,
+      "sha256": "95b1400bfc0623cb7f68907535f782000efc6450766c18260a1535f6ab907962"
+    },
+    {
+      "translation": "foundations/typography/type-sets.md",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/typography/type-sets",
+      "responseUrl": "https://www.carbondesignsystem.com/building-blocks/foundations/typography/type-sets",
+      "file": "foundations/typography/type-sets.html",
+      "bytes": 245051,
+      "sha256": "3fde8e912c6a678dd18700a88cf65b3b68f2e9ff4c424cb67afbfdc1d81dc283"
+    }
+  ],
+  "errors": []
+}

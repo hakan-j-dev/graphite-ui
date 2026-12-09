@@ -1,0 +1,131 @@
+{
+  "repository": "carbon-design-system/carbon",
+  "commit": "571cd549545dd156e11f06fd046eb14efa6a61c3",
+  "stylesVersion": "1.118.0",
+  "checkedAt": "2026-10-24",
+  "license": "Apache-2.0",
+  "licenseFile": "licenses/Apache-2.0.txt",
+  "files": [
+    {
+      "source": "packages/react/src/components/UIShell/Header.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/Header.tsx",
+      "gitBlobSha": "c2fe3e5b34a5ab312c68e0c5e10cbabdba9fc848"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/HeaderName.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/HeaderName.tsx",
+      "gitBlobSha": "2d24d99cd28796787670870ba7a824c0074d9482"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/HeaderMenuButton.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/HeaderMenuButton.tsx",
+      "gitBlobSha": "e695c9a93332eeda214c2cd704deee5d67bb18c7"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/HeaderGlobalBar.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/HeaderGlobalBar.tsx",
+      "gitBlobSha": "565b2d3241ab7429a4b075f32f0bb5ace4788971"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/HeaderGlobalAction.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/HeaderGlobalAction.tsx",
+      "gitBlobSha": "a70473dc042bd5c9c689b3aea26672efa19a2848"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/HeaderPanel.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/HeaderPanel.tsx",
+      "gitBlobSha": "267497111dcfcfca22472699d88e3e208f920b92"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/HeaderContainer.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/HeaderContainer.tsx",
+      "gitBlobSha": "a8c8b1d7828efabfef41d7d4076b5272153da733"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/SideNav.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/SideNav.tsx",
+      "gitBlobSha": "ad218bff136ebab78ca9c223f275312b1df778ef"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/SideNavLink.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/SideNavLink.tsx",
+      "gitBlobSha": "19241d01d396f568c8deeac812504d891d56439a"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/SideNavMenuItem.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/SideNavMenuItem.tsx",
+      "gitBlobSha": "d27b4a7f63100d3d7d12dedcb101eb2de4c74cc3"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/SideNavDivider.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/SideNavDivider.tsx",
+      "gitBlobSha": "1bc4e64d2d982827dd5506891dd4871bfbc9b213"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/SideNavItems.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/SideNavItems.tsx",
+      "gitBlobSha": "301a3a2b6022ebab45091b1cd77672e388e9c0f4"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/SideNavItem.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/SideNavItem.tsx",
+      "gitBlobSha": "e96c9ee4d95f46e245a68ac7668df1f5f27669a2"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/SideNavContext.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/SideNavContext.tsx",
+      "gitBlobSha": "e8e8fc11294e0a5b771b2feeb3c38725268c0cf4"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/SkipToContent.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/SkipToContent.tsx",
+      "gitBlobSha": "c6712896b0fc860180a002a08751ed7f6ef1ce31"
+    },
+    {
+      "source": "packages/react/src/components/Button/Button.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/Button/Button.tsx",
+      "gitBlobSha": "f872beaa504b3763ae3784054db4fd83de99d94a"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/UIShell.SideNav.stories.js",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/UIShell.SideNav.stories.js",
+      "gitBlobSha": "fa1d4db94ddd99c3eb26545636e08c466766cc88"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/Content.ts",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/Content.ts",
+      "gitBlobSha": "ba133cece7a1e6fb98f4b3d8b37cf36ef3ec7520"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/Link.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/Link.tsx",
+      "gitBlobSha": "6f88f19e4978b61393242627d0f29e7be19822e6"
+    },
+    {
+      "source": "packages/react/src/components/IconButton/index.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/IconButton/index.tsx",
+      "gitBlobSha": "0e8a0eec96fc79b93b391fc35081cb67b6ec7c97"
+    },
+    {
+      "source": "packages/react/src/components/UIShell/UIShell.HeaderBase.stories.js",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/UIShell/UIShell.HeaderBase.stories.js",
+      "gitBlobSha": "e8ae88175e9e4463554cab0189c7f1241b462e70"
+    },
+    {
+      "source": "packages/react/src/components/Tooltip/Tooltip.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/Tooltip/Tooltip.tsx",
+      "gitBlobSha": "03449afc5beadbab75e41d38a9f665d34ff388df"
+    },
+    {
+      "source": "packages/react/src/components/Popover/index.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/Popover/index.tsx",
+      "gitBlobSha": "3ddd0522e57c71df039f1d5cc20408d2dc22b7e0"
+    },
+    {
+      "source": "packages/react/src/components/Button/ButtonBase.tsx",
+      "url": "https://github.com/carbon-design-system/carbon/blob/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/react/src/components/Button/ButtonBase.tsx",
+      "gitBlobSha": "1a23bf858bf4fe78f0a5e448721719ad3065aae6"
+    }
+  ],
+  "reactVersion": "1.119.0"
+}

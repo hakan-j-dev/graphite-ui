@@ -1,0 +1,51 @@
+@import "./foundations.css";
+@import "./colors.css";
+@import "./type.css";
+
+@theme inline {
+  --font-sans: var(--font-family-sans, Arial, sans-serif);
+}
+@utility type-sans {
+  font-family: var(--font-family-sans, Arial, sans-serif);
+}
+/* 화면 구간의 별칭은 Carbon md와 lg 경계에만 연결합니다. */
+@custom-variant mobile (@media (width < 672px));
+@custom-variant tablet (@media (width >= 672px) and (width < 1056px));
+@custom-variant desktop (@media (width >= 1056px));
+
+/* 스크롤바를 겹쳐 숨는 표시가 아니라 보일 때 자리를 차지하는 16px(spacing-05) 영역으로 둔다. 주문 목록 표의 스크롤바를 모든
+   스크롤 영역에 같은 모양으로 쓰기 위한 규칙이다. 트랙은 기본으로 배경을 바꾸지 않고(--cf-scrollbar-track으로 바꾼다),
+   손잡이는 border-strong, 호버는 icon-secondary이며 spacing-02 안쪽 간격으로 가늘게 보인다. 표준 scrollbar-width와
+   scrollbar-color는 Chromium에서 이 스타일을 무시하게 하므로 쓰지 않으며, ::-webkit-scrollbar를 지원하지 않는
+   환경은 브라우저 기본 스크롤바를 유지한다. 넘치지 않을 때도 자리를 남기려면 이 규칙과 함께 overflow-*-scroll을, 넘칠 때만 보이려면 overflow-*-auto를 쓴다. */
+@utility scrollbar-explicit {
+  &::-webkit-scrollbar {
+    inline-size: var(--cds-spacing-05);
+    block-size: var(--cds-spacing-05);
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--cf-scrollbar-track, transparent);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--cds-border-strong);
+    background-clip: padding-box;
+    border: var(--cds-spacing-02) solid transparent;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--cds-icon-secondary);
+    background-clip: padding-box;
+  }
+
+  &::-webkit-scrollbar-corner {
+    background: var(--cf-scrollbar-track, transparent);
+  }
+}
+
+/* 입력 안내가 늘어날 때 포커스 테두리를 포함해 높이를 보간한다. */
+[data-height-animating] {
+  overflow: clip;
+  overflow-clip-margin: var(--cds-spacing-02);
+}

@@ -1,0 +1,5268 @@
+{
+  "source": "@carbon/react",
+  "version": "1.118.0",
+  "gitHead": "44f90d8d6b24889af06cee1422ceb37f58e40bed",
+  "stylesVersion": "1.118.0",
+  "browser": "Chromium",
+  "fixture": {
+    "width": 280
+  },
+  "cases": [
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "none",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "slug",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "both",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "generic",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": {
+          "end": 49,
+          "y": 11.5,
+          "w": 52.719,
+          "h": 18
+        },
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "generic-text",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "slug-generic",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": {
+          "end": 0,
+          "y": 2,
+          "w": 42.375,
+          "h": 36
+        },
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "empty",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "20px",
+          "end": "41px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "inline-ai",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 29.438,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 29.438,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "37.4375px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "disabled": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "readonly": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "-9px",
+            "end": "24px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "-9px",
+            "end": "24px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "fluid": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "32px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "readonly": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "inline": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": null,
+          "borderWidth": "0px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "noLabel": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "20px",
+          "end": "41px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "0px",
+            "end": "31px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "20px",
+          "end": "41px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "0px",
+            "end": "31px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {
+        "fluid": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "32px",
+          "gradient": "none",
+          "border": "rgba(0, 0, 0, 0)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {
+        "fluid": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "none",
+          "border": "rgba(0, 0, 0, 0)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {
+        "inline": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": null,
+          "borderWidth": "0px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "size": "xs"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 4.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "12px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 4.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "size": "sm"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 8.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "16px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 8.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "size": "xl"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 16.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "24px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 16.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "none",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "slug",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "both",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "generic",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": {
+          "end": 49,
+          "y": 11.5,
+          "w": 52.719,
+          "h": 18
+        },
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "generic-text",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "slug-generic",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": {
+          "end": 0,
+          "y": 2,
+          "w": 42.375,
+          "h": 36
+        },
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "empty",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "20px",
+          "end": "41px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "inline-ai",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 29.438,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 29.438,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "37.4375px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "disabled": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "readonly": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "-9px",
+            "end": "24px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "-9px",
+            "end": "24px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "fluid": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "32px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "readonly": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "inline": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": null,
+          "borderWidth": "0px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "noLabel": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "20px",
+          "end": "41px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "0px",
+            "end": "31px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "20px",
+          "end": "41px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "0px",
+            "end": "31px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {
+        "fluid": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(141, 141, 141)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "32px",
+          "gradient": "none",
+          "border": "rgba(0, 0, 0, 0)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {
+        "fluid": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "none",
+          "border": "rgba(0, 0, 0, 0)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {
+        "inline": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": null,
+          "borderWidth": "0px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "size": "xs"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 4.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "12px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 4.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "size": "sm"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 8.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "16px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 8.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "white",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "size": "xl"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(69, 137, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 16.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "24px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 16.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(198, 198, 198)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "none",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "slug",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "both",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "generic",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": {
+          "end": 49,
+          "y": 11.5,
+          "w": 52.719,
+          "h": 18
+        },
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "generic-text",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "slug-generic",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": {
+          "end": 0,
+          "y": 2,
+          "w": 42.375,
+          "h": 36
+        },
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "empty",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "20px",
+          "end": "41px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "inline-ai",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 29.438,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 29.438,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "37.4375px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "disabled": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "readonly": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "-9px",
+            "end": "24px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "-9px",
+            "end": "24px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "fluid": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "32px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "readonly": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "inline": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": null,
+          "borderWidth": "0px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "noLabel": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "20px",
+          "end": "41px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "0px",
+            "end": "31px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "20px",
+          "end": "41px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "0px",
+            "end": "31px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {
+        "fluid": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "32px",
+          "gradient": "none",
+          "border": "rgba(0, 0, 0, 0)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {
+        "fluid": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "none",
+          "border": "rgba(0, 0, 0, 0)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "revert",
+      "props": {
+        "inline": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": null,
+          "borderWidth": "0px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "size": "xs"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 4.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "12px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 4.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "size": "sm"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 8.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "16px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 8.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "ltr",
+      "mode": "ai",
+      "props": {
+        "size": "xl"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 16.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "24px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 16.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "none",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "slug",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "both",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "generic",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": {
+          "end": 49,
+          "y": 11.5,
+          "w": 52.719,
+          "h": 18
+        },
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "generic-text",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "slug-generic",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": {
+          "end": 0,
+          "y": 2,
+          "w": 42.375,
+          "h": 36
+        },
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "empty",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "20px",
+          "end": "41px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "inline-ai",
+      "props": {},
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 29.438,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 29.438,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "37.4375px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "disabled": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "readonly": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "-9px",
+            "end": "24px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "-9px",
+            "end": "24px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "fluid": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "32px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "readonly": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 48,
+            "y": 34.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "inline": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": null,
+          "borderWidth": "0px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "noLabel": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "20px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 12.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "20px",
+          "end": "41px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "0px",
+            "end": "31px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "20px",
+          "end": "41px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 41,
+            "y": 4.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "0px",
+            "end": "31px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          },
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 80,
+          "y": 12,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {
+        "fluid": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "none",
+          "border": "rgb(111, 111, 111)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "32px",
+          "gradient": "none",
+          "border": "rgba(0, 0, 0, 0)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {
+        "fluid": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "96px",
+          "gradient": "none",
+          "border": "rgba(0, 0, 0, 0)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "top": "42px",
+          "end": "48px",
+          "transform": "matrix(1, 0, 0, 1, 0, -16)",
+          "button": {
+            "end": 48,
+            "y": 26.5,
+            "w": 32,
+            "h": 32
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "32px",
+            "end": "-1px",
+            "top": "8px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": {
+          "end": 16,
+          "y": 73,
+          "w": 16,
+          "h": 16
+        }
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "revert",
+      "props": {
+        "inline": true
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "48px",
+          "gradient": "none",
+          "border": null,
+          "borderWidth": "0px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": null,
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "size": "xs"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 4.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "12px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 4.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "size": "sm"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 8.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "16px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 8.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    },
+    {
+      "theme": "g100",
+      "direction": "rtl",
+      "mode": "ai",
+      "props": {
+        "size": "xl"
+      },
+      "expected": {
+        "field": {
+          "paddingEnd": "64px",
+          "gradient": "linear-gradient(0deg, rgba(69, 137, 255, 0.16) 0%, 15%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
+          "border": "rgb(120, 169, 255)",
+          "borderWidth": "1px"
+        },
+        "wrapper": {
+          "gradient": "none",
+          "border": null
+        },
+        "ai": {
+          "box": {
+            "end": 49,
+            "y": 16.5,
+            "w": 16,
+            "h": 16
+          },
+          "top": "24px",
+          "end": "49px",
+          "transform": "matrix(1, 0, 0, 1, 0, -8)",
+          "button": {
+            "end": 49,
+            "y": 16.5,
+            "w": 16,
+            "h": 16
+          },
+          "before": null,
+          "after": {
+            "display": "block",
+            "w": "1px",
+            "h": "16px",
+            "start": "24px",
+            "end": "-9px",
+            "top": "0px",
+            "color": "rgb(82, 82, 82)"
+          }
+        },
+        "generic": null,
+        "status": null
+      }
+    }
+  ]
+}

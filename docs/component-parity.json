@@ -1,0 +1,2501 @@
+{
+  "baseline": {
+    "svelte": "0.113.1",
+    "styles": "1.118.0",
+    "date": "2026-10-28"
+  },
+  "scope": "작업 범위는 공식 Carbon Core UI 컴포넌트 41종과 필요한 하위 부품·상태·변형이다. components는 고정 Svelte 패키지 공개 export 262개의 참조 목록이며 workScope로 작업 포함·의존·제외를 구분한다. 공개 export의 verified는 고정판 검증 결과이고 공식 범주 전체 완료는 coreComponents에서 별도로 판정한다.",
+  "statuses": {
+    "pending": "공용 구현 전",
+    "needs-audit": "구현이 있으나 전체 원본 계약과 현재 검증을 대조해야 함",
+    "implemented": "전체 계약 구현, 검증 진행 중",
+    "verified": "문서에 원본 대조·브라우저 검증·검사 근거 기록"
+  },
+  "components": [
+    {
+      "name": "Accordion",
+      "source": "carbon-components-svelte/src/Accordion/Accordion.svelte",
+      "target": "src/lib/accordion/Accordion.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/accordion.md"],
+      "workScope": "core",
+      "coreComponent": "Accordion"
+    },
+    {
+      "name": "AccordionItem",
+      "source": "carbon-components-svelte/src/Accordion/AccordionItem.svelte",
+      "target": "src/lib/accordion/AccordionItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/accordion.md"],
+      "workScope": "core",
+      "coreComponent": "Accordion"
+    },
+    {
+      "name": "AccordionSkeleton",
+      "source": "carbon-components-svelte/src/Accordion/AccordionSkeleton.svelte",
+      "target": "src/lib/accordion/AccordionSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/accordion.md"],
+      "workScope": "core",
+      "coreComponent": "Accordion"
+    },
+    {
+      "name": "ActionSet",
+      "source": "carbon-components-svelte/src/ActionSet/ActionSet.svelte",
+      "target": "src/lib/button/ActionSet.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/button.md"],
+      "workScope": "core",
+      "coreComponent": "Button",
+      "requiredBy": ["Button"],
+      "scopeReason": "Button이 carbon:ActionSet 문맥의 공통 크기를 읽는 조합 계약"
+    },
+    {
+      "name": "AspectRatio",
+      "source": "carbon-components-svelte/src/AspectRatio/AspectRatio.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "BadgeIndicator",
+      "source": "carbon-components-svelte/src/BadgeIndicator/BadgeIndicator.svelte",
+      "target": "src/lib/button/BadgeIndicator.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/button.md"],
+      "workScope": "core",
+      "coreComponent": "Button",
+      "requiredBy": ["Button"],
+      "scopeReason": "Button의 badge 슬롯 타입에 명시된 배지 조합과 크기 분기"
+    },
+    {
+      "name": "BigNumber",
+      "source": "carbon-components-svelte/src/BigNumber/BigNumber.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "BigNumberSkeleton",
+      "source": "carbon-components-svelte/src/BigNumber/BigNumberSkeleton.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Bleed",
+      "source": "carbon-components-svelte/src/Bleed/Bleed.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Box",
+      "source": "carbon-components-svelte/src/Box/Box.svelte",
+      "target": "src/lib/layout/Box.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/page-header.md"],
+      "workScope": "dependency",
+      "requiredBy": ["PageHeader"],
+      "scopeReason": "PageHeader의 직접 렌더링 의존"
+    },
+    {
+      "name": "Breadcrumb",
+      "source": "carbon-components-svelte/src/Breadcrumb/Breadcrumb.svelte",
+      "target": "src/lib/breadcrumb/Breadcrumb.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/breadcrumb.md"],
+      "workScope": "core",
+      "coreComponent": "Breadcrumb"
+    },
+    {
+      "name": "BreadcrumbItem",
+      "source": "carbon-components-svelte/src/Breadcrumb/BreadcrumbItem.svelte",
+      "target": "src/lib/breadcrumb/BreadcrumbItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/breadcrumb.md"],
+      "workScope": "core",
+      "coreComponent": "Breadcrumb"
+    },
+    {
+      "name": "BreadcrumbSkeleton",
+      "source": "carbon-components-svelte/src/Breadcrumb/BreadcrumbSkeleton.svelte",
+      "target": "src/lib/breadcrumb/BreadcrumbSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/breadcrumb.md"],
+      "workScope": "core",
+      "coreComponent": "Breadcrumb"
+    },
+    {
+      "name": "Breakpoint",
+      "source": "carbon-components-svelte/src/Breakpoint/Breakpoint.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Button",
+      "source": "carbon-components-svelte/src/Button/Button.svelte",
+      "target": "src/lib/button/Button.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/button.md"],
+      "workScope": "core",
+      "coreComponent": "Button"
+    },
+    {
+      "name": "ButtonSet",
+      "source": "carbon-components-svelte/src/Button/ButtonSet.svelte",
+      "target": "src/lib/button/ButtonSet.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/button.md"],
+      "workScope": "core",
+      "coreComponent": "Button"
+    },
+    {
+      "name": "ButtonSkeleton",
+      "source": "carbon-components-svelte/src/Button/ButtonSkeleton.svelte",
+      "target": "src/lib/button/ButtonSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/button.md"],
+      "workScope": "core",
+      "coreComponent": "Button"
+    },
+    {
+      "name": "Carousel",
+      "source": "carbon-components-svelte/src/Carousel/Carousel.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "CarouselItem",
+      "source": "carbon-components-svelte/src/Carousel/CarouselItem.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Checkbox",
+      "source": "carbon-components-svelte/src/Checkbox/Checkbox.svelte",
+      "target": "src/lib/checkbox/Checkbox.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/checkbox.md"],
+      "workScope": "core",
+      "coreComponent": "Checkbox"
+    },
+    {
+      "name": "CheckboxGroup",
+      "source": "carbon-components-svelte/src/Checkbox/CheckboxGroup.svelte",
+      "target": "src/lib/checkbox/CheckboxGroup.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/checkbox.md"],
+      "workScope": "core",
+      "coreComponent": "Checkbox"
+    },
+    {
+      "name": "CheckboxSkeleton",
+      "source": "carbon-components-svelte/src/Checkbox/CheckboxSkeleton.svelte",
+      "target": "src/lib/checkbox/CheckboxSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/checkbox.md"],
+      "workScope": "core",
+      "coreComponent": "Checkbox"
+    },
+    {
+      "name": "CodeSnippet",
+      "source": "carbon-components-svelte/src/CodeSnippet/CodeSnippet.svelte",
+      "target": "src/lib/code-snippet/CodeSnippet.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/code-snippet.md"],
+      "workScope": "core",
+      "coreComponent": "Code snippet"
+    },
+    {
+      "name": "CodeSnippetSkeleton",
+      "source": "carbon-components-svelte/src/CodeSnippet/CodeSnippetSkeleton.svelte",
+      "target": "src/lib/code-snippet/CodeSnippetSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/code-snippet.md"],
+      "workScope": "core",
+      "coreComponent": "Code snippet"
+    },
+    {
+      "name": "ComboBox",
+      "source": "carbon-components-svelte/src/ComboBox/ComboBox.svelte",
+      "target": "src/lib/combo-box/ComboBox.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/combo-box.md"],
+      "workScope": "core",
+      "coreComponent": "Dropdown"
+    },
+    {
+      "name": "ComboBoxSkeleton",
+      "source": "carbon-components-svelte/src/ComboBox/ComboBoxSkeleton.svelte",
+      "target": "src/lib/combo-box/ComboBoxSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/combo-box.md"],
+      "workScope": "core",
+      "coreComponent": "Dropdown"
+    },
+    {
+      "name": "FluidComboBoxSkeleton",
+      "source": "carbon-components-svelte/src/ComboBox/FluidComboBoxSkeleton.svelte",
+      "target": "src/lib/combo-box/FluidComboBoxSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/combo-box.md"],
+      "workScope": "core",
+      "coreComponent": "Dropdown"
+    },
+    {
+      "name": "ComboButton",
+      "source": "carbon-components-svelte/src/ComboButton/ComboButton.svelte",
+      "target": "src/lib/menu/ComboButton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu buttons"
+    },
+    {
+      "name": "ComposedModal",
+      "source": "carbon-components-svelte/src/ComposedModal/ComposedModal.svelte",
+      "target": "src/lib/modal/ComposedModal.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/modal.md"],
+      "workScope": "core",
+      "coreComponent": "Modal"
+    },
+    {
+      "name": "ModalBody",
+      "source": "carbon-components-svelte/src/ComposedModal/ModalBody.svelte",
+      "target": "src/lib/modal/ModalBody.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/modal.md"],
+      "workScope": "core",
+      "coreComponent": "Modal"
+    },
+    {
+      "name": "ModalFooter",
+      "source": "carbon-components-svelte/src/ComposedModal/ModalFooter.svelte",
+      "target": "src/lib/modal/ModalFooter.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/modal.md"],
+      "workScope": "core",
+      "coreComponent": "Modal"
+    },
+    {
+      "name": "ModalHeader",
+      "source": "carbon-components-svelte/src/ComposedModal/ModalHeader.svelte",
+      "target": "src/lib/modal/ModalHeader.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/modal.md"],
+      "workScope": "core",
+      "coreComponent": "Modal"
+    },
+    {
+      "name": "ContainedList",
+      "source": "carbon-components-svelte/src/ContainedList/ContainedList.svelte",
+      "target": "src/lib/contained-list/ContainedList.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/contained-list.md"],
+      "workScope": "core",
+      "coreComponent": "Contained list"
+    },
+    {
+      "name": "ContainedListItem",
+      "source": "carbon-components-svelte/src/ContainedList/ContainedListItem.svelte",
+      "target": "src/lib/contained-list/ContainedListItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/contained-list.md"],
+      "workScope": "core",
+      "coreComponent": "Contained list"
+    },
+    {
+      "name": "ContentSwitcher",
+      "source": "carbon-components-svelte/src/ContentSwitcher/ContentSwitcher.svelte",
+      "target": "src/lib/content-switcher/ContentSwitcher.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/content-switcher.md"],
+      "workScope": "core",
+      "coreComponent": "Content switcher"
+    },
+    {
+      "name": "Switch",
+      "source": "carbon-components-svelte/src/ContentSwitcher/Switch.svelte",
+      "target": "src/lib/content-switcher/Switch.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/content-switcher.md"],
+      "workScope": "core",
+      "coreComponent": "Content switcher"
+    },
+    {
+      "name": "SwitchPanel",
+      "source": "carbon-components-svelte/src/ContentSwitcher/SwitchPanel.svelte",
+      "target": "src/lib/content-switcher/SwitchPanel.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/content-switcher.md"],
+      "workScope": "core",
+      "coreComponent": "Content switcher"
+    },
+    {
+      "name": "ContextMenu",
+      "source": "carbon-components-svelte/src/ContextMenu/ContextMenu.svelte",
+      "target": "src/lib/menu/ContextMenu.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/context-menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu"
+    },
+    {
+      "name": "ContextMenuDivider",
+      "source": "carbon-components-svelte/src/ContextMenu/ContextMenuDivider.svelte",
+      "target": "src/lib/menu/ContextMenuDivider.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/context-menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu"
+    },
+    {
+      "name": "ContextMenuGroup",
+      "source": "carbon-components-svelte/src/ContextMenu/ContextMenuGroup.svelte",
+      "target": "src/lib/menu/ContextMenuGroup.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/context-menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu"
+    },
+    {
+      "name": "ContextMenuOption",
+      "source": "carbon-components-svelte/src/ContextMenu/ContextMenuOption.svelte",
+      "target": "src/lib/menu/ContextMenuOption.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/context-menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu"
+    },
+    {
+      "name": "ContextMenuRadioGroup",
+      "source": "carbon-components-svelte/src/ContextMenu/ContextMenuRadioGroup.svelte",
+      "target": "src/lib/menu/ContextMenuRadioGroup.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/context-menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu"
+    },
+    {
+      "name": "CopyButton",
+      "source": "carbon-components-svelte/src/CopyButton/CopyButton.svelte",
+      "target": "src/lib/copy-button/CopyButton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/copy-button.md"],
+      "workScope": "core",
+      "coreComponent": "Code snippet"
+    },
+    {
+      "name": "CopyInput",
+      "source": "carbon-components-svelte/src/CopyInput/CopyInput.svelte",
+      "target": "src/lib/copy-input/CopyInput.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/copy-input.md"],
+      "workScope": "excluded"
+    },
+    {
+      "name": "CopyInputSkeleton",
+      "source": "carbon-components-svelte/src/CopyInput/CopyInputSkeleton.svelte",
+      "target": "src/lib/copy-input/CopyInputSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/copy-input.md"],
+      "workScope": "excluded"
+    },
+    {
+      "name": "FluidCopyInputSkeleton",
+      "source": "carbon-components-svelte/src/CopyInput/FluidCopyInputSkeleton.svelte",
+      "target": "src/lib/copy-input/FluidCopyInputSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/copy-input.md"],
+      "workScope": "excluded"
+    },
+    {
+      "name": "DataTable",
+      "source": "carbon-components-svelte/src/DataTable/DataTable.svelte",
+      "target": "src/lib/data-table/DataTable.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "DataTableSkeleton",
+      "source": "carbon-components-svelte/src/DataTable/DataTableSkeleton.svelte",
+      "target": "src/lib/data-table/DataTableSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "Table",
+      "source": "carbon-components-svelte/src/DataTable/Table.svelte",
+      "target": "src/lib/data-table/Table.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "TableBody",
+      "source": "carbon-components-svelte/src/DataTable/TableBody.svelte",
+      "target": "src/lib/data-table/TableBody.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "TableCell",
+      "source": "carbon-components-svelte/src/DataTable/TableCell.svelte",
+      "target": "src/lib/data-table/TableCell.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "TableContainer",
+      "source": "carbon-components-svelte/src/DataTable/TableContainer.svelte",
+      "target": "src/lib/data-table/TableContainer.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "TableFoot",
+      "source": "carbon-components-svelte/src/DataTable/TableFoot.svelte",
+      "target": "src/lib/data-table/TableFoot.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "TableHead",
+      "source": "carbon-components-svelte/src/DataTable/TableHead.svelte",
+      "target": "src/lib/data-table/TableHead.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "TableHeader",
+      "source": "carbon-components-svelte/src/DataTable/TableHeader.svelte",
+      "target": "src/lib/data-table/TableHeader.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "TableRow",
+      "source": "carbon-components-svelte/src/DataTable/TableRow.svelte",
+      "target": "src/lib/data-table/TableRow.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "Toolbar",
+      "source": "carbon-components-svelte/src/DataTable/Toolbar.svelte",
+      "target": "src/lib/data-table/Toolbar.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "ToolbarBatchActions",
+      "source": "carbon-components-svelte/src/DataTable/ToolbarBatchActions.svelte",
+      "target": "src/lib/data-table/ToolbarBatchActions.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "ToolbarColumnVisibility",
+      "source": "carbon-components-svelte/src/DataTable/ToolbarColumnVisibility.svelte",
+      "target": "src/lib/data-table/ToolbarColumnVisibility.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table",
+      "requiredBy": ["DataTable", "Toolbar"],
+      "scopeReason": "공식 표 표시 설정 중 열 표시를 조작하는 원본 조합"
+    },
+    {
+      "name": "ToolbarContent",
+      "source": "carbon-components-svelte/src/DataTable/ToolbarContent.svelte",
+      "target": "src/lib/data-table/ToolbarContent.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "ToolbarDensity",
+      "source": "carbon-components-svelte/src/DataTable/ToolbarDensity.svelte",
+      "target": "src/lib/data-table/ToolbarDensity.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table",
+      "requiredBy": ["DataTable", "Toolbar"],
+      "scopeReason": "공식 표 표시 설정 중 행 높이를 조작하는 원본 조합"
+    },
+    {
+      "name": "ToolbarMenu",
+      "source": "carbon-components-svelte/src/DataTable/ToolbarMenu.svelte",
+      "target": "src/lib/data-table/ToolbarMenu.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "ToolbarMenuItem",
+      "source": "carbon-components-svelte/src/DataTable/ToolbarMenuItem.svelte",
+      "target": "src/lib/data-table/ToolbarMenuItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "ToolbarSearch",
+      "source": "carbon-components-svelte/src/DataTable/ToolbarSearch.svelte",
+      "target": "src/lib/data-table/ToolbarSearch.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/data-table.md"],
+      "workScope": "core",
+      "coreComponent": "Data table"
+    },
+    {
+      "name": "DatePicker",
+      "source": "carbon-components-svelte/src/DatePicker/DatePicker.svelte",
+      "target": "src/lib/date-picker/DatePicker.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/date-picker.md"],
+      "workScope": "core",
+      "coreComponent": "Date picker"
+    },
+    {
+      "name": "DatePickerInput",
+      "source": "carbon-components-svelte/src/DatePicker/DatePickerInput.svelte",
+      "target": "src/lib/date-picker/DatePickerInput.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/date-picker.md"],
+      "workScope": "core",
+      "coreComponent": "Date picker"
+    },
+    {
+      "name": "DatePickerSkeleton",
+      "source": "carbon-components-svelte/src/DatePicker/DatePickerSkeleton.svelte",
+      "target": "src/lib/date-picker/DatePickerSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/date-picker.md"],
+      "workScope": "core",
+      "coreComponent": "Date picker"
+    },
+    {
+      "name": "FluidDatePickerSkeleton",
+      "source": "carbon-components-svelte/src/DatePicker/FluidDatePickerSkeleton.svelte",
+      "target": "src/lib/date-picker/FluidDatePickerSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/date-picker.md"],
+      "workScope": "core",
+      "coreComponent": "Date picker"
+    },
+    {
+      "name": "DescriptionList",
+      "source": "carbon-components-svelte/src/DescriptionList/DescriptionList.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "DescriptionListItem",
+      "source": "carbon-components-svelte/src/DescriptionList/DescriptionListItem.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Dialog",
+      "source": "carbon-components-svelte/src/Dialog/Dialog.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Disclosure",
+      "source": "carbon-components-svelte/src/Disclosure/Disclosure.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Divider",
+      "source": "carbon-components-svelte/src/Divider/Divider.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Dropdown",
+      "source": "carbon-components-svelte/src/Dropdown/Dropdown.svelte",
+      "target": "src/lib/dropdown/Dropdown.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/dropdown.md"],
+      "workScope": "core",
+      "coreComponent": "Dropdown"
+    },
+    {
+      "name": "DropdownSkeleton",
+      "source": "carbon-components-svelte/src/Dropdown/DropdownSkeleton.svelte",
+      "target": "src/lib/dropdown/DropdownSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/dropdown.md"],
+      "workScope": "core",
+      "coreComponent": "Dropdown"
+    },
+    {
+      "name": "FluidDropdownSkeleton",
+      "source": "carbon-components-svelte/src/Dropdown/FluidDropdownSkeleton.svelte",
+      "target": "src/lib/dropdown/FluidDropdownSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/dropdown.md"],
+      "workScope": "core",
+      "coreComponent": "Dropdown"
+    },
+    {
+      "name": "Filename",
+      "source": "carbon-components-svelte/src/FileUploader/Filename.svelte",
+      "target": "src/lib/file-uploader/Filename.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/file-uploader.md"],
+      "workScope": "core",
+      "coreComponent": "File uploader"
+    },
+    {
+      "name": "FileUploader",
+      "source": "carbon-components-svelte/src/FileUploader/FileUploader.svelte",
+      "target": "src/lib/file-uploader/FileUploader.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/file-uploader.md"],
+      "workScope": "core",
+      "coreComponent": "File uploader"
+    },
+    {
+      "name": "FileUploaderButton",
+      "source": "carbon-components-svelte/src/FileUploader/FileUploaderButton.svelte",
+      "target": "src/lib/file-uploader/FileUploaderButton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/file-uploader.md"],
+      "workScope": "core",
+      "coreComponent": "File uploader"
+    },
+    {
+      "name": "FileUploaderDropContainer",
+      "source": "carbon-components-svelte/src/FileUploader/FileUploaderDropContainer.svelte",
+      "target": "src/lib/file-uploader/FileUploaderDropContainer.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/file-uploader.md"],
+      "workScope": "core",
+      "coreComponent": "File uploader"
+    },
+    {
+      "name": "FileUploaderItem",
+      "source": "carbon-components-svelte/src/FileUploader/FileUploaderItem.svelte",
+      "target": "src/lib/file-uploader/FileUploaderItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/file-uploader.md"],
+      "workScope": "core",
+      "coreComponent": "File uploader"
+    },
+    {
+      "name": "FileUploaderSkeleton",
+      "source": "carbon-components-svelte/src/FileUploader/FileUploaderSkeleton.svelte",
+      "target": "src/lib/file-uploader/FileUploaderSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/file-uploader.md"],
+      "workScope": "core",
+      "coreComponent": "File uploader"
+    },
+    {
+      "name": "FluidForm",
+      "source": "carbon-components-svelte/src/FluidForm/FluidForm.svelte",
+      "target": "src/lib/form/FluidForm.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/form.md"],
+      "workScope": "core",
+      "coreComponent": "Form"
+    },
+    {
+      "name": "Form",
+      "source": "carbon-components-svelte/src/Form/Form.svelte",
+      "target": "src/lib/form/Form.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/form.md"],
+      "workScope": "core",
+      "coreComponent": "Form"
+    },
+    {
+      "name": "FormGroup",
+      "source": "carbon-components-svelte/src/FormGroup/FormGroup.svelte",
+      "target": "src/lib/form/FormGroup.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/form.md"],
+      "workScope": "core",
+      "coreComponent": "Form"
+    },
+    {
+      "name": "FormItem",
+      "source": "carbon-components-svelte/src/FormItem/FormItem.svelte",
+      "target": "src/lib/form/FormItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/form.md"],
+      "workScope": "core",
+      "coreComponent": "Form"
+    },
+    {
+      "name": "FormLabel",
+      "source": "carbon-components-svelte/src/FormLabel/FormLabel.svelte",
+      "target": "src/lib/form/FormLabel.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/form.md"],
+      "workScope": "core",
+      "coreComponent": "Form"
+    },
+    {
+      "name": "FullPageError",
+      "source": "carbon-components-svelte/src/FullPageError/FullPageError.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Column",
+      "source": "carbon-components-svelte/src/Grid/Column.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Grid",
+      "source": "carbon-components-svelte/src/Grid/Grid.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "GridOverlay",
+      "source": "carbon-components-svelte/src/Grid/GridOverlay.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Row",
+      "source": "carbon-components-svelte/src/Grid/Row.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Heading",
+      "source": "carbon-components-svelte/src/Heading/Heading.svelte",
+      "target": "src/lib/layout/Heading.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/page-header.md"],
+      "workScope": "dependency",
+      "requiredBy": ["PageHeader"],
+      "scopeReason": "PageHeader의 제목 렌더링 의존"
+    },
+    {
+      "name": "Section",
+      "source": "carbon-components-svelte/src/Heading/Section.svelte",
+      "target": "src/lib/layout/Section.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/page-header.md"],
+      "workScope": "dependency",
+      "requiredBy": ["Heading"],
+      "scopeReason": "Heading이 제목 수준을 상속하는 carbon:Section 문맥 공급"
+    },
+    {
+      "name": "IconIndicator",
+      "source": "carbon-components-svelte/src/IconIndicator/IconIndicator.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "ImageLoader",
+      "source": "carbon-components-svelte/src/ImageLoader/ImageLoader.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "InlineLoading",
+      "source": "carbon-components-svelte/src/InlineLoading/InlineLoading.svelte",
+      "target": "src/lib/loading/InlineLoading.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/inline-loading.md"],
+      "workScope": "core",
+      "coreComponent": "Inline loading"
+    },
+    {
+      "name": "InterstitialScreen",
+      "source": "carbon-components-svelte/src/InterstitialScreen/InterstitialScreen.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "InterstitialScreenBody",
+      "source": "carbon-components-svelte/src/InterstitialScreen/InterstitialScreenBody.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "InterstitialScreenFooter",
+      "source": "carbon-components-svelte/src/InterstitialScreen/InterstitialScreenFooter.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "InterstitialScreenHeader",
+      "source": "carbon-components-svelte/src/InterstitialScreen/InterstitialScreenHeader.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "InterstitialScreenView",
+      "source": "carbon-components-svelte/src/InterstitialScreen/InterstitialScreenView.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Link",
+      "source": "carbon-components-svelte/src/Link/Link.svelte",
+      "target": "src/lib/link/Link.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/link.md"],
+      "workScope": "core",
+      "coreComponent": "Link"
+    },
+    {
+      "name": "LinkDownload",
+      "source": "carbon-components-svelte/src/Link/LinkDownload.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "OutboundLink",
+      "source": "carbon-components-svelte/src/Link/OutboundLink.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "ListBox",
+      "source": "carbon-components-svelte/src/ListBox/ListBox.svelte",
+      "target": "src/lib/list-box/ListBox.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/list-box.md"],
+      "workScope": "core",
+      "coreComponent": "Dropdown"
+    },
+    {
+      "name": "ListBoxField",
+      "source": "carbon-components-svelte/src/ListBox/ListBoxField.svelte",
+      "target": "src/lib/list-box/ListBoxField.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/list-box.md"],
+      "workScope": "core",
+      "coreComponent": "Dropdown"
+    },
+    {
+      "name": "ListBoxMenu",
+      "source": "carbon-components-svelte/src/ListBox/ListBoxMenu.svelte",
+      "target": "src/lib/list-box/ListBoxMenu.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/list-box.md"],
+      "workScope": "core",
+      "coreComponent": "Dropdown"
+    },
+    {
+      "name": "ListBoxMenuIcon",
+      "source": "carbon-components-svelte/src/ListBox/ListBoxMenuIcon.svelte",
+      "target": "src/lib/list-box/ListBoxMenuIcon.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/list-box.md"],
+      "workScope": "core",
+      "coreComponent": "Dropdown"
+    },
+    {
+      "name": "ListBoxMenuItem",
+      "source": "carbon-components-svelte/src/ListBox/ListBoxMenuItem.svelte",
+      "target": "src/lib/list-box/ListBoxMenuItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/list-box.md"],
+      "workScope": "core",
+      "coreComponent": "Dropdown"
+    },
+    {
+      "name": "ListBoxSelection",
+      "source": "carbon-components-svelte/src/ListBox/ListBoxSelection.svelte",
+      "target": "src/lib/list-box/ListBoxSelection.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/list-box.md"],
+      "workScope": "core",
+      "coreComponent": "Dropdown"
+    },
+    {
+      "name": "ListItem",
+      "source": "carbon-components-svelte/src/ListItem/ListItem.svelte",
+      "target": "src/lib/list/ListItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/list.md"],
+      "workScope": "core",
+      "coreComponent": "List"
+    },
+    {
+      "name": "Loading",
+      "source": "carbon-components-svelte/src/Loading/Loading.svelte",
+      "target": "src/lib/loading/Loading.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/loading.md"],
+      "workScope": "core",
+      "coreComponent": "Loading"
+    },
+    {
+      "name": "LocalStorage",
+      "source": "carbon-components-svelte/src/LocalStorage/LocalStorage.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Menu",
+      "source": "carbon-components-svelte/src/Menu/Menu.svelte",
+      "target": "src/lib/menu/Menu.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu"
+    },
+    {
+      "name": "MenuDivider",
+      "source": "carbon-components-svelte/src/Menu/MenuDivider.svelte",
+      "target": "src/lib/menu/MenuDivider.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu"
+    },
+    {
+      "name": "MenuItem",
+      "source": "carbon-components-svelte/src/Menu/MenuItem.svelte",
+      "target": "src/lib/menu/MenuItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu"
+    },
+    {
+      "name": "MenuItemGroup",
+      "source": "carbon-components-svelte/src/Menu/MenuItemGroup.svelte",
+      "target": "src/lib/menu/MenuItemGroup.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu"
+    },
+    {
+      "name": "MenuItemRadioGroup",
+      "source": "carbon-components-svelte/src/Menu/MenuItemRadioGroup.svelte",
+      "target": "src/lib/menu/MenuItemRadioGroup.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu"
+    },
+    {
+      "name": "MenuButton",
+      "source": "carbon-components-svelte/src/MenuButton/MenuButton.svelte",
+      "target": "src/lib/menu/MenuButton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu buttons"
+    },
+    {
+      "name": "Meter",
+      "source": "carbon-components-svelte/src/Meter/Meter.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Modal",
+      "source": "carbon-components-svelte/src/Modal/Modal.svelte",
+      "target": "src/lib/modal/Modal.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/modal.md"],
+      "workScope": "core",
+      "coreComponent": "Modal"
+    },
+    {
+      "name": "FluidMultiSelectSkeleton",
+      "source": "carbon-components-svelte/src/MultiSelect/FluidMultiSelectSkeleton.svelte",
+      "target": "src/lib/multi-select/FluidMultiSelectSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/multi-select.md"],
+      "workScope": "core",
+      "coreComponent": "Multiselect"
+    },
+    {
+      "name": "MultiSelect",
+      "source": "carbon-components-svelte/src/MultiSelect/MultiSelect.svelte",
+      "target": "src/lib/multi-select/MultiSelect.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/multi-select.md"],
+      "workScope": "core",
+      "coreComponent": "Multiselect"
+    },
+    {
+      "name": "MultiSelectSkeleton",
+      "source": "carbon-components-svelte/src/MultiSelect/MultiSelectSkeleton.svelte",
+      "target": "src/lib/multi-select/MultiSelectSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/multi-select.md"],
+      "workScope": "core",
+      "coreComponent": "Multiselect"
+    },
+    {
+      "name": "InlineNotification",
+      "source": "carbon-components-svelte/src/Notification/InlineNotification.svelte",
+      "target": "src/lib/notification/InlineNotification.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/notification.md"],
+      "workScope": "core",
+      "coreComponent": "Notification"
+    },
+    {
+      "name": "NotificationActionButton",
+      "source": "carbon-components-svelte/src/Notification/NotificationActionButton.svelte",
+      "target": "src/lib/notification/NotificationActionButton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/notification.md"],
+      "workScope": "core",
+      "coreComponent": "Notification"
+    },
+    {
+      "name": "NotificationButton",
+      "source": "carbon-components-svelte/src/Notification/NotificationButton.svelte",
+      "target": "src/lib/notification/NotificationButton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/notification.md"],
+      "workScope": "core",
+      "coreComponent": "Notification"
+    },
+    {
+      "name": "NotificationIcon",
+      "source": "carbon-components-svelte/src/Notification/NotificationIcon.svelte",
+      "target": "src/lib/notification/NotificationIcon.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/notification.md"],
+      "workScope": "core",
+      "coreComponent": "Notification"
+    },
+    {
+      "name": "NotificationQueue",
+      "source": "carbon-components-svelte/src/Notification/NotificationQueue.svelte",
+      "target": "src/lib/notification/NotificationQueue.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/notification.md"],
+      "workScope": "core",
+      "coreComponent": "Notification",
+      "requiredBy": ["ToastNotification"],
+      "scopeReason": "공식 Toast 쌓기·순서·간격을 구현하는 원본 조합. 원본의 최대 개수와 자동 제거는 공식 필수 업무 규칙으로 확정하지 않음"
+    },
+    {
+      "name": "ToastNotification",
+      "source": "carbon-components-svelte/src/Notification/ToastNotification.svelte",
+      "target": "src/lib/notification/ToastNotification.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/notification.md"],
+      "workScope": "core",
+      "coreComponent": "Notification"
+    },
+    {
+      "name": "FluidNumberInputSkeleton",
+      "source": "carbon-components-svelte/src/NumberInput/FluidNumberInputSkeleton.svelte",
+      "target": "src/lib/number-input/FluidNumberInputSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/number-input.md"],
+      "workScope": "core",
+      "coreComponent": "Number input"
+    },
+    {
+      "name": "NumberInput",
+      "source": "carbon-components-svelte/src/NumberInput/NumberInput.svelte",
+      "target": "src/lib/number-input/NumberInput.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/number-input.md"],
+      "workScope": "core",
+      "coreComponent": "Number input"
+    },
+    {
+      "name": "NumberInputSkeleton",
+      "source": "carbon-components-svelte/src/NumberInput/NumberInputSkeleton.svelte",
+      "target": "src/lib/number-input/NumberInputSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/number-input.md"],
+      "workScope": "core",
+      "coreComponent": "Number input"
+    },
+    {
+      "name": "OrderedList",
+      "source": "carbon-components-svelte/src/OrderedList/OrderedList.svelte",
+      "target": "src/lib/list/OrderedList.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/list.md"],
+      "workScope": "core",
+      "coreComponent": "List"
+    },
+    {
+      "name": "OverflowMenu",
+      "source": "carbon-components-svelte/src/OverflowMenu/OverflowMenu.svelte",
+      "target": "src/lib/menu/OverflowMenu.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu buttons"
+    },
+    {
+      "name": "OverflowMenuItem",
+      "source": "carbon-components-svelte/src/OverflowMenu/OverflowMenuItem.svelte",
+      "target": "src/lib/menu/OverflowMenuItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/menu.md"],
+      "workScope": "core",
+      "coreComponent": "Menu buttons"
+    },
+    {
+      "name": "PageHeader",
+      "source": "carbon-components-svelte/src/PageHeader/PageHeader.svelte",
+      "target": "src/lib/page-header/PageHeader.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/page-header.md"],
+      "workScope": "dependency",
+      "requiredBy": ["Tabs"],
+      "scopeReason": "Tabs가 탭 등록·본문 위치·종류를 연결하는 carbon:PageHeader 문맥 공급"
+    },
+    {
+      "name": "PageHeaderSkeleton",
+      "source": "carbon-components-svelte/src/PageHeader/PageHeaderSkeleton.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Pagination",
+      "source": "carbon-components-svelte/src/Pagination/Pagination.svelte",
+      "target": "src/lib/pagination/Pagination.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/pagination.md"],
+      "workScope": "core",
+      "coreComponent": "Pagination"
+    },
+    {
+      "name": "PaginationSkeleton",
+      "source": "carbon-components-svelte/src/Pagination/PaginationSkeleton.svelte",
+      "target": "src/lib/pagination/PaginationSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/pagination.md"],
+      "workScope": "core",
+      "coreComponent": "Pagination"
+    },
+    {
+      "name": "PaginationNav",
+      "source": "carbon-components-svelte/src/PaginationNav/PaginationNav.svelte",
+      "target": "src/lib/pagination/PaginationNav.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/pagination.md"],
+      "workScope": "core",
+      "coreComponent": "Pagination"
+    },
+    {
+      "name": "FluidPinCodeInputSkeleton",
+      "source": "carbon-components-svelte/src/PinCodeInput/FluidPinCodeInputSkeleton.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "PinCodeInput",
+      "source": "carbon-components-svelte/src/PinCodeInput/PinCodeInput.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "PinCodeInputSkeleton",
+      "source": "carbon-components-svelte/src/PinCodeInput/PinCodeInputSkeleton.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Popover",
+      "source": "carbon-components-svelte/src/Popover/Popover.svelte",
+      "target": "src/lib/popover/Popover.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/popover.md"],
+      "workScope": "core",
+      "coreComponent": "Popover"
+    },
+    {
+      "name": "FloatingPortal",
+      "source": "carbon-components-svelte/src/Portal/FloatingPortal.svelte",
+      "target": "src/lib/portal/FloatingPortal.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/portal.md"],
+      "workScope": "dependency"
+    },
+    {
+      "name": "Portal",
+      "source": "carbon-components-svelte/src/Portal/Portal.svelte",
+      "target": "src/lib/portal/Portal.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/portal.md"],
+      "workScope": "dependency"
+    },
+    {
+      "name": "ProgressBar",
+      "source": "carbon-components-svelte/src/ProgressBar/ProgressBar.svelte",
+      "target": "src/lib/progress-bar/ProgressBar.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/progress-bar.md"],
+      "workScope": "core",
+      "coreComponent": "Progress bar"
+    },
+    {
+      "name": "ProgressIndicator",
+      "source": "carbon-components-svelte/src/ProgressIndicator/ProgressIndicator.svelte",
+      "target": "src/lib/progress-indicator/ProgressIndicator.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/progress-indicator.md"],
+      "workScope": "core",
+      "coreComponent": "Progress indicator"
+    },
+    {
+      "name": "ProgressIndicatorSkeleton",
+      "source": "carbon-components-svelte/src/ProgressIndicator/ProgressIndicatorSkeleton.svelte",
+      "target": "src/lib/progress-indicator/ProgressIndicatorSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/progress-indicator.md"],
+      "workScope": "core",
+      "coreComponent": "Progress indicator"
+    },
+    {
+      "name": "ProgressStep",
+      "source": "carbon-components-svelte/src/ProgressIndicator/ProgressStep.svelte",
+      "target": "src/lib/progress-indicator/ProgressStep.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/progress-indicator.md"],
+      "workScope": "core",
+      "coreComponent": "Progress indicator"
+    },
+    {
+      "name": "RadioButton",
+      "source": "carbon-components-svelte/src/RadioButton/RadioButton.svelte",
+      "target": "src/lib/radio-button/RadioButton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/radio-button.md"],
+      "workScope": "core",
+      "coreComponent": "Radio button"
+    },
+    {
+      "name": "RadioButtonSkeleton",
+      "source": "carbon-components-svelte/src/RadioButton/RadioButtonSkeleton.svelte",
+      "target": "src/lib/radio-button/RadioButtonSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/radio-button.md"],
+      "workScope": "core",
+      "coreComponent": "Radio button"
+    },
+    {
+      "name": "RadioButtonGroup",
+      "source": "carbon-components-svelte/src/RadioButtonGroup/RadioButtonGroup.svelte",
+      "target": "src/lib/radio-button/RadioButtonGroup.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/radio-button.md"],
+      "workScope": "core",
+      "coreComponent": "Radio button"
+    },
+    {
+      "name": "RecursiveList",
+      "source": "carbon-components-svelte/src/RecursiveList/RecursiveList.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "RelativeTime",
+      "source": "carbon-components-svelte/src/RelativeTime/RelativeTime.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "ScrollGradient",
+      "source": "carbon-components-svelte/src/ScrollGradient/ScrollGradient.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "FluidSearchSkeleton",
+      "source": "carbon-components-svelte/src/Search/FluidSearchSkeleton.svelte",
+      "target": "src/lib/search/FluidSearchSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/search.md"],
+      "workScope": "core",
+      "coreComponent": "Search"
+    },
+    {
+      "name": "Search",
+      "source": "carbon-components-svelte/src/Search/Search.svelte",
+      "target": "src/lib/search/Search.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/search.md"],
+      "workScope": "core",
+      "coreComponent": "Search"
+    },
+    {
+      "name": "SearchSkeleton",
+      "source": "carbon-components-svelte/src/Search/SearchSkeleton.svelte",
+      "target": "src/lib/search/SearchSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/search.md"],
+      "workScope": "core",
+      "coreComponent": "Search"
+    },
+    {
+      "name": "SearchMenu",
+      "source": "carbon-components-svelte/src/SearchMenu/SearchMenu.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "SearchMenuGroup",
+      "source": "carbon-components-svelte/src/SearchMenu/SearchMenuGroup.svelte",
+      "target": "src/lib/search/SearchMenuGroup.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-header.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell",
+      "requiredBy": ["HeaderSearch"],
+      "scopeReason": "HeaderSearch의 menu 슬롯과 검색 문맥을 공유하는 그룹"
+    },
+    {
+      "name": "SearchMenuItem",
+      "source": "carbon-components-svelte/src/SearchMenu/SearchMenuItem.svelte",
+      "target": "src/lib/search/SearchMenuItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-header.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell",
+      "requiredBy": ["HeaderSearch"],
+      "scopeReason": "HeaderSearch의 menu 슬롯과 검색 문맥을 공유하는 항목"
+    },
+    {
+      "name": "SearchMenuSkeleton",
+      "source": "carbon-components-svelte/src/SearchMenu/SearchMenuSkeleton.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "FluidSelectSkeleton",
+      "source": "carbon-components-svelte/src/Select/FluidSelectSkeleton.svelte",
+      "target": "src/lib/select/FluidSelectSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/select.md"],
+      "workScope": "core",
+      "coreComponent": "Select"
+    },
+    {
+      "name": "Select",
+      "source": "carbon-components-svelte/src/Select/Select.svelte",
+      "target": "src/lib/select/Select.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/select.md"],
+      "workScope": "core",
+      "coreComponent": "Select"
+    },
+    {
+      "name": "SelectItem",
+      "source": "carbon-components-svelte/src/Select/SelectItem.svelte",
+      "target": "src/lib/select/SelectItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/select.md"],
+      "workScope": "core",
+      "coreComponent": "Select"
+    },
+    {
+      "name": "SelectItemGroup",
+      "source": "carbon-components-svelte/src/Select/SelectItemGroup.svelte",
+      "target": "src/lib/select/SelectItemGroup.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/select.md"],
+      "workScope": "core",
+      "coreComponent": "Select"
+    },
+    {
+      "name": "SelectSkeleton",
+      "source": "carbon-components-svelte/src/Select/SelectSkeleton.svelte",
+      "target": "src/lib/select/SelectSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/select.md"],
+      "workScope": "core",
+      "coreComponent": "Select"
+    },
+    {
+      "name": "SessionStorage",
+      "source": "carbon-components-svelte/src/SessionStorage/SessionStorage.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "ShapeIndicator",
+      "source": "carbon-components-svelte/src/ShapeIndicator/ShapeIndicator.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "SkeletonIcon",
+      "source": "carbon-components-svelte/src/SkeletonIcon/SkeletonIcon.svelte",
+      "target": "src/lib/skeleton/SkeletonIcon.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/skeleton.md"],
+      "workScope": "excluded"
+    },
+    {
+      "name": "SkeletonPlaceholder",
+      "source": "carbon-components-svelte/src/SkeletonPlaceholder/SkeletonPlaceholder.svelte",
+      "target": "src/lib/skeleton/SkeletonPlaceholder.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/skeleton.md"],
+      "workScope": "excluded"
+    },
+    {
+      "name": "SkeletonText",
+      "source": "carbon-components-svelte/src/SkeletonText/SkeletonText.svelte",
+      "target": "src/lib/skeleton/SkeletonText.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/skeleton.md"],
+      "workScope": "dependency"
+    },
+    {
+      "name": "RangeSlider",
+      "source": "carbon-components-svelte/src/Slider/RangeSlider.svelte",
+      "target": "src/lib/slider/RangeSlider.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/slider.md"],
+      "workScope": "core",
+      "coreComponent": "Slider"
+    },
+    {
+      "name": "RangeSliderSkeleton",
+      "source": "carbon-components-svelte/src/Slider/RangeSliderSkeleton.svelte",
+      "target": "src/lib/slider/RangeSliderSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/slider.md"],
+      "workScope": "core",
+      "coreComponent": "Slider"
+    },
+    {
+      "name": "Slider",
+      "source": "carbon-components-svelte/src/Slider/Slider.svelte",
+      "target": "src/lib/slider/Slider.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/slider.md"],
+      "workScope": "core",
+      "coreComponent": "Slider"
+    },
+    {
+      "name": "SliderSkeleton",
+      "source": "carbon-components-svelte/src/Slider/SliderSkeleton.svelte",
+      "target": "src/lib/slider/SliderSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/slider.md"],
+      "workScope": "core",
+      "coreComponent": "Slider"
+    },
+    {
+      "name": "Stack",
+      "source": "carbon-components-svelte/src/Stack/Stack.svelte",
+      "target": "src/lib/layout/Stack.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/page-header.md"],
+      "workScope": "dependency",
+      "requiredBy": ["TagSet", "TimePicker"],
+      "scopeReason": "고정 원본 TagSet의 가로 정렬과 TimePicker의 입력·Select 조합에서 직접 사용하는 공용 배치 부품"
+    },
+    {
+      "name": "StructuredList",
+      "source": "carbon-components-svelte/src/StructuredList/StructuredList.svelte",
+      "target": "src/lib/structured-list/StructuredList.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/structured-list.md"],
+      "workScope": "core",
+      "coreComponent": "Structured list"
+    },
+    {
+      "name": "StructuredListBody",
+      "source": "carbon-components-svelte/src/StructuredList/StructuredListBody.svelte",
+      "target": "src/lib/structured-list/StructuredListBody.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/structured-list.md"],
+      "workScope": "core",
+      "coreComponent": "Structured list"
+    },
+    {
+      "name": "StructuredListCell",
+      "source": "carbon-components-svelte/src/StructuredList/StructuredListCell.svelte",
+      "target": "src/lib/structured-list/StructuredListCell.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/structured-list.md"],
+      "workScope": "core",
+      "coreComponent": "Structured list"
+    },
+    {
+      "name": "StructuredListHead",
+      "source": "carbon-components-svelte/src/StructuredList/StructuredListHead.svelte",
+      "target": "src/lib/structured-list/StructuredListHead.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/structured-list.md"],
+      "workScope": "core",
+      "coreComponent": "Structured list"
+    },
+    {
+      "name": "StructuredListInput",
+      "source": "carbon-components-svelte/src/StructuredList/StructuredListInput.svelte",
+      "target": "src/lib/structured-list/StructuredListInput.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/structured-list.md"],
+      "workScope": "core",
+      "coreComponent": "Structured list"
+    },
+    {
+      "name": "StructuredListRow",
+      "source": "carbon-components-svelte/src/StructuredList/StructuredListRow.svelte",
+      "target": "src/lib/structured-list/StructuredListRow.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/structured-list.md"],
+      "workScope": "core",
+      "coreComponent": "Structured list"
+    },
+    {
+      "name": "StructuredListSkeleton",
+      "source": "carbon-components-svelte/src/StructuredList/StructuredListSkeleton.svelte",
+      "target": "src/lib/structured-list/StructuredListSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/structured-list.md"],
+      "workScope": "core",
+      "coreComponent": "Structured list"
+    },
+    {
+      "name": "Tab",
+      "source": "carbon-components-svelte/src/Tabs/Tab.svelte",
+      "target": "src/lib/tabs/Tab.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tabs.md"],
+      "workScope": "core",
+      "coreComponent": "Tabs"
+    },
+    {
+      "name": "TabContent",
+      "source": "carbon-components-svelte/src/Tabs/TabContent.svelte",
+      "target": "src/lib/tabs/TabContent.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tabs.md"],
+      "workScope": "core",
+      "coreComponent": "Tabs"
+    },
+    {
+      "name": "Tabs",
+      "source": "carbon-components-svelte/src/Tabs/Tabs.svelte",
+      "target": "src/lib/tabs/Tabs.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tabs.md"],
+      "workScope": "core",
+      "coreComponent": "Tabs"
+    },
+    {
+      "name": "TabsSkeleton",
+      "source": "carbon-components-svelte/src/Tabs/TabsSkeleton.svelte",
+      "target": "src/lib/tabs/TabsSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tabs.md"],
+      "workScope": "core",
+      "coreComponent": "Tabs"
+    },
+    {
+      "name": "TabsVertical",
+      "source": "carbon-components-svelte/src/Tabs/TabsVertical.svelte",
+      "target": "src/lib/tabs/TabsVertical.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tabs.md"],
+      "workScope": "core",
+      "coreComponent": "Tabs"
+    },
+    {
+      "name": "TabsVerticalSkeleton",
+      "source": "carbon-components-svelte/src/Tabs/TabsVerticalSkeleton.svelte",
+      "target": "src/lib/tabs/TabsVerticalSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tabs.md"],
+      "workScope": "core",
+      "coreComponent": "Tabs"
+    },
+    {
+      "name": "SelectableTag",
+      "source": "carbon-components-svelte/src/Tag/SelectableTag.svelte",
+      "target": "src/lib/tag/SelectableTag.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tag.md"],
+      "workScope": "core",
+      "coreComponent": "Tag"
+    },
+    {
+      "name": "Tag",
+      "source": "carbon-components-svelte/src/Tag/Tag.svelte",
+      "target": "src/lib/tag/Tag.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tag.md"],
+      "workScope": "core",
+      "coreComponent": "Tag"
+    },
+    {
+      "name": "TagSkeleton",
+      "source": "carbon-components-svelte/src/Tag/TagSkeleton.svelte",
+      "target": "src/lib/tag/TagSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tag.md"],
+      "workScope": "core",
+      "coreComponent": "Tag"
+    },
+    {
+      "name": "TagSet",
+      "source": "carbon-components-svelte/src/TagSet/TagSet.svelte",
+      "target": "src/lib/tag/TagSet.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tag.md"],
+      "workScope": "core",
+      "coreComponent": "Tag",
+      "requiredBy": ["Tag"],
+      "scopeReason": "Tag의 등록·초과 항목·공통 크기·닫기 알림 문맥 공급"
+    },
+    {
+      "name": "Text",
+      "source": "carbon-components-svelte/src/Text/Text.svelte",
+      "target": "src/lib/layout/Text.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/page-header.md"],
+      "workScope": "dependency",
+      "requiredBy": ["PageHeader"],
+      "scopeReason": "PageHeader의 보조 문구·설명 렌더링 의존"
+    },
+    {
+      "name": "FluidTextAreaSkeleton",
+      "source": "carbon-components-svelte/src/TextArea/FluidTextAreaSkeleton.svelte",
+      "target": "src/lib/text-area/FluidTextAreaSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/text-area.md"],
+      "workScope": "core",
+      "coreComponent": "Text input"
+    },
+    {
+      "name": "TextArea",
+      "source": "carbon-components-svelte/src/TextArea/TextArea.svelte",
+      "target": "src/lib/text-area/TextArea.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/text-area.md"],
+      "workScope": "core",
+      "coreComponent": "Text input"
+    },
+    {
+      "name": "TextAreaSkeleton",
+      "source": "carbon-components-svelte/src/TextArea/TextAreaSkeleton.svelte",
+      "target": "src/lib/text-area/TextAreaSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/text-area.md"],
+      "workScope": "core",
+      "coreComponent": "Text input"
+    },
+    {
+      "name": "FluidTextInputSkeleton",
+      "source": "carbon-components-svelte/src/TextInput/FluidTextInputSkeleton.svelte",
+      "target": "src/lib/text-input/FluidTextInputSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/text-input.md"],
+      "workScope": "core",
+      "coreComponent": "Text input"
+    },
+    {
+      "name": "PasswordInput",
+      "source": "carbon-components-svelte/src/TextInput/PasswordInput.svelte",
+      "target": "src/lib/text-input/PasswordInput.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/text-input.md"],
+      "workScope": "core",
+      "coreComponent": "Text input"
+    },
+    {
+      "name": "PasswordInputSkeleton",
+      "source": "carbon-components-svelte/src/TextInput/PasswordInputSkeleton.svelte",
+      "target": "src/lib/text-input/PasswordInputSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/text-input.md"],
+      "workScope": "core",
+      "coreComponent": "Text input"
+    },
+    {
+      "name": "TextInput",
+      "source": "carbon-components-svelte/src/TextInput/TextInput.svelte",
+      "target": "src/lib/text-input/TextInput.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/text-input.md"],
+      "workScope": "core",
+      "coreComponent": "Text input"
+    },
+    {
+      "name": "TextInputSkeleton",
+      "source": "carbon-components-svelte/src/TextInput/TextInputSkeleton.svelte",
+      "target": "src/lib/text-input/TextInputSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/text-input.md"],
+      "workScope": "core",
+      "coreComponent": "Text input"
+    },
+    {
+      "name": "Theme",
+      "source": "carbon-components-svelte/src/Theme/Theme.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "ClickableTile",
+      "source": "carbon-components-svelte/src/Tile/ClickableTile.svelte",
+      "target": "src/lib/tile/ClickableTile.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tile.md"],
+      "workScope": "core",
+      "coreComponent": "Tile"
+    },
+    {
+      "name": "ExpandableTile",
+      "source": "carbon-components-svelte/src/Tile/ExpandableTile.svelte",
+      "target": "src/lib/tile/ExpandableTile.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tile.md"],
+      "workScope": "core",
+      "coreComponent": "Tile"
+    },
+    {
+      "name": "RadioTile",
+      "source": "carbon-components-svelte/src/Tile/RadioTile.svelte",
+      "target": "src/lib/tile/RadioTile.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tile.md"],
+      "workScope": "core",
+      "coreComponent": "Tile"
+    },
+    {
+      "name": "SelectableTile",
+      "source": "carbon-components-svelte/src/Tile/SelectableTile.svelte",
+      "target": "src/lib/tile/SelectableTile.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tile.md"],
+      "workScope": "core",
+      "coreComponent": "Tile"
+    },
+    {
+      "name": "SelectableTileGroup",
+      "source": "carbon-components-svelte/src/Tile/SelectableTileGroup.svelte",
+      "target": "src/lib/tile/SelectableTileGroup.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tile.md"],
+      "workScope": "core",
+      "coreComponent": "Tile"
+    },
+    {
+      "name": "Tile",
+      "source": "carbon-components-svelte/src/Tile/Tile.svelte",
+      "target": "src/lib/tile/Tile.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tile.md"],
+      "workScope": "core",
+      "coreComponent": "Tile"
+    },
+    {
+      "name": "TileGroup",
+      "source": "carbon-components-svelte/src/Tile/TileGroup.svelte",
+      "target": "src/lib/tile/TileGroup.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tile.md"],
+      "workScope": "core",
+      "coreComponent": "Tile"
+    },
+    {
+      "name": "FluidTimePickerSkeleton",
+      "source": "carbon-components-svelte/src/TimePicker/FluidTimePickerSkeleton.svelte",
+      "target": "src/lib/time-picker/FluidTimePickerSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/date-picker.md"],
+      "workScope": "core",
+      "coreComponent": "Date picker"
+    },
+    {
+      "name": "TimePicker",
+      "source": "carbon-components-svelte/src/TimePicker/TimePicker.svelte",
+      "target": "src/lib/time-picker/TimePicker.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/date-picker.md"],
+      "workScope": "core",
+      "coreComponent": "Date picker"
+    },
+    {
+      "name": "TimePickerSelect",
+      "source": "carbon-components-svelte/src/TimePicker/TimePickerSelect.svelte",
+      "target": "src/lib/time-picker/TimePickerSelect.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/date-picker.md"],
+      "workScope": "core",
+      "coreComponent": "Date picker"
+    },
+    {
+      "name": "TimePickerSkeleton",
+      "source": "carbon-components-svelte/src/TimePicker/TimePickerSkeleton.svelte",
+      "target": "src/lib/time-picker/TimePickerSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/date-picker.md"],
+      "workScope": "core",
+      "coreComponent": "Date picker"
+    },
+    {
+      "name": "Toggle",
+      "source": "carbon-components-svelte/src/Toggle/Toggle.svelte",
+      "target": "src/lib/toggle/Toggle.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/toggle.md"],
+      "workScope": "core",
+      "coreComponent": "Toggle"
+    },
+    {
+      "name": "ToggleSkeleton",
+      "source": "carbon-components-svelte/src/Toggle/ToggleSkeleton.svelte",
+      "target": "src/lib/toggle/ToggleSkeleton.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/toggle.md"],
+      "workScope": "core",
+      "coreComponent": "Toggle"
+    },
+    {
+      "name": "ToggleButton",
+      "source": "carbon-components-svelte/src/ToggleButtonGroup/ToggleButton.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "ToggleButtonGroup",
+      "source": "carbon-components-svelte/src/ToggleButtonGroup/ToggleButtonGroup.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Toggletip",
+      "source": "carbon-components-svelte/src/Toggletip/Toggletip.svelte",
+      "target": "src/lib/tooltip/Toggletip.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/toggletip.md"],
+      "workScope": "core",
+      "coreComponent": "Toggletip"
+    },
+    {
+      "name": "ToggletipFooter",
+      "source": "carbon-components-svelte/src/Toggletip/ToggletipFooter.svelte",
+      "target": "src/lib/tooltip/ToggletipFooter.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/toggletip.md"],
+      "workScope": "core",
+      "coreComponent": "Toggletip"
+    },
+    {
+      "name": "Tooltip",
+      "source": "carbon-components-svelte/src/Tooltip/Tooltip.svelte",
+      "target": "src/lib/tooltip/Tooltip.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tooltip.md"],
+      "workScope": "core",
+      "coreComponent": "Tooltip"
+    },
+    {
+      "name": "TooltipFooter",
+      "source": "carbon-components-svelte/src/Tooltip/TooltipFooter.svelte",
+      "target": "src/lib/tooltip/TooltipFooter.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tooltip.md"],
+      "workScope": "core",
+      "coreComponent": "Tooltip"
+    },
+    {
+      "name": "TooltipDefinition",
+      "source": "carbon-components-svelte/src/TooltipDefinition/TooltipDefinition.svelte",
+      "target": "src/lib/tooltip/TooltipDefinition.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tooltip.md"],
+      "workScope": "core",
+      "coreComponent": "Tooltip"
+    },
+    {
+      "name": "TooltipIcon",
+      "source": "carbon-components-svelte/src/TooltipIcon/TooltipIcon.svelte",
+      "target": "src/lib/tooltip/TooltipIcon.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tooltip-icon.md"],
+      "workScope": "core",
+      "coreComponent": "Tooltip"
+    },
+    {
+      "name": "TreeView",
+      "source": "carbon-components-svelte/src/TreeView/TreeView.svelte",
+      "target": "src/lib/tree-view/TreeView.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/tree-view.md"],
+      "workScope": "core",
+      "coreComponent": "Tree view"
+    },
+    {
+      "name": "Truncate",
+      "source": "carbon-components-svelte/src/Truncate/Truncate.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "Content",
+      "source": "carbon-components-svelte/src/UIShell/Content.svelte",
+      "target": "src/lib/ui-shell/Content.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-content.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "Header",
+      "source": "carbon-components-svelte/src/UIShell/Header.svelte",
+      "target": "src/lib/ui-shell/Header.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-header.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "HeaderAction",
+      "source": "carbon-components-svelte/src/UIShell/HeaderAction.svelte",
+      "target": "src/lib/ui-shell/HeaderAction.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-right-panel.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "HeaderActionLink",
+      "source": "carbon-components-svelte/src/UIShell/HeaderActionLink.svelte",
+      "target": "src/lib/ui-shell/HeaderActionLink.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-right-panel.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "HeaderGlobalAction",
+      "source": "carbon-components-svelte/src/UIShell/HeaderGlobalAction.svelte",
+      "target": "src/lib/ui-shell/HeaderGlobalAction.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-right-panel.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "HeaderNav",
+      "source": "carbon-components-svelte/src/UIShell/HeaderNav.svelte",
+      "target": "src/lib/ui-shell/HeaderNav.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-header.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "HeaderNavItem",
+      "source": "carbon-components-svelte/src/UIShell/HeaderNavItem.svelte",
+      "target": "src/lib/ui-shell/HeaderNavItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-header.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "HeaderNavMenu",
+      "source": "carbon-components-svelte/src/UIShell/HeaderNavMenu.svelte",
+      "target": "src/lib/ui-shell/HeaderNavMenu.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-header.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "HeaderPanelDivider",
+      "source": "carbon-components-svelte/src/UIShell/HeaderPanelDivider.svelte",
+      "target": "src/lib/ui-shell/HeaderPanelDivider.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-right-panel.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "HeaderPanelLink",
+      "source": "carbon-components-svelte/src/UIShell/HeaderPanelLink.svelte",
+      "target": "src/lib/ui-shell/HeaderPanelLink.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-right-panel.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "HeaderPanelLinks",
+      "source": "carbon-components-svelte/src/UIShell/HeaderPanelLinks.svelte",
+      "target": "src/lib/ui-shell/HeaderPanelLinks.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-right-panel.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "HeaderSearch",
+      "source": "carbon-components-svelte/src/UIShell/HeaderSearch.svelte",
+      "target": "src/lib/ui-shell/HeaderSearch.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-header.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "HeaderSideNavItems",
+      "source": "carbon-components-svelte/src/UIShell/HeaderSideNavItems.svelte",
+      "target": "src/lib/ui-shell/HeaderSideNavItems.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-header.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "HeaderSwitcher",
+      "source": "carbon-components-svelte/src/UIShell/HeaderSwitcher.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "HeaderUtilities",
+      "source": "carbon-components-svelte/src/UIShell/HeaderUtilities.svelte",
+      "target": "src/lib/ui-shell/HeaderUtilities.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-header.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "ProfileMenu",
+      "source": "carbon-components-svelte/src/UIShell/ProfileMenu.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "ProfileMenuDetail",
+      "source": "carbon-components-svelte/src/UIShell/ProfileMenuDetail.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "ProfileMenuDivider",
+      "source": "carbon-components-svelte/src/UIShell/ProfileMenuDivider.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "ProfileMenuHeader",
+      "source": "carbon-components-svelte/src/UIShell/ProfileMenuHeader.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "ProfileMenuItem",
+      "source": "carbon-components-svelte/src/UIShell/ProfileMenuItem.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "ProfileMenuList",
+      "source": "carbon-components-svelte/src/UIShell/ProfileMenuList.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "SideNav",
+      "source": "carbon-components-svelte/src/UIShell/SideNav.svelte",
+      "target": "src/lib/ui-shell/SideNav.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-left-panel.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "SideNavDivider",
+      "source": "carbon-components-svelte/src/UIShell/SideNavDivider.svelte",
+      "target": "src/lib/ui-shell/SideNavDivider.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-left-panel.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "SideNavItems",
+      "source": "carbon-components-svelte/src/UIShell/SideNavItems.svelte",
+      "target": "src/lib/ui-shell/SideNavItems.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-left-panel.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "SideNavLink",
+      "source": "carbon-components-svelte/src/UIShell/SideNavLink.svelte",
+      "target": "src/lib/ui-shell/SideNavLink.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-left-panel.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "SideNavMenu",
+      "source": "carbon-components-svelte/src/UIShell/SideNavMenu.svelte",
+      "target": "src/lib/ui-shell/SideNavMenu.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-left-panel.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "SideNavMenuItem",
+      "source": "carbon-components-svelte/src/UIShell/SideNavMenuItem.svelte",
+      "target": "src/lib/ui-shell/SideNavMenuItem.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-left-panel.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "SkipToContent",
+      "source": "carbon-components-svelte/src/UIShell/SkipToContent.svelte",
+      "target": "src/lib/ui-shell/SkipToContent.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/ui-shell-header.md"],
+      "workScope": "core",
+      "coreComponent": "UI shell"
+    },
+    {
+      "name": "UnorderedList",
+      "source": "carbon-components-svelte/src/UnorderedList/UnorderedList.svelte",
+      "target": "src/lib/list/UnorderedList.svelte",
+      "status": "verified",
+      "evidence": ["docs/components/list.md"],
+      "workScope": "core",
+      "coreComponent": "List"
+    },
+    {
+      "name": "UserAvatar",
+      "source": "carbon-components-svelte/src/UserAvatar/UserAvatar.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "UserAvatarGroup",
+      "source": "carbon-components-svelte/src/UserAvatarGroup/UserAvatarGroup.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    },
+    {
+      "name": "VirtualList",
+      "source": "carbon-components-svelte/src/VirtualList/VirtualList.svelte",
+      "target": null,
+      "status": "pending",
+      "evidence": [],
+      "workScope": "excluded"
+    }
+  ],
+  "coreComponents": [
+    {
+      "name": "Accordion",
+      "status": "verified"
+    },
+    {
+      "name": "AI label",
+      "status": "verified"
+    },
+    {
+      "name": "Breadcrumb",
+      "status": "verified"
+    },
+    {
+      "name": "Button",
+      "status": "verified"
+    },
+    {
+      "name": "Checkbox",
+      "status": "verified"
+    },
+    {
+      "name": "Code snippet",
+      "status": "verified"
+    },
+    {
+      "name": "Contained list",
+      "status": "verified"
+    },
+    {
+      "name": "Content switcher",
+      "status": "verified"
+    },
+    {
+      "name": "Data table",
+      "status": "verified"
+    },
+    {
+      "name": "Date picker",
+      "status": "verified"
+    },
+    {
+      "name": "Dropdown",
+      "status": "verified"
+    },
+    {
+      "name": "File uploader",
+      "status": "verified"
+    },
+    {
+      "name": "Form",
+      "status": "verified"
+    },
+    {
+      "name": "Inline loading",
+      "status": "verified"
+    },
+    {
+      "name": "Link",
+      "status": "verified"
+    },
+    {
+      "name": "List",
+      "status": "verified"
+    },
+    {
+      "name": "Loading",
+      "status": "verified"
+    },
+    {
+      "name": "Menu",
+      "status": "verified"
+    },
+    {
+      "name": "Menu buttons",
+      "status": "verified"
+    },
+    {
+      "name": "Modal",
+      "status": "verified"
+    },
+    {
+      "name": "Multiselect",
+      "status": "verified"
+    },
+    {
+      "name": "Notification",
+      "status": "verified"
+    },
+    {
+      "name": "Number input",
+      "status": "verified"
+    },
+    {
+      "name": "Pagination",
+      "status": "verified"
+    },
+    {
+      "name": "Popover",
+      "status": "verified"
+    },
+    {
+      "name": "Progress bar",
+      "status": "verified"
+    },
+    {
+      "name": "Progress indicator",
+      "status": "verified"
+    },
+    {
+      "name": "Radio button",
+      "status": "verified"
+    },
+    {
+      "name": "Search",
+      "status": "verified"
+    },
+    {
+      "name": "Select",
+      "status": "verified"
+    },
+    {
+      "name": "Slider",
+      "status": "verified"
+    },
+    {
+      "name": "Structured list",
+      "status": "verified"
+    },
+    {
+      "name": "Tabs",
+      "status": "verified"
+    },
+    {
+      "name": "Tag",
+      "status": "verified"
+    },
+    {
+      "name": "Text input",
+      "status": "verified"
+    },
+    {
+      "name": "Tile",
+      "status": "verified"
+    },
+    {
+      "name": "Toggle",
+      "status": "verified"
+    },
+    {
+      "name": "Toggletip",
+      "status": "verified"
+    },
+    {
+      "name": "Tooltip",
+      "status": "verified"
+    },
+    {
+      "name": "Tree view",
+      "status": "verified"
+    },
+    {
+      "name": "UI shell",
+      "status": "verified"
+    }
+  ]
+}

@@ -1,0 +1,1534 @@
+{
+  "source": "@carbon/react",
+  "version": "1.118.0",
+  "gitHead": "44f90d8d6b24889af06cee1422ceb37f58e40bed",
+  "cases": [
+    {
+      "fluid": false,
+      "mode": "none",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": false,
+            "revert": false,
+            "size": null,
+            "wrappers": 0,
+            "generic": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "ai",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "slug",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 0,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 이전 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "slug-revert",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 0,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "both",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 0,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 이전 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "generic",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": false,
+            "revert": false,
+            "size": null,
+            "wrappers": 1,
+            "generic": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "generic-text",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": false,
+            "revert": false,
+            "size": null,
+            "wrappers": 1,
+            "generic": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "slug-generic",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": false,
+            "revert": false,
+            "size": null,
+            "wrappers": 0,
+            "generic": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "empty",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": false,
+            "revert": false,
+            "size": null,
+            "wrappers": 1,
+            "generic": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "revert",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "inline-ai",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "inline-small",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "none",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": false,
+            "revert": false,
+            "size": null,
+            "wrappers": 0,
+            "generic": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "ai",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "slug",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 0,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 이전 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "slug-revert",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 0,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "both",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 0,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 이전 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "generic",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": false,
+            "revert": false,
+            "size": null,
+            "wrappers": 1,
+            "generic": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "generic-text",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": false,
+            "revert": false,
+            "size": null,
+            "wrappers": 1,
+            "generic": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "slug-generic",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": false,
+            "revert": false,
+            "size": null,
+            "wrappers": 0,
+            "generic": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "empty",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": false,
+            "revert": false,
+            "size": null,
+            "wrappers": 1,
+            "generic": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "revert",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "inline-ai",
+      "props": {},
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "inline-small",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "ai",
+      "props": {
+        "disabled": true
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "disabled": "",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "ai",
+      "props": {
+        "readonly": true
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "readonly": "",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "ai",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "aria-invalid": "true",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["오류"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "ai",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["경고"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "ai",
+      "props": {
+        "hideSteppers": true
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "revert",
+      "props": {
+        "disabled": true
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "disabled": "",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "revert",
+      "props": {
+        "readonly": true
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "readonly": "",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "revert",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "aria-invalid": "true",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["오류"],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "revert",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["경고"],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "revert",
+      "props": {
+        "hideSteppers": true
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "ai",
+      "props": {
+        "disabled": true
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "disabled": "",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "ai",
+      "props": {
+        "readonly": true
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "readonly": "",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "ai",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "aria-invalid": "true",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["오류"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "ai",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["경고"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "ai",
+      "props": {
+        "hideSteppers": true
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "revert",
+      "props": {
+        "disabled": true
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "disabled": "",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "revert",
+      "props": {
+        "readonly": true
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "readonly": "",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "revert",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "aria-invalid": "true",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["오류"],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "revert",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["경고"],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": true,
+      "mode": "revert",
+      "props": {
+        "hideSteppers": true
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": [],
+          "ai": {
+            "hasAI": true,
+            "revert": true,
+            "size": "revert",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-labelledby": "$TOOLTIP"
+            },
+            "linkedContent": false,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "ai",
+      "props": {
+        "size": "sm"
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "ai",
+      "props": {
+        "size": "xl"
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "7",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    },
+    {
+      "fluid": false,
+      "mode": "ai",
+      "props": {
+        "value": 0
+      },
+      "semantic": [
+        {
+          "input": {
+            "id": "number-ai-first",
+            "name": "number-first",
+            "type": "number",
+            "pattern": "[0-9]+",
+            "data-native": "숫자",
+            "value": "0",
+            "step": "1"
+          },
+          "described": ["숫자 도움말"],
+          "ai": {
+            "hasAI": true,
+            "revert": false,
+            "size": "mini",
+            "wrappers": 1,
+            "generic": false,
+            "button": {
+              "type": "button",
+              "aria-label": "AI 설명",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "linkedContent": true,
+            "leaked": false
+          }
+        }
+      ]
+    }
+  ],
+  "wrapped": [
+    {
+      "input": {
+        "id": "number-ai-first",
+        "name": "number-first",
+        "type": "number",
+        "pattern": "[0-9]+",
+        "data-native": "숫자",
+        "value": "7",
+        "step": "1"
+      },
+      "described": ["숫자 도움말"],
+      "ai": {
+        "hasAI": true,
+        "revert": false,
+        "size": "xl",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 설명",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    }
+  ]
+}

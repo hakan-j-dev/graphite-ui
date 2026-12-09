@@ -1,0 +1,2067 @@
+{
+  "source": "@carbon/react",
+  "version": "1.118.0",
+  "gitHead": "44f90d8d6b24889af06cee1422ceb37f58e40bed",
+  "cases": [
+    {
+      "kind": "container",
+      "aiEnabled": false,
+      "mode": "none",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "container",
+      "aiEnabled": false,
+      "mode": "ai",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": [
+          {
+            "size": "lg",
+            "button": {
+              "type": "button",
+              "aria-label": "AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "container",
+      "aiEnabled": false,
+      "mode": "generic",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "container",
+      "aiEnabled": true,
+      "mode": "none",
+      "semantic": {
+        "fullAI": true,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "container",
+      "aiEnabled": true,
+      "mode": "ai",
+      "semantic": {
+        "fullAI": true,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": [
+          {
+            "size": "lg",
+            "button": {
+              "type": "button",
+              "aria-label": "AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "container",
+      "aiEnabled": true,
+      "mode": "generic",
+      "semantic": {
+        "fullAI": true,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "header",
+      "sortable": false,
+      "mode": "none",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "th",
+                "columnAI": false,
+                "text": "열"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "header",
+      "sortable": false,
+      "mode": "ai",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "th",
+                "columnAI": false,
+                "text": "열"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "header",
+      "sortable": false,
+      "mode": "generic",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "th",
+                "columnAI": false,
+                "text": "열 일반 장식"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "header",
+      "sortable": false,
+      "mode": "slug",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "th",
+                "columnAI": false,
+                "text": "열"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "header",
+      "sortable": false,
+      "mode": "both",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "th",
+                "columnAI": false,
+                "text": "열"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "header",
+      "sortable": true,
+      "mode": "none",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "th",
+                "columnAI": false,
+                "text": "열"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "header",
+      "sortable": true,
+      "mode": "ai",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "th",
+                "columnAI": false,
+                "text": "열"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "header",
+      "sortable": true,
+      "mode": "generic",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "th",
+                "columnAI": false,
+                "text": "열 일반 장식"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "header",
+      "sortable": true,
+      "mode": "slug",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "th",
+                "columnAI": false,
+                "text": "열"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "header",
+      "sortable": true,
+      "mode": "both",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "th",
+                "columnAI": false,
+                "text": "열"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "row",
+      "selected": false,
+      "mode": "none",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "row",
+      "selected": false,
+      "mode": "ai",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "row",
+      "selected": false,
+      "mode": "generic",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "row",
+      "selected": false,
+      "mode": "slug",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "row",
+      "selected": true,
+      "mode": "none",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": true,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "row",
+      "selected": true,
+      "mode": "ai",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": true,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "row",
+      "selected": true,
+      "mode": "generic",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": true,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "row",
+      "selected": true,
+      "mode": "slug",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": true,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": false,
+      "selected": false,
+      "mode": "none",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "false",
+            "controls": "expanded"
+          }
+        ],
+        "ai": []
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": false,
+      "selected": false,
+      "mode": "ai",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "false",
+            "controls": "expanded"
+          }
+        ],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": false,
+      "selected": false,
+      "mode": "generic",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "false",
+            "controls": "expanded"
+          }
+        ],
+        "ai": []
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": false,
+      "selected": false,
+      "mode": "slug",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "false",
+            "controls": "expanded"
+          }
+        ],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": false,
+      "selected": true,
+      "mode": "none",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": true,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "false",
+            "controls": "expanded"
+          }
+        ],
+        "ai": []
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": false,
+      "selected": true,
+      "mode": "ai",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": true,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "false",
+            "controls": "expanded"
+          }
+        ],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": false,
+      "selected": true,
+      "mode": "generic",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": true,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "false",
+            "controls": "expanded"
+          }
+        ],
+        "ai": []
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": false,
+      "selected": true,
+      "mode": "slug",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": true,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "false",
+            "controls": "expanded"
+          }
+        ],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": true,
+      "selected": false,
+      "mode": "none",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "true",
+            "controls": "expanded"
+          }
+        ],
+        "ai": []
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": true,
+      "selected": false,
+      "mode": "ai",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "true",
+            "controls": "expanded"
+          }
+        ],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": true,
+      "selected": false,
+      "mode": "generic",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "true",
+            "controls": "expanded"
+          }
+        ],
+        "ai": []
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": true,
+      "selected": false,
+      "mode": "slug",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "true",
+            "controls": "expanded"
+          }
+        ],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": true,
+      "selected": true,
+      "mode": "none",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": true,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "true",
+            "controls": "expanded"
+          }
+        ],
+        "ai": []
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": true,
+      "selected": true,
+      "mode": "ai",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": true,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "true",
+            "controls": "expanded"
+          }
+        ],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": true,
+      "selected": true,
+      "mode": "generic",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": true,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "true",
+            "controls": "expanded"
+          }
+        ],
+        "ai": []
+      }
+    },
+    {
+      "kind": "expand",
+      "expanded": true,
+      "selected": true,
+      "mode": "slug",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": true,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "true",
+            "controls": "expanded"
+          }
+        ],
+        "ai": [
+          {
+            "size": "mini",
+            "button": {
+              "type": "button",
+              "aria-label": "이전 AI 생성 근거",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "row",
+      "mode": "slug-text",
+      "selected": false,
+      "expanded": false,
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "row",
+      "mode": "slug-generic",
+      "selected": false,
+      "expanded": false,
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "일반 장식"
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "row",
+      "mode": "slug-empty",
+      "selected": false,
+      "expanded": false,
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "row",
+      "mode": "slug-mixed",
+      "selected": false,
+      "expanded": false,
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "앞 중간 뒤"
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "expand",
+      "mode": "slug-text",
+      "selected": false,
+      "expanded": true,
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "true",
+            "controls": "expanded"
+          }
+        ],
+        "ai": []
+      }
+    },
+    {
+      "kind": "expand",
+      "mode": "slug-generic",
+      "selected": false,
+      "expanded": true,
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "일반 장식"
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "true",
+            "controls": "expanded"
+          }
+        ],
+        "ai": []
+      }
+    },
+    {
+      "kind": "expand",
+      "mode": "slug-empty",
+      "selected": false,
+      "expanded": true,
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "true",
+            "controls": "expanded"
+          }
+        ],
+        "ai": []
+      }
+    },
+    {
+      "kind": "expand",
+      "mode": "slug-mixed",
+      "selected": false,
+      "expanded": true,
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "앞 중간 뒤"
+              },
+              {
+                "tag": "td",
+                "headers": "expand",
+                "columnAI": false,
+                "text": ""
+              },
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          },
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "colspan": "3",
+                "columnAI": false,
+                "text": "상세"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [
+          {
+            "label": "행 펼침",
+            "expanded": "true",
+            "controls": "expanded"
+          }
+        ],
+        "ai": []
+      }
+    },
+    {
+      "kind": "cell",
+      "column": false,
+      "mode": "none",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "cell",
+      "column": true,
+      "mode": "none",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": true,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": []
+      }
+    },
+    {
+      "kind": "cell",
+      "column": false,
+      "mode": "inline",
+      "semantic": {
+        "fullAI": false,
+        "rows": [
+          {
+            "selected": false,
+            "cells": [
+              {
+                "tag": "td",
+                "columnAI": false,
+                "text": "값"
+              }
+            ]
+          }
+        ],
+        "expandedButtons": [],
+        "ai": [
+          {
+            "size": "md",
+            "button": {
+              "type": "button",
+              "aria-label": "",
+              "aria-expanded": "false",
+              "aria-controls": "$CONTENT"
+            },
+            "toggletip": {
+              "tag": "span"
+            },
+            "linkedContent": true
+          }
+        ]
+      }
+    }
+  ]
+}

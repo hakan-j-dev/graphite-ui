@@ -1,0 +1,519 @@
+/*
+생성 파일. 직접 수정하지 않는다.
+출처: @carbon/layout 11.62.0, @carbon/grid 11.65.0, @carbon/styles 1.118.0, carbon-components-svelte 0.113.1.
+원본 간격·크기·breakpoint와 2x CSS Grid를 연결한다. Grid 열의 거터는 원본처럼 grid-2x-column에 적용한다.
+생성: npm --prefix references/carbon-reference run export:tokens
+라이선스: references/carbon-reference/licenses/Apache-2.0.txt
+*/
+
+:root {
+  --cds-action-set-quarter-max-inline-size: 14.5rem;
+  --cds-ai-input-gradient: linear-gradient( 0deg, var(--cds-ai-aura-start-sm) 0%, 15%, var(--cds-ai-aura-end) 50%, transparent 100% );
+  --cds-ai-label-2xs-block-size: 1.25rem;
+  --cds-ai-label-2xs-inline-size: 1.25rem;
+  --cds-ai-label-action-radius: 0.4375rem;
+  --cds-ai-label-actions-backdrop-filter: blur(85px);
+  --cds-ai-label-actions-background: rgb(0, 0, 0, 0.01);
+  --cds-ai-label-background: linear-gradient( to top, var(--cds-ai-popover-background) 0%, var(--cds-ai-aura-start) 0%, 15%, var(--cds-ai-aura-end) 50% ) padding-box, linear-gradient(to top, var(--cds-ai-popover-background), var(--cds-ai-popover-background)) padding-box, linear-gradient(to bottom, var(--cds-ai-border-start), var(--cds-ai-border-end)) border-box, linear-gradient(to top, var(--cds-ai-popover-background), var(--cds-ai-popover-background)) border-box;
+  --cds-ai-label-body-max-inline-size: 20rem;
+  --cds-ai-label-caret-seam-offset: -0.15625rem;
+  --cds-ai-label-caret-seam-size: 0.875rem;
+  --cds-ai-label-caret-side-offset: 0.375rem;
+  --cds-ai-label-inline-radius: 0.0625rem;
+  --cds-ai-label-lg-block-size: 3rem;
+  --cds-ai-label-lg-inline-size: 3rem;
+  --cds-ai-label-md-block-size: 2.5rem;
+  --cds-ai-label-md-inline-size: 2.5rem;
+  --cds-ai-label-min-inline-size: 17.5rem;
+  --cds-ai-label-mini-block-size: 1rem;
+  --cds-ai-label-mini-inline-size: 1rem;
+  --cds-ai-label-popover-offset: 0.8125rem;
+  --cds-ai-label-radius: 0.5rem;
+  --cds-ai-label-shadow: inset 0 -80px 70px -65px var(--cds-ai-inner-shadow), -40px 44px 60px -24px var(--cds-ai-popover-shadow-outer-01), -56px 64px 64px -24px var(--cds-ai-popover-shadow-outer-02);
+  --cds-ai-label-sm-block-size: 2rem;
+  --cds-ai-label-sm-inline-size: 2rem;
+  --cds-ai-label-static-rounding-offset: 0.1px;
+  --cds-ai-label-xl-block-size: 4rem;
+  --cds-ai-label-xl-inline-size: 4rem;
+  --cds-ai-label-xs-block-size: 1.5rem;
+  --cds-ai-label-xs-inline-size: 1.5rem;
+  --cds-badge-indicator-radius: 100px;
+  --cds-border-radius-00: 0px;
+  --cds-border-radius-02: 0.125rem;
+  --cds-border-radius-04: 0.25rem;
+  --cds-border-radius-08: 0.5rem;
+  --cds-border-radius-16: 1rem;
+  --cds-border-radius-24: 1.5rem;
+  --cds-border-radius-max: 999999px;
+  --cds-box-shadow: 0 2px 6px #0003;
+  --cds-breadcrumb-overflow-caret-size: 0.4375rem;
+  --cds-breadcrumb-overflow-height: 1.125rem;
+  --cds-breadcrumb-overflow-small-icon-offset: 0.1875rem;
+  --cds-breadcrumb-overflow-underline-width: 0.75rem;
+  --cds-breadcrumb-skeleton-width: 6.25rem;
+  --cds-breadcrumb-small-icon-size: .875rem;
+  --cds-button-expressive-icon-padding-inline: 13px;
+  --cds-button-focus-color: initial;
+  --cds-button-max-inline-size: 20rem;
+  --cds-button-set-max-inline-size: 12.25rem;
+  --cds-button-skeleton-inline-size: 9.375rem;
+  --cds-button-xs-padding-block-start: 1.5px;
+  --cds-choice-ai-inline-block-offset: -0.0625rem;
+  --cds-choice-skeleton-label-width: 6.25rem;
+  --cds-code-snippet-max-inline-size: 48rem;
+  --cds-code-snippet-skeleton-multi-height: 6.125rem;
+  --cds-code-snippet-skeleton-single-height: 3.5rem;
+  --cds-combo-button-gap: 1px;
+  --cds-contained-list-item-overlap: -1px;
+  --cds-data-table-ai-background: linear-gradient( to right, var(--cds-ai-aura-start-sm) 0%, var(--cds-ai-aura-end) 50%, transparent 50% );
+  --cds-data-table-ai-border-background: linear-gradient(to top, var(--cds-ai-border-end), var(--cds-ai-border-start));
+  --cds-data-table-ai-border-size: 1px;
+  --cds-data-table-ai-decorator-xl-offset: 1px;
+  --cds-data-table-ai-full-background: linear-gradient( to top, var(--cds-ai-aura-start) 0%, var(--cds-ai-aura-end) 50%, transparent 50% );
+  --cds-data-table-ai-header-shadow: inset 0 1px var(--cds-ai-border-strong);
+  --cds-data-table-ai-hover-background: linear-gradient( to right, var(--cds-ai-aura-hover-start) 0%, 15%, var(--cds-ai-aura-hover-end) 50% ), var(--cds-ai-aura-hover-background);
+  --cds-data-table-ai-row-shadow: inset 1px 0 var(--cds-ai-border-strong);
+  --cds-data-table-ai-selected-background: linear-gradient( to right, var(--cds-ai-aura-start-sm) 0%, var(--cds-ai-aura-end) 50%, transparent 50% ), var(--cds-layer-selected);
+  --cds-data-table-cell-padding-block-end: 0.375rem;
+  --cds-data-table-cell-padding-block-start: 0.4375rem;
+  --cds-data-table-expand-xl-padding-block-end: 1.375rem;
+  --cds-data-table-expand-xl-padding-block-start: 0.625rem;
+  --cds-data-table-expanded-control-padding: 5.5rem;
+  --cds-data-table-expanded-padding: 3.5rem;
+  --cds-data-table-expanded-two-control-padding: 7.5rem;
+  --cds-data-table-header-label-padding-block: 0.4375rem;
+  --cds-data-table-selection-adjacent-padding: 0.375rem;
+  --cds-data-table-selection-padding-block: 0.1875rem;
+  --cds-data-table-selection-xl-padding-block-start: 0.8125rem;
+  --cds-data-table-sort-duration: 250ms;
+  --cds-data-table-sort-easing: cubic-bezier(0.5, 0, 0.1, 1);
+  --cds-data-table-sticky-max-height: 18.75rem;
+  --cds-date-picker-calendar-height: 21rem;
+  --cds-date-picker-calendar-width: 18rem;
+  --cds-date-picker-days-height: 15.375rem;
+  --cds-date-picker-fluid-icon-offset: 2.6875rem;
+  --cds-date-picker-fluid-label-offset: 0.8125rem;
+  --cds-date-picker-fluid-skeleton-value-offset: 2.25rem;
+  --cds-date-picker-month-height: 1.75rem;
+  --cds-date-picker-range-gap: 0.0625rem;
+  --cds-date-picker-range-width: 8.96875rem;
+  --cds-date-picker-select-calendar-height: 14rem;
+  --cds-date-picker-select-grid-margin-block-end: .1875rem;
+  --cds-date-picker-select-grid-margin-block-start: .625rem;
+  --cds-date-picker-select-grid-margin-inline: .0625rem;
+  --cds-date-picker-select-grid-padding: .625rem;
+  --cds-date-picker-short-width: 5.7rem;
+  --cds-date-picker-simple-invalid-width: 9.5rem;
+  --cds-date-picker-simple-width: 7.5rem;
+  --cds-date-picker-today-offset: 0.4375rem;
+  --cds-date-picker-year-arrow-down: 0.6875rem;
+  --cds-date-picker-year-arrow-left: 2.6rem;
+  --cds-date-picker-year-width: 3.75rem;
+  --cds-definition-tooltip-offset: 0.625rem;
+  --cds-file-uploader-drop-block-size: 6rem;
+  --cds-file-uploader-error-padding-field: 0.6875rem;
+  --cds-file-uploader-error-padding-small: 0.4375rem;
+  --cds-file-uploader-filename-wrap-invalid-max-size: 15.5rem;
+  --cds-file-uploader-filename-wrap-max-size: 17.5rem;
+  --cds-file-uploader-filename-wrap-narrow-max-size: 13.5rem;
+  --cds-file-uploader-filename-wrap-offset: 1px;
+  --cds-file-uploader-max-inline-size: 20rem;
+  --cds-file-uploader-skeleton-button-size: 9.375rem;
+  --cds-file-uploader-skeleton-description-size: 14.0625rem;
+  --cds-file-uploader-skeleton-title-size: 6.25rem;
+  --cds-file-uploader-tooltip-caret-size: .3125rem;
+  --cds-file-uploader-tooltip-max-size: 13rem;
+  --cds-file-uploader-tooltip-offset: .8125rem;
+  --cds-file-uploader-tooltip-padding: .1875rem;
+  --cds-fluid-form-label-offset: .8125rem;
+  --cds-fluid-input-skeleton-label-offset: 2.25rem;
+  --cds-fluid-list-box-ai-block-offset: 2.625rem;
+  --cds-fluid-list-box-ai-filled-status-padding: 5.5rem;
+  --cds-fluid-list-box-selection-inline-offset: 2.5625rem;
+  --cds-fluid-number-input-ai-block-offset: 2.6875rem;
+  --cds-fluid-number-input-ai-padding-inline-end: 7.5rem;
+  --cds-fluid-number-input-ai-status-inline-offset: 5.5rem;
+  --cds-fluid-number-input-divider-offset: 3.9375rem;
+  --cds-fluid-number-input-label-offset: 0.8125rem;
+  --cds-fluid-number-input-padding-block-end: 0.8125rem;
+  --cds-fluid-number-input-status-offset: 4.5625rem;
+  --cds-fluid-number-input-stepper-offset: 1.4375rem;
+  --cds-fluid-password-input-toggle-offset: 1.625rem;
+  --cds-fluid-select-ai-block-start: 2.625rem;
+  --cds-fluid-select-arrow-offset: 2.125rem;
+  --cds-fluid-select-label-offset: 0.8125rem;
+  --cds-fluid-select-padding-block-end: 0.8125rem;
+  --cds-fluid-select-skeleton-label-offset: 2.25rem;
+  --cds-fluid-select-status-offset: 4.5625rem;
+  --cds-fluid-spacing-01: 0;
+  --cds-fluid-spacing-02: 2vw;
+  --cds-fluid-spacing-03: 5vw;
+  --cds-fluid-spacing-04: 10vw;
+  --cds-fluid-text-area-invalid-margin-block-start: 1.875rem;
+  --cds-fluid-text-area-invalid-padding-inline: 0.875rem;
+  --cds-fluid-text-area-label-offset: 0.8125rem;
+  --cds-fluid-text-area-padding-block-end: 0.8125rem;
+  --cds-fluid-text-input-ai-label-block-offset: 2.625rem;
+  --cds-fluid-text-input-label-offset: 0.8125rem;
+  --cds-fluid-text-input-padding-block-end: 0.8125rem;
+  --cds-fluid-text-input-status-offset: 5rem;
+  --cds-form-group-icon-margin-left: .1875rem;
+  --cds-form-group-icon-margin-top: .0625rem;
+  --cds-form-skeleton-label-height: 0.875rem;
+  --cds-form-skeleton-label-width: 4.6875rem;
+  --cds-grid-columns: 4;
+  --cds-grid-gutter: 2rem;
+  --cds-grid-margin: 0;
+  --cds-header-nav-current-indicator-size: 3px;
+  --cds-header-nav-focus-indicator-size: 5px;
+  --cds-header-nav-menu-shadow: 0 4px 8px 0 rgb(0 0 0 / 50%);
+  --cds-header-nav-menu-width: 12.5rem;
+  --cds-header-panel-divider-width: 14rem;
+  --cds-header-panel-link-padding-block: .375rem;
+  --cds-header-search-duration: 110ms;
+  --cds-header-search-easing: cubic-bezier(.2,0,.38,.9);
+  --cds-header-search-max-width: 28rem;
+  --cds-header-search-menu-max-height: min(22.5rem,100vh - 3rem);
+  --cds-header-search-menu-shadow: 0 4px 8px #00000026;
+  --cds-header-search-result-duration: 70ms;
+  --cds-header-search-result-easing: cubic-bezier(.2,0,.38,.9);
+  --cds-header-search-result-padding-block: 6px;
+  --cds-icon-size-01: 1rem;
+  --cds-icon-size-02: 1.25rem;
+  --cds-link-focus-text-color: initial;
+  --cds-link-hover-text-color: initial;
+  --cds-link-text-color: initial;
+  --cds-link-visited-text-color: initial;
+  --cds-list-box-ai-block-margin: 0.03125rem;
+  --cds-list-box-ai-divider-offset: 0.5625rem;
+  --cds-list-box-ai-filled-status-padding: 8.5625rem;
+  --cds-list-box-ai-inline-offset: calc(var(--cds-spacing-08) + 0.5625rem);
+  --cds-list-box-ai-selected-inline-offset: calc(var(--cds-spacing-10) + 1.125rem);
+  --cds-list-box-ai-selected-status-offset: 7.125rem;
+  --cds-list-box-ai-status-offset: 5.0625rem;
+  --cds-list-box-filled-padding: 4.375rem;
+  --cds-list-box-filled-status-offset: 5.125rem;
+  --cds-list-box-filled-status-padding: 6.5625rem;
+  --cds-list-box-selection-divider-margin: 2.0625rem;
+  --cds-list-box-selection-inline-offset: 2.8125rem;
+  --cds-loading-circumference: 276.4608;
+  --cds-loading-initial-duration: 10ms;
+  --cds-loading-size: 5.5rem;
+  --cds-loading-small-stroke-offset: 143.75961600000002;
+  --cds-loading-spin-duration: 690ms;
+  --cds-loading-stop-duration: 700ms;
+  --cds-loading-stop-easing: cubic-bezier(0, 0, 0.25, 1);
+  --cds-loading-stroke-easing: cubic-bezier(0.5, 0, 0.1, 1);
+  --cds-loading-stroke-offset: 52.527551999999986;
+  --cds-menu-button-min-inline-size: 12rem;
+  --cds-menu-icons-min-inline-size: 12rem;
+  --cds-menu-max-inline-size: 18rem;
+  --cds-menu-min-inline-size: 10rem;
+  --cds-menu-shadow: 0 2px 6px var(--cds-shadow);
+  --cds-modal-ai-background: linear-gradient( to top, var(--cds-layer) 0%, var(--cds-ai-aura-start) 0%, 15%, var(--cds-ai-aura-end) 50% ) padding-box, linear-gradient(to top, var(--cds-layer), var(--cds-layer)) padding-box, linear-gradient(to bottom, var(--cds-ai-border-start), var(--cds-ai-border-end)) border-box, linear-gradient(to top, var(--cds-layer), var(--cds-layer)) border-box;
+  --cds-modal-ai-footer-background: linear-gradient( to top, var(--cds-layer) calc(0% + 64px), var(--cds-ai-aura-start) calc(0% + 64px), 15%, var(--cds-ai-aura-end) 50% ) padding-box, linear-gradient(to top, var(--cds-layer), var(--cds-layer)) padding-box, linear-gradient(to bottom, var(--cds-ai-border-start), var(--cds-ai-border-end)) border-box, linear-gradient(to top, var(--cds-layer), var(--cds-layer)) border-box;
+  --cds-modal-ai-footer-shadow: inset 0 -80px 0 -16px var(--cds-layer), inset 0 -160px 70px -65px var(--cds-ai-inner-shadow), 0 24px 40px -24px var(--cds-ai-drop-shadow);
+  --cds-modal-ai-label-block-offset: 0.625rem;
+  --cds-modal-ai-revert-block-offset: 1.475rem;
+  --cds-modal-ai-shadow: inset 0 -80px 70px -65px var(--cds-ai-inner-shadow), 0 24px 40px -24px var(--cds-ai-drop-shadow);
+  --cds-multi-select-checkbox-check-block-offset: 0.3125rem;
+  --cds-multi-select-checkbox-mixed-block-offset: 0.5625rem;
+  --cds-multi-select-checkbox-padding-inline-start: 1.75rem;
+  --cds-multi-select-fluid-tag-margin-block-start: 1.25rem;
+  --cds-number-input-ai-gap-max: 1.0625rem;
+  --cds-number-input-ai-gap-min: 0.5625rem;
+  --cds-number-input-min-width: 9.375rem;
+  --cds-overflow-menu-action-max-inline-size: 11.25rem;
+  --cds-overflow-menu-connector-size: 3px;
+  --cds-page-header-description-max-inline-size: 40rem;
+  --cds-page-header-eyebrow-gap: .375rem;
+  --cds-page-header-padding-block: 1rem;
+  --cds-page-header-small-padding-block: .75rem;
+  --cds-pagination-inline-size-adjustment: 1px;
+  --cds-pagination-nav-disabled-color: color-mix(in srgb, var(--cds-text-secondary) 50%, transparent);
+  --cds-pagination-nav-page-font-block-size: 0.875rem;
+  --cds-pagination-nav-select-text-indent-offset: 4.5px;
+  --cds-pagination-select-padding-inline-end: 2.25rem;
+  --cds-pagination-skeleton-label-inline-size: 70px;
+  --cds-pagination-skeleton-range-inline-size: 105px;
+  --cds-pagination-skeleton-select-inline-size: 35px;
+  --cds-pagination-text-inline-offset: 0.0625rem;
+  --cds-popover-caret-height: 0.375rem;
+  --cds-popover-caret-offset: initial;
+  --cds-popover-caret-width: 0.75rem;
+  --cds-popover-drop-shadow: drop-shadow(0 var(--cds-spacing-01) var(--cds-spacing-01) rgb(0, 0, 0, 0.2));
+  --cds-popover-offset: initial;
+  --cds-popover-svelte-caret-gap: .5rem;
+  --cds-popover-svelte-caret-shadow: 2px 2px 6px #0003;
+  --cds-popover-svelte-caret-size: .5rem;
+  --cds-popover-svelte-max-width: 23rem;
+  --cds-popover-svelte-shadow: 0 2px 6px var(--cds-shadow);
+  --cds-progress-bar-indeterminate-duration: 1400ms;
+  --cds-progress-indicator-icon-margin-top: 0.625rem;
+  --cds-progress-indicator-label-max-width: 5.5rem;
+  --cds-progress-indicator-optional-margin-top: 1.75rem;
+  --cds-progress-indicator-skeleton-label-height: 0.875rem;
+  --cds-progress-indicator-step-min-width: 7rem;
+  --cds-progress-indicator-step-width: 8rem;
+  --cds-progress-indicator-vertical-step-min-height: 3.625rem;
+  --cds-progress-indicator-vertical-top-offset: 0.0625rem;
+  --cds-radio-appearance-margin-block-end: 0.125rem;
+  --cds-radio-appearance-margin-block-start: 0.0625rem;
+  --cds-radio-appearance-margin-inline-end: 0.625rem;
+  --cds-radio-appearance-margin-inline-start: 0.125rem;
+  --cds-radio-appearance-size: 1.125rem;
+  --cds-radio-focus-offset: 1.5px;
+  --cds-radio-input-margin-block: 0.9rem;
+  --cds-radio-input-margin-inline: 0.63rem;
+  --cds-radio-skeleton-label-height: 1.125rem;
+  --cds-radio-validation-gap: 0.375rem;
+  --cds-select-ai-divider-inline-offset: calc(-1 * var(--cds-spacing-03) - 0.0625rem);
+  --cds-select-ai-divider-width: 0.0625rem;
+  --cds-select-ai-inline-end: calc(var(--cds-spacing-08) + 0.5625rem);
+  --cds-select-ai-margin-block-start: 0.03125rem;
+  --cds-select-ai-revert-inline-end: 2.5625rem;
+  --cds-select-inline-invalid-padding-inline-end: 3.5rem;
+  --cds-shape-indicator-background: #ffffff;
+  --cds-side-nav-resize-handle-offset: .375rem;
+  --cds-side-nav-resize-hover-delay: 150ms;
+  --cds-size-2xl: 5rem;
+  --cds-size-lg: 3rem;
+  --cds-size-md: 2.5rem;
+  --cds-size-sm: 2rem;
+  --cds-size-xl: 4rem;
+  --cds-size-xs: 1.5rem;
+  --cds-skeleton-placeholder-size: 6.25rem;
+  --cds-slider-max-inline-size: 40rem;
+  --cds-slider-midpoint-offset: -0.3125rem;
+  --cds-slider-min-inline-size: 12.5rem;
+  --cds-slider-skeleton-range-label-size: 1.25rem;
+  --cds-slider-thumb-size: 0.875rem;
+  --cds-slider-thumb-track-cover-size: 0.375rem;
+  --cds-slider-tooltip-padding-inline: var(--cds-spacing-03);
+  --cds-slider-tooltip-range-gap: 0.25rem;
+  --cds-slider-tooltip-range-wrapper-block-size: 1.5rem;
+  --cds-slider-tooltip-range-wrapper-inline-size: 1rem;
+  --cds-slider-tooltip-single-gap: var(--cds-spacing-03);
+  --cds-slider-vertical-block-size: 12.5rem;
+  --cds-spacing-01: 0.125rem;
+  --cds-spacing-02: 0.25rem;
+  --cds-spacing-03: 0.5rem;
+  --cds-spacing-04: 0.75rem;
+  --cds-spacing-05: 1rem;
+  --cds-spacing-06: 1.5rem;
+  --cds-spacing-07: 2rem;
+  --cds-spacing-08: 2.5rem;
+  --cds-spacing-09: 3rem;
+  --cds-spacing-10: 4rem;
+  --cds-spacing-11: 5rem;
+  --cds-spacing-12: 6rem;
+  --cds-spacing-13: 10rem;
+  --cds-structured-list-cell-max-inline-size: 36rem;
+  --cds-tabs-item-gap: .0625rem;
+  --cds-tabs-skeleton-inline-size: 10rem;
+  --cds-tabs-skeleton-label-block-size: 0.875rem;
+  --cds-tabs-vertical-inline-size: clamp(12.5rem,20%,20rem);
+  --cds-tag-ai-filter-min-inline-size: 2.00875rem;
+  --cds-tag-ai-inline-margin-start: 0.0625rem;
+  --cds-tag-close-outline-padding: 1px;
+  --cds-tag-close-spacing-sm: 0.3125rem;
+  --cds-tag-max-width: 13rem;
+  --cds-tag-size-sm: 1.125rem;
+  --cds-tag-skeleton-width: 3.75rem;
+  --cds-text-area-min-width: 10rem;
+  --cds-text-area-padding-block-start: 0.6875rem;
+  --cds-text-area-skeleton-height: 6.25rem;
+  --cds-text-input-inline-label-max-width: 8.875rem;
+  --cds-tile-ai-background: linear-gradient( to top, var(--cds-layer) 0%, var(--cds-ai-aura-start) 0%, 15%, var(--cds-ai-aura-end) 50% ) padding-box, linear-gradient(to top, var(--cds-layer), var(--cds-layer)) padding-box, linear-gradient(to bottom, var(--cds-ai-border-start), var(--cds-ai-border-end)) border-box, linear-gradient(to top, var(--cds-layer), var(--cds-layer)) border-box;
+  --cds-tile-ai-hover-background: linear-gradient( to top, var(--cds-ai-aura-hover-start) 0%, 15%, var(--cds-ai-aura-hover-end) 50% ) padding-box, linear-gradient( to top, var(--cds-ai-aura-hover-background), var(--cds-ai-aura-hover-background) ) padding-box, linear-gradient(to bottom, var(--cds-ai-border-start), var(--cds-ai-border-end)) border-box, linear-gradient( to top, var(--cds-ai-aura-hover-background), var(--cds-ai-aura-hover-background) ) border-box;
+  --cds-tile-ai-hover-shadow: inset 0 -80px 70px -65px var(--cds-ai-inner-shadow), 0 4px 10px 2px var(--cds-ai-drop-shadow);
+  --cds-tile-ai-selected-background: linear-gradient( to top, var(--cds-ai-aura-start) 0%, 15%, var(--cds-ai-aura-end) 50% ) padding-box, linear-gradient(to top, var(--cds-layer), var(--cds-layer)) padding-box, linear-gradient(to bottom, var(--cds-border-inverse), var(--cds-border-inverse)) border-box, linear-gradient(to top, var(--cds-layer), var(--cds-layer)) border-box;
+  --cds-tile-ai-shadow: inset 0 -80px 70px -65px var(--cds-ai-inner-shadow), 0 4px 8px 0 var(--cds-ai-drop-shadow);
+  --cds-time-picker-error-width: 6.175rem;
+  --cds-time-picker-input-width: 4.875rem;
+  --cds-toast-notification-shadow: 0 2px 6px 0 rgb(0, 0, 0, 0.2);
+  --cds-toggle-check-end: 0.3125rem;
+  --cds-toggle-check-height: 0.3125rem;
+  --cds-toggle-check-top: 0.375rem;
+  --cds-toggle-check-width: 0.375rem;
+  --cds-toggle-knob-inset: 0.1875rem;
+  --cds-toggle-knob-size: 1.125rem;
+  --cds-toggle-radius: 0.75rem;
+  --cds-toggle-readonly-check-end: 0.25rem;
+  --cds-toggle-readonly-check-top: 0.3125rem;
+  --cds-toggle-readonly-knob-inset: 0.125rem;
+  --cds-toggle-small-knob-size: 0.625rem;
+  --cds-toggle-warning-icon-margin: .0625rem .0625rem 0 .1875rem;
+  --cds-toggletip-max-inline-size: 18rem;
+  --cds-tooltip-box-align-offset: 1.375rem;
+  --cds-tooltip-box-caret-align-offset: 0.9375rem;
+  --cds-tooltip-box-caret-size: .429688rem;
+  --cds-tooltip-box-left-caret-end: 1.5625rem;
+  --cds-tooltip-box-left-caret-start: 0.875rem;
+  --cds-tooltip-box-left-end-offset: 1.9375rem;
+  --cds-tooltip-box-left-start-offset: 0.9375rem;
+  --cds-tooltip-box-max-inline-size: 18rem;
+  --cds-tooltip-box-min-inline-size: 13rem;
+  --cds-tooltip-box-right-caret-end: 0.75rem;
+  --cds-tooltip-box-right-caret-start: 1.625rem;
+  --cds-tooltip-box-right-end-offset: 1.25rem;
+  --cds-tooltip-box-right-start-offset: 1.625rem;
+  --cds-tooltip-default-caret-size: 6px;
+  --cds-tooltip-default-offset: 12px;
+  --cds-tooltip-definition-portal-shadow: drop-shadow(0 2px 6px var(--cds-shadow));
+  --cds-tooltip-icon-body-gap: .8125rem;
+  --cds-tooltip-icon-caret-gap: .5rem;
+  --cds-tooltip-icon-caret-height: .3125rem;
+  --cds-tooltip-icon-caret-width: .25rem;
+  --cds-tooltip-icon-hidden-margin: -1px;
+  --cds-tooltip-icon-max-width: 13rem;
+  --cds-tooltip-icon-min-width: 1.5rem;
+  --cds-tooltip-icon-padding-block: .1875rem;
+  --cds-tooltip-icon-shadow: 0 2px 6px var(--cds-shadow);
+  --cds-tooltip-portal-caret-border: .3125rem;
+  --cds-tooltip-portal-caret-space: .75rem;
+  --cds-warning-icon-detail: #000000;
+}
+
+@custom-variant accordion-content-medium (@media (width >= 480px));
+@custom-variant accordion-content-wide (@media (width >= 640px));
+@custom-variant box-hide-above-lg (@media (width >= 82rem));
+@custom-variant box-hide-above-md (@media (width >= 66rem));
+@custom-variant box-hide-above-sm (@media (width >= 42rem));
+@custom-variant box-hide-above-xlg (@media (width >= 99rem));
+@custom-variant box-hide-below-lg (@media (width <= 65.98rem));
+@custom-variant box-hide-below-max (@media (width <= 98.98rem));
+@custom-variant box-hide-below-md (@media (width <= 41.98rem));
+@custom-variant box-hide-below-xlg (@media (width <= 81.98rem));
+@custom-variant file-uploader-filename-narrow (@media (width <= 410px));
+@custom-variant page-header-grid-max (@media (width >= 99rem));
+@utility carbon-visually-hidden {
+  block-size: 1px;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  inline-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  visibility: inherit;
+  white-space: nowrap;
+}
+
+@media (min-width: 42rem) {
+  :root {
+    --cds-grid-columns: 8;
+    --cds-grid-margin: 1rem;
+  }
+}
+
+@media (min-width: 66rem) {
+  :root {
+    --cds-grid-columns: 16;
+    --cds-grid-margin: 1rem;
+  }
+}
+
+@media (min-width: 82rem) {
+  :root {
+    --cds-grid-columns: 16;
+    --cds-grid-margin: 1rem;
+  }
+}
+
+@media (min-width: 99rem) {
+  :root {
+    --cds-grid-columns: 16;
+    --cds-grid-margin: 1.5rem;
+  }
+}
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-lg: 66rem;
+  --breakpoint-max: 99rem;
+  --breakpoint-md: 42rem;
+  --breakpoint-sm: 20rem;
+  --breakpoint-xlg: 82rem;
+  --container-grid: 99rem;
+}
+
+@theme inline {
+  --radius-00: var(--cds-border-radius-00);
+  --radius-02: var(--cds-border-radius-02);
+  --radius-04: var(--cds-border-radius-04);
+  --radius-08: var(--cds-border-radius-08);
+  --radius-16: var(--cds-border-radius-16);
+  --radius-24: var(--cds-border-radius-24);
+  --radius-max: var(--cds-border-radius-max);
+  --spacing-01: var(--cds-spacing-01);
+  --spacing-02: var(--cds-spacing-02);
+  --spacing-03: var(--cds-spacing-03);
+  --spacing-04: var(--cds-spacing-04);
+  --spacing-05: var(--cds-spacing-05);
+  --spacing-06: var(--cds-spacing-06);
+  --spacing-07: var(--cds-spacing-07);
+  --spacing-08: var(--cds-spacing-08);
+  --spacing-09: var(--cds-spacing-09);
+  --spacing-10: var(--cds-spacing-10);
+  --spacing-11: var(--cds-spacing-11);
+  --spacing-12: var(--cds-spacing-12);
+  --spacing-13: var(--cds-spacing-13);
+  --spacing-fluid-01: var(--cds-fluid-spacing-01);
+  --spacing-fluid-02: var(--cds-fluid-spacing-02);
+  --spacing-fluid-03: var(--cds-fluid-spacing-03);
+  --spacing-fluid-04: var(--cds-fluid-spacing-04);
+  --spacing-icon-01: var(--cds-icon-size-01);
+  --spacing-icon-02: var(--cds-icon-size-02);
+  --spacing-size-2xl: var(--cds-size-2xl);
+  --spacing-size-lg: var(--cds-size-lg);
+  --spacing-size-md: var(--cds-size-md);
+  --spacing-size-sm: var(--cds-size-sm);
+  --spacing-size-xl: var(--cds-size-xl);
+  --spacing-size-xs: var(--cds-size-xs);
+}
+
+/* @carbon/grid/scss/_css-grid.scss의 기본 그리드와 열 거터를 같은 구조로 연결한다. */
+@utility grid-2x {
+  --cds-grid-gutter-start: calc(var(--cds-grid-gutter) / 2);
+  --cds-grid-gutter-end: calc(var(--cds-grid-gutter) / 2);
+  --cds-grid-column-hang: calc(var(--cds-grid-gutter) / 2);
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: repeat(var(--cds-grid-columns), minmax(0, 1fr));
+  inline-size: 100%;
+  margin-inline: auto;
+  max-inline-size: 99rem;
+  padding-inline: var(--cds-grid-margin);
+}
+
+@utility grid-2x-column {
+  --cds-grid-mode-start: var(--cds-grid-gutter-start);
+  --cds-grid-mode-end: var(--cds-grid-gutter-end);
+  margin-inline: var(--cds-grid-gutter-start) var(--cds-grid-gutter-end);
+
+  [dir="rtl"] & {
+    margin-inline: var(--cds-grid-gutter-end) var(--cds-grid-gutter-start);
+  }
+}
+
+@utility grid-2x-narrow {
+  --cds-grid-gutter-start: 0rem;
+}
+
+@utility grid-2x-condensed {
+  --cds-grid-gutter: 0.0625rem;
+  --cds-grid-column-hang: calc(2rem / 2 - 0.0625rem / 2);
+}
+
+@utility grid-2x-full {
+  max-inline-size: 100%;
+}
+
+@utility grid-2x-start {
+  margin-inline-start: 0;
+}
+
+@utility grid-2x-row-gap {
+  row-gap: calc(var(--cds-grid-gutter-start) + var(--cds-grid-gutter-end));
+}

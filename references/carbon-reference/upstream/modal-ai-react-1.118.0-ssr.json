@@ -1,0 +1,609 @@
+{
+  "source": "@carbon/react",
+  "version": "1.118.0",
+  "gitHead": "44f90d8d6b24889af06cee1422ceb37f58e40bed",
+  "reactVersion": "19.3.0",
+  "cases": [
+    {
+      "name": "modal none",
+      "component": "modal",
+      "mode": "none",
+      "semantic": {
+        "decorator": false,
+        "slug": false,
+        "aiSurface": false,
+        "decoratorWrappers": 0,
+        "labels": [],
+        "controls": ["닫기", "본문 조작", "취소", "확인"]
+      }
+    },
+    {
+      "name": "modal ai",
+      "component": "modal",
+      "mode": "ai",
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": true,
+        "decoratorWrappers": 1,
+        "labels": [
+          {
+            "size": "sm",
+            "region": "header",
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "AI 생성 정보",
+          "설명 행동",
+          "닫기",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "modal generic",
+      "component": "modal",
+      "mode": "generic",
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": false,
+        "decoratorWrappers": 1,
+        "labels": [],
+        "controls": ["일반 장식", "닫기", "본문 조작", "취소", "확인"]
+      }
+    },
+    {
+      "name": "modal slug-ai",
+      "component": "modal",
+      "mode": "slug-ai",
+      "semantic": {
+        "decorator": false,
+        "slug": true,
+        "aiSurface": true,
+        "decoratorWrappers": 0,
+        "labels": [
+          {
+            "size": "sm",
+            "region": "header",
+            "name": "SLUG 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "SLUG 생성 정보",
+          "설명 행동",
+          "닫기",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "modal slug-generic",
+      "component": "modal",
+      "mode": "slug-generic",
+      "semantic": {
+        "decorator": false,
+        "slug": true,
+        "aiSurface": true,
+        "decoratorWrappers": 0,
+        "labels": [],
+        "controls": ["일반 장식", "닫기", "본문 조작", "취소", "확인"]
+      }
+    },
+    {
+      "name": "modal both",
+      "component": "modal",
+      "mode": "both",
+      "semantic": {
+        "decorator": true,
+        "slug": true,
+        "aiSurface": true,
+        "decoratorWrappers": 0,
+        "labels": [
+          {
+            "size": "sm",
+            "region": "header",
+            "name": "SLUG 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "SLUG 생성 정보",
+          "설명 행동",
+          "닫기",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "modal nested",
+      "component": "modal",
+      "mode": "nested",
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": true,
+        "decoratorWrappers": 1,
+        "labels": [
+          {
+            "size": "sm",
+            "region": "header",
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          },
+          {
+            "size": "lg",
+            "region": "header",
+            "name": "N 중첩 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "AI 생성 정보",
+          "N 중첩 정보",
+          "설명 행동",
+          "닫기",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "modal body",
+      "component": "modal",
+      "mode": "body",
+      "semantic": {
+        "decorator": false,
+        "slug": false,
+        "aiSurface": false,
+        "decoratorWrappers": 0,
+        "labels": [
+          {
+            "size": "xl",
+            "region": "body",
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "닫기",
+          "AI 생성 정보",
+          "설명 행동",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "modal inline",
+      "component": "modal",
+      "mode": "inline",
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": true,
+        "decoratorWrappers": 1,
+        "labels": [
+          {
+            "size": "inline-small",
+            "region": "header",
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "AI 생성 정보",
+          "설명 행동",
+          "닫기",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "modal revert",
+      "component": "modal",
+      "mode": "revert",
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": true,
+        "decoratorWrappers": 1,
+        "labels": [
+          {
+            "size": "revert",
+            "region": "header",
+            "name": "AI 입력 복원",
+            "expanded": null,
+            "linkedContent": false
+          }
+        ],
+        "controls": ["AI 입력 복원", "닫기", "본문 조작", "취소", "확인"]
+      }
+    },
+    {
+      "name": "modal wrapper",
+      "component": "modal",
+      "mode": "wrapper",
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": true,
+        "decoratorWrappers": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "region": "header",
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "AI 생성 정보",
+          "설명 행동",
+          "닫기",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "composed none",
+      "component": "composed",
+      "mode": "none",
+      "semantic": {
+        "decorator": false,
+        "slug": false,
+        "aiSurface": false,
+        "decoratorWrappers": 0,
+        "labels": [],
+        "controls": ["닫기", "본문 조작", "취소", "확인"]
+      }
+    },
+    {
+      "name": "composed ai",
+      "component": "composed",
+      "mode": "ai",
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": true,
+        "decoratorWrappers": 1,
+        "labels": [
+          {
+            "size": "sm",
+            "region": "container",
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "AI 생성 정보",
+          "설명 행동",
+          "닫기",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "composed generic",
+      "component": "composed",
+      "mode": "generic",
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": false,
+        "decoratorWrappers": 1,
+        "labels": [],
+        "controls": ["일반 장식", "닫기", "본문 조작", "취소", "확인"]
+      }
+    },
+    {
+      "name": "composed slug-ai",
+      "component": "composed",
+      "mode": "slug-ai",
+      "semantic": {
+        "decorator": false,
+        "slug": true,
+        "aiSurface": true,
+        "decoratorWrappers": 0,
+        "labels": [
+          {
+            "size": "sm",
+            "region": "container",
+            "name": "SLUG 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "SLUG 생성 정보",
+          "설명 행동",
+          "닫기",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "composed slug-generic",
+      "component": "composed",
+      "mode": "slug-generic",
+      "semantic": {
+        "decorator": false,
+        "slug": true,
+        "aiSurface": true,
+        "decoratorWrappers": 0,
+        "labels": [],
+        "controls": ["일반 장식", "닫기", "본문 조작", "취소", "확인"]
+      }
+    },
+    {
+      "name": "composed both",
+      "component": "composed",
+      "mode": "both",
+      "semantic": {
+        "decorator": true,
+        "slug": true,
+        "aiSurface": true,
+        "decoratorWrappers": 0,
+        "labels": [
+          {
+            "size": "sm",
+            "region": "container",
+            "name": "SLUG 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "SLUG 생성 정보",
+          "설명 행동",
+          "닫기",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "composed nested",
+      "component": "composed",
+      "mode": "nested",
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": true,
+        "decoratorWrappers": 1,
+        "labels": [
+          {
+            "size": "sm",
+            "region": "container",
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          },
+          {
+            "size": "lg",
+            "region": "container",
+            "name": "N 중첩 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "AI 생성 정보",
+          "N 중첩 정보",
+          "설명 행동",
+          "닫기",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "composed body",
+      "component": "composed",
+      "mode": "body",
+      "semantic": {
+        "decorator": false,
+        "slug": false,
+        "aiSurface": false,
+        "decoratorWrappers": 0,
+        "labels": [
+          {
+            "size": "xl",
+            "region": "body",
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "닫기",
+          "AI 생성 정보",
+          "설명 행동",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "composed inline",
+      "component": "composed",
+      "mode": "inline",
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": true,
+        "decoratorWrappers": 1,
+        "labels": [
+          {
+            "size": "inline-small",
+            "region": "container",
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "AI 생성 정보",
+          "설명 행동",
+          "닫기",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "composed revert",
+      "component": "composed",
+      "mode": "revert",
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": true,
+        "decoratorWrappers": 1,
+        "labels": [
+          {
+            "size": "revert",
+            "region": "container",
+            "name": "AI 입력 복원",
+            "expanded": null,
+            "linkedContent": false
+          }
+        ],
+        "controls": ["AI 입력 복원", "닫기", "본문 조작", "취소", "확인"]
+      }
+    },
+    {
+      "name": "composed wrapper",
+      "component": "composed",
+      "mode": "wrapper",
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": true,
+        "decoratorWrappers": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "region": "container",
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "AI 생성 정보",
+          "설명 행동",
+          "닫기",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "수동형 AI",
+      "component": "modal",
+      "mode": "ai",
+      "passive": true,
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": true,
+        "decoratorWrappers": 1,
+        "labels": [
+          {
+            "size": "sm",
+            "region": "header",
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": ["닫기", "AI 생성 정보", "설명 행동", "본문 조작"]
+      }
+    },
+    {
+      "name": "위험 AI",
+      "component": "modal",
+      "mode": "ai",
+      "danger": true,
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": true,
+        "decoratorWrappers": 1,
+        "labels": [
+          {
+            "size": "sm",
+            "region": "header",
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": [
+          "AI 생성 정보",
+          "설명 행동",
+          "닫기",
+          "본문 조작",
+          "취소",
+          "확인"
+        ]
+      }
+    },
+    {
+      "name": "푸터 없는 AI 조합",
+      "component": "composed",
+      "mode": "ai",
+      "footer": false,
+      "semantic": {
+        "decorator": true,
+        "slug": false,
+        "aiSurface": true,
+        "decoratorWrappers": 1,
+        "labels": [
+          {
+            "size": "sm",
+            "region": "container",
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true
+          }
+        ],
+        "controls": ["AI 생성 정보", "설명 행동", "닫기", "본문 조작"]
+      }
+    }
+  ]
+}

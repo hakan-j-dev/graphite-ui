@@ -1,0 +1,617 @@
+{
+  "source": "@carbon/react",
+  "version": "1.118.0",
+  "gitHead": "44f90d8d6b24889af06cee1422ceb37f58e40bed",
+  "reactVersion": "19.3.0",
+  "cases": [
+    {
+      "name": "기본",
+      "props": {},
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "크기 mini",
+      "props": {
+        "size": "mini"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "크기 2xs",
+      "props": {
+        "size": "2xs"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "크기 xs",
+      "props": {
+        "size": "xs"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "크기 sm",
+      "props": {
+        "size": "sm"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "크기 md",
+      "props": {
+        "size": "md"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "크기 lg",
+      "props": {
+        "size": "lg"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "크기 xl",
+      "props": {
+        "size": "xl"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "처음 열기",
+      "props": {
+        "defaultOpen": true
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "true",
+          "aria-controls": "$CONTENT",
+          "aria-describedby": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "inline",
+      "props": {
+        "kind": "inline"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "현재 설명",
+      "props": {
+        "textLabel": "현재 설명"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI 현재 설명",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "inline 설명",
+      "props": {
+        "kind": "inline",
+        "textLabel": "현재 설명"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 현재 설명 본문 수정 적용"
+      }
+    },
+    {
+      "name": "이전 설명 우선",
+      "props": {
+        "kind": "inline",
+        "aiTextLabel": "이전 설명",
+        "textLabel": "현재 설명"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 이전 설명 본문 수정 적용"
+      }
+    },
+    {
+      "name": "이전 이름 우선",
+      "props": {
+        "aria-label": "현재 이름",
+        "slugLabel": "이전 이름"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI 이전 이름",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "현재 이름",
+      "props": {
+        "aria-label": "현재 이름",
+        "slugLabel": ""
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI 현재 이름",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "AI 번역",
+      "props": {
+        "aiText": "인공지능",
+        "textLabel": "생성 정보"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "인공지능 생성 정보",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "인공지능 본문 수정 적용"
+      }
+    },
+    {
+      "name": "빈 AI 글자",
+      "props": {
+        "aiText": ""
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": " Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "본문 수정 적용"
+      }
+    },
+    {
+      "name": "네이티브 속성",
+      "props": {
+        "id": "explicit-ai-root",
+        "title": "네이티브",
+        "tabindex": -1,
+        "data-native": "전달"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span",
+          "id": "explicit-ai-root",
+          "title": "네이티브",
+          "tabindex": "-1",
+          "data-native": "전달"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "다른 root",
+      "props": {
+        "as": "div",
+        "id": "explicit-ai-root",
+        "defaultOpen": true
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "div",
+          "id": "explicit-ai-root"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "true",
+          "aria-controls": "$CONTENT",
+          "aria-describedby": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "비활성 전달",
+      "props": {
+        "disabled": true
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span",
+          "disabled": ""
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "정적 이전 방향",
+      "props": {
+        "autoAlign": false,
+        "align": "left-bottom",
+        "border": true,
+        "caret": false
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 본문 수정 적용"
+      }
+    },
+    {
+      "name": "기본 되돌리기",
+      "props": {
+        "revertActive": true
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "ignoredAttributesAbsent": true,
+        "text": "Revert to AI input"
+      }
+    },
+    {
+      "name": "되돌리기 설명",
+      "props": {
+        "revertActive": true,
+        "revertLabel": "AI 입력 복원"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "ignoredAttributesAbsent": true,
+        "text": "AI 입력 복원"
+      }
+    },
+    {
+      "name": "비활성 되돌리기",
+      "props": {
+        "revertActive": true,
+        "disabled": true
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "button": {
+          "disabled": "",
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "ignoredAttributesAbsent": true,
+        "text": "Revert to AI input"
+      }
+    },
+    {
+      "name": "되돌리기 처음 열기",
+      "props": {
+        "revertActive": true,
+        "defaultOpen": true,
+        "id": "native-revert",
+        "title": "되돌리기"
+      },
+      "semantic": {
+        "root": {
+          "id": "$LABEL"
+        },
+        "button": {
+          "id": "native-revert",
+          "title": "되돌리기",
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "ignoredAttributesAbsent": true,
+        "text": "Revert to AI input"
+      }
+    },
+    {
+      "name": "독립 본문",
+      "mode": "content",
+      "props": {},
+      "semantic": {
+        "button": {
+          "type": "button"
+        },
+        "linkedContent": false,
+        "ignoredAttributesAbsent": true,
+        "text": "본문 수정 적용"
+      }
+    },
+    {
+      "name": "독립 작업",
+      "mode": "actions",
+      "props": {},
+      "semantic": {
+        "button": {
+          "type": "button"
+        },
+        "linkedContent": false,
+        "ignoredAttributesAbsent": true,
+        "text": "수정 적용"
+      }
+    }
+  ]
+}

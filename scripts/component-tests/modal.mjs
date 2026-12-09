@@ -1,0 +1,580 @@
+// 원본 공개 계약과 CareFlow의 native 표면을 같은 실제 브라우저에서 조작한다.
+export default async function checkModal(page) {
+  const assert = (value, message) => {
+    if (!value) throw new Error(message);
+  };
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (["error", "warning"].includes(message.type()))
+      errors.push(message.text());
+  });
+  const url =
+    "http://127.0.0.1:5178/scripts/component-preview.html?component=modal";
+  const root = page.locator("#source-modal");
+  const surface = root.locator("[data-modal-container]");
+  const body = root.locator("[data-modal-body]");
+  const primary = root.locator("[data-modal-primary]");
+  const secondary = root.locator("[data-modal-secondary]");
+  const closeButton = root.locator("[data-modal-close]");
+  const button = (name) => page.getByRole("button", { name, exact: true });
+  const setting = (name) => page.getByLabel(name, { exact: true });
+  const state = async (name = "source") =>
+    JSON.parse(await page.getByTestId(`modal-${name}-state`).textContent());
+  const active = (node) =>
+    node.evaluate((element) => document.activeElement === element);
+  async function captureReady(node) {
+    await node.evaluate(async (element) => {
+      const animations = element
+        .getAnimations({ subtree: true })
+        .filter(
+          (animation) => animation.effect?.getTiming().iterations !== Infinity,
+        );
+      await Promise.all(
+        animations.map((animation) => animation.finished.catch(() => {})),
+      );
+    });
+  }
+  async function settled(id) {
+    await page.waitForFunction((id) => {
+      const root = document.getElementById(id);
+      const surface = root?.querySelector("[data-modal-container]");
+      return (
+        root?.dataset.visible === "true" &&
+        surface &&
+        getComputedStyle(root).opacity === "1" &&
+        getComputedStyle(surface).opacity === "1" &&
+        ![...root.getAnimations(), ...surface.getAnimations()].some(
+          (animation) => animation.playState === "running",
+        )
+      );
+    }, id);
+  }
+  async function closed(id) {
+    await page.waitForFunction((id) => {
+      const root = document.getElementById(id);
+      const surface = root?.querySelector("[data-modal-container]");
+      return (
+        root?.hasAttribute("inert") &&
+        !root.hasAttribute("data-present") &&
+        surface &&
+        ![...root.getAnimations(), ...surface.getAnimations()].some(
+          (animation) => animation.playState === "running",
+        )
+      );
+    }, id);
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+  }
+  async function openSource() {
+    await button("공용 모달 열기").click();
+    await settled("source-modal");
+  }
+  async function closeSource() {
+    await page.keyboard.press("Escape");
+    await closed("source-modal");
+  }
+  async function openComposed() {
+    await button("조합 모달 열기").click();
+    await settled("composed-modal");
+  }
+  const results = [];
+  for (const width of [390, 768, 1280])
+    for (const theme of ["white", "g100"]) {
+      await page.setViewportSize({ width, height: 1100 });
+      await page.goto(url);
+      await setting("테마").selectOption(theme);
+      await button("공용 모달 열기").waitFor();
+      assert(
+        (await state()).events.length === 0,
+        "초기 닫힘은 수명 이벤트를 내보내지 않음",
+      );
+      await openSource();
+      assert(
+        (await surface.evaluate((node) => node.tagName)) === "DIV",
+        "원본 div 표면",
+      );
+      assert(
+        (await root.getAttribute("data-native")) === "modal" &&
+          (await root.getAttribute("class")).includes("source-custom-class") &&
+          (await state()).ref === "DIV",
+        "원본 루트 ref·클래스·속성",
+      );
+      assert(
+        (await root.evaluate((node) =>
+          node.style.getPropertyValue("--modal-preview-marker"),
+        )) === "preserved",
+        "사용자 style 보존",
+      );
+      assert(
+        (await surface.getAttribute("aria-label")) === "공용 모달" &&
+          (await surface.getAttribute("aria-modal")) === "true",
+        "모달 접근성 이름",
+      );
+      assert(
+        (await surface.locator("h3").textContent())
+          .replace(/\s+/g, " ")
+          .trim() === "사용자 제목",
+        "heading snippet",
+      );
+      assert(await active(primary), "일반 확인의 주 행동 초기 포커스");
+      assert(
+        (await page.evaluate(() => document.body.style.overflow)) === "hidden",
+        "배경 스크롤 잠금",
+      );
+      await page.keyboard.press("Tab");
+      assert(await active(closeButton), "끝에서 첫 조작으로 Tab 순환");
+      await page.keyboard.press("Shift+Tab");
+      assert(await active(primary), "처음에서 끝으로 Shift+Tab 순환");
+      await primary.click();
+      assert(
+        (await state()).events.slice(-2).join() === "submit,primary" &&
+          (await state()).open,
+        "주 행동 이벤트 순서와 원본 비자동 닫기",
+      );
+      await secondary.click();
+      assert(
+        (await state()).events.at(-1) === "secondary:취소:false" &&
+          (await state()).open,
+        "원본 Modal 보조는 이벤트만 전달",
+      );
+      assert((await state()).nativeClicks >= 2, "네이티브 click 전달");
+      await closeSource();
+      assert(
+        (await state()).events.includes("close:escape-key:true:true"),
+        "취소 가능한 닫기 직전 상태와 이유",
+      );
+      assert(
+        await active(button("공용 모달 열기")),
+        "퇴장 후 여는 조작으로 복귀",
+      );
+      assert(
+        (await page.evaluate(() => document.body.style.overflow)) !== "hidden",
+        "닫힌 뒤 배경 잠금 복원",
+      );
+
+      await openSource();
+      await button("코드로 닫기").click();
+      await closed("source-modal");
+      assert(
+        (await state()).events.includes("close:programmatic:false:false"),
+        "프로그램 닫기 이벤트의 상태와 비취소 계약",
+      );
+      await setting("위험 모달").check();
+      await openSource();
+      assert(await active(secondary), "위험 확인은 취소에 초기 포커스");
+      await closeButton.click();
+      await closed("source-modal");
+      assert(
+        (await state()).events.includes("close:close-button:true:true"),
+        "닫기 버튼 이유",
+      );
+      await setting("위험 모달").uncheck();
+      await setting("초기 포커스").selectOption("custom");
+      await openSource();
+      assert(await active(button("지정 포커스")), "명시적인 초기 포커스");
+      await closeSource();
+      await setting("초기 포커스").selectOption("none");
+      await openSource();
+      assert(
+        await active(button("공용 모달 열기")),
+        "null은 원본 초기 포커스를 생략",
+      );
+      await button("지정 포커스").click();
+      await closeSource();
+      await setting("초기 포커스").selectOption("default");
+      await setting("닫기 취소").check();
+      await openSource();
+      await page.keyboard.press("Escape");
+      assert((await state()).open, "close.preventDefault는 열린 상태 유지");
+      await button("닫기 취소 해제").click();
+      await closeSource();
+
+      await openSource();
+      await root.click({ position: { x: 5, y: 1090 } });
+      await closed("source-modal");
+      assert(
+        (await state()).events.includes("close:outside-click:true:true"),
+        "원본 기본 바깥 클릭 닫기",
+      );
+      await openSource();
+      const bounds = await surface.boundingBox();
+      await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + 30);
+      await page.mouse.down();
+      await page.mouse.move(5, 1090);
+      await page.mouse.up();
+      assert((await state()).open, "안에서 시작한 드래그는 닫지 않음");
+      await closeSource();
+      await setting("바깥 닫기 차단").check();
+      await openSource();
+      await root.click({ position: { x: 5, y: 1090 } });
+      assert((await state()).open, "바깥 닫기 차단");
+      assert(
+        (await page.evaluate(() => document.activeElement?.tagName)) === "BODY",
+        "고정 원본의 배경 클릭 후 포커스 한계를 보존",
+      );
+      await primary.focus();
+      await closeSource();
+      await setting("바깥 닫기 차단").uncheck();
+      await setting("수동형 모달").check();
+      await openSource();
+      assert(
+        (await root.locator("[data-modal-footer]").count()) === 0 &&
+          (await active(closeButton)),
+        "수동형의 무푸터와 닫기 초기 포커스",
+      );
+      await closeSource();
+      await setting("수동형 모달").uncheck();
+
+      await setting("원본 입력 표시").check();
+      await setting("폼 연결").check();
+      await openSource();
+      const name = surface.getByLabel("원본 이름", { exact: true });
+      assert(await active(name), "폼의 첫 입력 초기 포커스");
+      await name.fill("변경한 원본 값");
+      await name.press("Enter");
+      assert(
+        (await state()).formSubmits === 2 &&
+          (await state()).events.filter((event) => event === "submit")
+            .length === 2,
+        "고정 원본의 formId Enter 직접 클릭·implicit submit 중복을 보존",
+      );
+      await name.dispatchEvent("keydown", { key: "Enter", isComposing: true });
+      await name.dispatchEvent("keydown", { key: "Enter", keyCode: 229 });
+      assert(
+        (await state()).events.filter((event) => event === "submit").length ===
+          2,
+        "IME 확정 Enter는 제출하지 않음",
+      );
+      await surface.getByLabel("원본 메모", { exact: true }).fill("두 줄");
+      await surface.getByLabel("원본 메모", { exact: true }).press("Enter");
+      assert(
+        (await state()).events.filter((event) => event === "submit").length ===
+          2,
+        "textarea Enter는 모달 제출하지 않음",
+      );
+      const dropdown = surface.getByRole("combobox", {
+        name: "모달 선택",
+        exact: true,
+      });
+      await dropdown.press("ArrowDown");
+      await page
+        .getByRole("listbox", { name: "모달 선택", exact: true })
+        .waitFor();
+      await dropdown.press("Escape");
+      assert(
+        !(await state()).open &&
+          (await dropdown.getAttribute("aria-expanded")) === "false",
+        "고정 Dropdown의 Escape가 원본 모달까지 전달됨",
+      );
+      await closed("source-modal");
+      assert(
+        (await state()).sourceValue === "변경한 원본 값",
+        "닫고 다시 열어도 입력값 보존",
+      );
+      await setting("폼 연결").uncheck();
+      await setting("Enter 제출").uncheck();
+      await openSource();
+      await name.press("Enter");
+      assert(
+        !(await state()).events.includes("submit"),
+        "shouldSubmitOnEnter=false는 모달 이벤트를 생략",
+      );
+      await closeSource();
+      await setting("Enter 제출").check();
+      await setting("수동형 모달").check();
+      await setting("폼 연결").check();
+      await openSource();
+      await name.press("Enter");
+      assert(
+        (await state()).events.slice(-2).join() === "submit,primary",
+        "수동형+formId에서 없는 주 버튼은 원본 이벤트로 복귀",
+      );
+      await closeSource();
+      await setting("수동형 모달").uncheck();
+      await setting("폼 연결").uncheck();
+      await setting("원본 입력 표시").uncheck();
+      await setting("주 행동 비활성").check();
+      await openSource();
+      assert(await primary.isDisabled(), "비활성 주 행동");
+      await surface.focus();
+      await page.keyboard.press("Enter");
+      assert(
+        !(await state()).events.includes("submit"),
+        "비활성 Enter 제출 차단",
+      );
+      await closeSource();
+      await setting("주 행동 비활성").uncheck();
+      await setting("주 행동 로딩").check();
+      await setting("보조 행동 로딩").check();
+      await openSource();
+      assert(
+        (await primary.isDisabled()) && (await secondary.isDisabled()),
+        "독립적인 주·보조 로딩 잠금",
+      );
+      assert(
+        (await primary.textContent()).includes("저장 처리 중") &&
+          (await secondary.textContent()).includes("취소 처리 중"),
+        "원본 InlineLoading 설명",
+      );
+      await closeButton.click();
+      await closed("source-modal");
+      await setting("주 행동 로딩").uncheck();
+      await setting("보조 행동 로딩").uncheck();
+      await setting("보조 행동 두 개").check();
+      await setting("주 행동 아이콘").check();
+      await openSource();
+      const three = await root
+        .locator("[data-modal-footer] button")
+        .evaluateAll((nodes) =>
+          nodes.map((node) => ({
+            width: node.getBoundingClientRect().width,
+            height: node.getBoundingClientRect().height,
+          })),
+        );
+      const footerWidth = await root
+        .locator("[data-modal-footer]")
+        .evaluate((node) => node.getBoundingClientRect().width);
+      assert(
+        three.length === 3 &&
+          three.every(
+            (rect) =>
+              rect.height === 64 && Math.abs(rect.width - footerWidth / 4) < 1,
+          ),
+        `세 행동의 원본 너비·높이 ${JSON.stringify(three)}`,
+      );
+      assert((await primary.locator("svg").count()) === 1, "주 행동 아이콘");
+      await button("임시 저장").click();
+      assert(
+        (await state()).events.at(-1) === "secondary:임시 저장:false" &&
+          (await state()).open,
+        "배열 보조는 자동 닫지 않음",
+      );
+      await closeSource();
+      await setting("보조 행동 두 개").uncheck();
+      await setting("주 행동 아이콘").uncheck();
+
+      await setting("스크롤 본문").check();
+      await setting("전체 본문").check();
+      await setting("상위 라벨").check();
+      await openSource();
+      assert(
+        (await surface.getAttribute("aria-label")) === "작업 문맥" &&
+          (await surface.locator("h2").textContent()).trim() === "사용자 라벨",
+        "label snippet과 원본 이름 우선순위",
+      );
+      assert(
+        (await body.getAttribute("tabindex")) === "0" &&
+          (await body.getAttribute("role")) === "region",
+        "마운트된 원본 스크롤 영역의 탭 진입",
+      );
+      assert(
+        (await body.evaluate((node) => getComputedStyle(node).padding)) ===
+          "0px",
+        "fullWidth 본문 여백 제거",
+      );
+      const beforeHeader = await surface
+        .locator(".cf-modal__header")
+        .boundingBox();
+      const beforeFooter = await root
+        .locator("[data-modal-footer]")
+        .boundingBox();
+      await body.focus();
+      await page.keyboard.press("PageDown");
+      assert(
+        (await body.evaluate((node) => node.scrollTop)) > 0,
+        "원본 본문 키보드 스크롤",
+      );
+      await surface.locator("#source-modal-last").focus();
+      const lastVisible = await surface
+        .locator("#source-modal-last")
+        .evaluate(
+          (node) =>
+            node.getBoundingClientRect().bottom <=
+            node.closest("[data-modal-body]").getBoundingClientRect().bottom +
+              1,
+        );
+      assert(lastVisible, "포커스한 마지막 조작을 본문 안에 표시");
+      const afterHeader = await surface
+        .locator(".cf-modal__header")
+        .boundingBox();
+      const afterFooter = await root
+        .locator("[data-modal-footer]")
+        .boundingBox();
+      assert(
+        Math.abs(beforeHeader.y - afterHeader.y) < 1 &&
+          Math.abs(beforeFooter.y - afterFooter.y) < 1,
+        "본문만 스크롤하고 머리글·푸터 고정",
+      );
+      await settled("source-modal");
+      await captureReady(surface);
+      await page.screenshot({
+        path: `output/playwright/modal-${width}-${theme}-source.png`,
+        scale: "css",
+      });
+      await closeSource();
+      await setting("전체 본문").uncheck();
+      await setting("상위 라벨").uncheck();
+      for (const [label, key] of [
+        ["기본", "md"],
+        ["xs", "xs"],
+        ["sm", "sm"],
+        ["lg", "lg"],
+      ]) {
+        await setting("모달 크기").selectOption({ label });
+        await openSource();
+        const ratios =
+          width < 672
+            ? { xs: 1, sm: 1, md: 1, lg: 1 }
+            : width < 1056
+              ? { xs: 0.48, sm: 0.6, md: 0.84, lg: 0.96 }
+              : { xs: 0.32, sm: 0.42, md: 0.6, lg: 0.84 };
+        const rect = await surface.boundingBox();
+        assert(
+          Math.abs(rect.width - width * ratios[key]) < 1,
+          `원본 반응형 너비 ${width}/${key}/${rect.width}`,
+        );
+        assert(
+          rect.height <= 1101 &&
+            rect.x >= -1 &&
+            rect.x + rect.width <= width + 1,
+          "모달은 화면 안에 표시",
+        );
+        await closeSource();
+      }
+      await setting("모달 크기").selectOption({ label: "기본" });
+      await setting("스크롤 본문").uncheck();
+      await setting("닫기 숨김").check();
+      await setting("긴급 모달").check();
+      await openSource();
+      assert(
+        (await surface.getAttribute("role")) === "alertdialog" &&
+          (await surface.getAttribute("aria-describedby")) ===
+            (await body.getAttribute("id")),
+        "긴급 대화상자의 본문 설명 연결",
+      );
+      assert((await closeButton.count()) === 0, "닫기 버튼 숨김");
+      await closeSource();
+      await setting("수동형 모달").check();
+      await openSource();
+      assert(
+        (await surface.getAttribute("role")) === "alert" &&
+          !(await surface.getAttribute("aria-describedby")),
+        "수동형 긴급 알림 역할",
+      );
+      await surface.focus();
+      await closeSource();
+      await setting("수동형 모달").uncheck();
+      await setting("긴급 모달").uncheck();
+      await setting("닫기 숨김").uncheck();
+
+      const composed = page.locator("#composed-modal");
+      await openComposed();
+      assert(
+        await active(composed.getByLabel("조합 이름", { exact: true })),
+        "조합의 첫 입력 포커스",
+      );
+      assert(
+        (await composed
+          .locator("[data-modal-container]")
+          .getAttribute("aria-describedby")) === "composed-body",
+        "조합 alert의 사용자 본문 ID 연결",
+      );
+      assert(
+        (await state("composed")).ref === "DIV" &&
+          (await state("composed")).bodyRef === "composed-body",
+        "조합과 본문 ref",
+      );
+      assert(
+        (await composed
+          .locator("#composed-body")
+          .getAttribute("aria-labelledby")) ===
+          (await composed.locator("h2").getAttribute("id")),
+        "조합 스크롤 제목 연결",
+      );
+      assert(
+        (await composed.locator(".custom-primary").count()) === 1 &&
+          (await composed.locator(".custom-close-icon").count()) === 1,
+        "하위 부품 사용자 클래스",
+      );
+      await composed.locator("[data-modal-primary]").click();
+      assert(
+        (await state("composed")).events.slice(-2).join() ===
+          "submit,primary" && (await state("composed")).open,
+        "조합 주 행동의 부모 이벤트",
+      );
+      await composed.locator("[data-modal-secondary]").click();
+      await closed("composed-modal");
+      assert(
+        (await state("composed")).events.includes("secondary:조합 취소:true") &&
+          (await state("composed")).events.includes("close:close-button"),
+        "조합 단일 보조의 취소 가능 이벤트와 자동 닫기",
+      );
+      await setting("보조 닫기 취소").check();
+      await openComposed();
+      await composed.locator("[data-modal-secondary]").click();
+      assert((await state("composed")).open, "조합 보조 preventDefault");
+      await button("보조 취소 해제").click();
+      await composed.locator("[data-modal-secondary]").click();
+      await closed("composed-modal");
+      await setting("조합 보조 두 개").check();
+      await openComposed();
+      await button("조합 임시 저장").click();
+      assert(
+        (await state("composed")).events.at(-1) ===
+          "secondary:조합 임시 저장:false" && (await state("composed")).open,
+        "조합 배열 보조 비자동 닫기",
+      );
+      await page.keyboard.press("Escape");
+      await closed("composed-modal");
+      await setting("조합 보조 두 개").uncheck();
+      await setting("조합 포커스 생략").check();
+      await openComposed();
+      assert(await active(button("조합 모달 열기")), "조합 null 초기 포커스");
+      await composed.getByLabel("조합 이름", { exact: true }).click();
+      await page.keyboard.press("Escape");
+      await closed("composed-modal");
+      await setting("조합 포커스 생략").uncheck();
+
+      results.push({ width, theme });
+    }
+  await page.goto(`${url}&initial=1`);
+  await settled("source-modal");
+  assert(
+    (await state()).events[0] === "open:true" && (await active(primary)),
+    "처음부터 열린 모달의 이벤트·초기 포커스",
+  );
+  await closeSource();
+  await page.emulateMedia({ reducedMotion: "reduce", forcedColors: "active" });
+  await setting("방향").selectOption("rtl");
+  await openSource();
+  assert(
+    (await surface.evaluate(
+      (node) => getComputedStyle(node).transitionDuration,
+    )) === "0s",
+    "동작 줄이기",
+  );
+  await page.keyboard.press("Tab");
+  assert(await active(closeButton), "RTL 키보드 순환");
+  await closeSource();
+  await page.emulateMedia({
+    reducedMotion: "no-preference",
+    forcedColors: "none",
+  });
+  const boundaries = [];
+  for (const width of [671, 672, 1055, 1056, 1311, 1312]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto(url);
+    await openSource();
+    const rect = await surface.boundingBox();
+    const ratio =
+      width < 672 ? 1 : width < 1056 ? 0.84 : width < 1312 ? 0.6 : 0.48;
+    assert(
+      Math.abs(rect.width - width * ratio) < 1,
+      `원본 전환점 너비 ${width}`,
+    );
+    await closeSource();
+    boundaries.push(width);
+  }
+  assert(errors.length === 0, `브라우저 오류·경고 ${errors.join(" | ")}`);
+  return { checked: results, boundaries, errors };
+}

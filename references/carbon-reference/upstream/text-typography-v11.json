@@ -1,0 +1,804 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "typography": {
+      "package": "@carbon/type",
+      "version": "11.70.0",
+      "gitHead": "571cd549545dd156e11f06fd046eb14efa6a61c3",
+      "license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/carbon-design-system/carbon.git",
+        "directory": "packages/type"
+      },
+      "npm": {
+        "resolved": "https://registry.npmjs.org/@carbon/type/-/type-11.70.0.tgz",
+        "integrity": "sha512-cmxwwhlVD/8L/J6k1N4/U6AhNldrpLynCQ4+Z7wSeGO6Ki0wE1Iczza8PAPa2eMoIw7frzk1q8jrwnI0zHBftw=="
+      },
+      "entry": "node_modules/@carbon/type/lib/index.js",
+      "sha256": "31220682491cdf44d5e71a65c37cf37ed3bee50246fc3ebba618e38ab6f5c3a7"
+    },
+    "fluidLayout": {
+      "package": "@carbon/layout",
+      "version": "11.62.0",
+      "gitHead": "571cd549545dd156e11f06fd046eb14efa6a61c3",
+      "license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/carbon-design-system/carbon.git",
+        "directory": "packages/layout"
+      },
+      "npm": {
+        "resolved": "https://registry.npmjs.org/@carbon/layout/-/layout-11.62.0.tgz",
+        "integrity": "sha512-MBXjxBkY9DNbdDmSPhPF5t+rBUJffxk/hlLlTawX901X84BFBKVtbCYy/UfFl5IytCN8mXXuCdOJ3rPOEwEX1Q=="
+      },
+      "entry": "node_modules/@carbon/layout/lib/index.js",
+      "sha256": "473b57523c7eef94c943a7aee23bce2355381a234b3685f4d0e0a0dfa6b3d0f3"
+    },
+    "colorThemes": {
+      "package": "@carbon/themes",
+      "version": "11.84.0",
+      "gitHead": "571cd549545dd156e11f06fd046eb14efa6a61c3",
+      "license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/carbon-design-system/carbon.git",
+        "directory": "packages/themes"
+      },
+      "npm": {
+        "resolved": "https://registry.npmjs.org/@carbon/themes/-/themes-11.84.0.tgz",
+        "integrity": "sha512-SQI2Zq7bRC9+VOI6wPpoIt+k2nuzq47or76749h8xZTkjIYVMPKUh4OtUYI0+VZK3K4abeHCuUexQSqoAb54Gg=="
+      },
+      "entry": "node_modules/@carbon/themes/lib/index.js",
+      "sha256": "b61e8c1e78b3d264642fe4ed7df32a1d0b941b0ea72b857996768d99170e5021"
+    },
+    "publicTextScope": {
+      "package": "carbon-components-svelte",
+      "version": "0.113.1",
+      "gitHead": null,
+      "license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/carbon-design-system/carbon-components-svelte.git"
+      },
+      "npm": {
+        "resolved": "https://registry.npmjs.org/carbon-components-svelte/-/carbon-components-svelte-0.113.1.tgz",
+        "integrity": "sha512-RAQhRAZkDkH/aEo49WHI/wUg6boHg13eypjKaykeqQULyZ4DLqkiLKrs1uHxhmDtMIugXoCBSAm10vHBjY70tQ=="
+      },
+      "entry": "node_modules/carbon-components-svelte/src/Text/Text.svelte.d.ts",
+      "sha256": "17468380398a93081cb81fba677095bc7b2e5c2e17e70adb1e97356e07803c6c"
+    }
+  },
+  "api": {
+    "fixed": "named style export",
+    "fluid": "fluid(named style export)"
+  },
+  "roleCount": 34,
+  "inherit": {
+    "declarations": {}
+  },
+  "fontFamilyPolicy": {
+    "default": "app-sans",
+    "explicit": ["mono", "serif"]
+  },
+  "roles": {
+    "caption-01": {
+      "sourceExport": "caption01",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "0.75rem",
+        "fontWeight": 400,
+        "lineHeight": 1.33333,
+        "letterSpacing": "0.32px"
+      },
+      "media": []
+    },
+    "caption-02": {
+      "sourceExport": "caption02",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "0.875rem",
+        "fontWeight": 400,
+        "lineHeight": 1.28572,
+        "letterSpacing": "0.32px"
+      },
+      "media": []
+    },
+    "label-01": {
+      "sourceExport": "label01",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "0.75rem",
+        "fontWeight": 400,
+        "lineHeight": 1.33333,
+        "letterSpacing": "0.32px"
+      },
+      "media": []
+    },
+    "label-02": {
+      "sourceExport": "label02",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "0.875rem",
+        "fontWeight": 400,
+        "lineHeight": 1.28572,
+        "letterSpacing": "0.16px"
+      },
+      "media": []
+    },
+    "helper-text-01": {
+      "sourceExport": "helperText01",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "0.75rem",
+        "lineHeight": 1.33333,
+        "letterSpacing": "0.32px"
+      },
+      "media": []
+    },
+    "helper-text-02": {
+      "sourceExport": "helperText02",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "0.875rem",
+        "lineHeight": 1.28572,
+        "letterSpacing": "0.16px"
+      },
+      "media": []
+    },
+    "body-short-01": {
+      "sourceExport": "bodyShort01",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "0.875rem",
+        "fontWeight": 400,
+        "lineHeight": 1.28572,
+        "letterSpacing": "0.16px"
+      },
+      "media": []
+    },
+    "body-short-02": {
+      "sourceExport": "bodyShort02",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "1rem",
+        "fontWeight": 400,
+        "lineHeight": 1.375,
+        "letterSpacing": 0
+      },
+      "media": []
+    },
+    "body-long-01": {
+      "sourceExport": "bodyLong01",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "0.875rem",
+        "fontWeight": 400,
+        "lineHeight": 1.42857,
+        "letterSpacing": "0.16px"
+      },
+      "media": []
+    },
+    "body-long-02": {
+      "sourceExport": "bodyLong02",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "1rem",
+        "fontWeight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      "media": []
+    },
+    "code-01": {
+      "sourceExport": "code01",
+      "kind": "fixed",
+      "base": {
+        "fontFamily": "'IBM Plex Mono', 'Menlo', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', Courier, monospace",
+        "fontSize": "0.75rem",
+        "fontWeight": 400,
+        "lineHeight": 1.33333,
+        "letterSpacing": "0.32px"
+      },
+      "media": []
+    },
+    "code-02": {
+      "sourceExport": "code02",
+      "kind": "fixed",
+      "base": {
+        "fontFamily": "'IBM Plex Mono', 'Menlo', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', Courier, monospace",
+        "fontSize": "0.875rem",
+        "fontWeight": 400,
+        "lineHeight": 1.42857,
+        "letterSpacing": "0.32px"
+      },
+      "media": []
+    },
+    "heading-01": {
+      "sourceExport": "heading01",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "0.875rem",
+        "fontWeight": 600,
+        "lineHeight": 1.42857,
+        "letterSpacing": "0.16px"
+      },
+      "media": []
+    },
+    "heading-02": {
+      "sourceExport": "heading02",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "1rem",
+        "fontWeight": 600,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      "media": []
+    },
+    "productive-heading-01": {
+      "sourceExport": "productiveHeading01",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "0.875rem",
+        "fontWeight": 600,
+        "lineHeight": 1.28572,
+        "letterSpacing": "0.16px"
+      },
+      "media": []
+    },
+    "productive-heading-02": {
+      "sourceExport": "productiveHeading02",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "1rem",
+        "fontWeight": 600,
+        "lineHeight": 1.375,
+        "letterSpacing": 0
+      },
+      "media": []
+    },
+    "productive-heading-03": {
+      "sourceExport": "productiveHeading03",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "1.25rem",
+        "fontWeight": 400,
+        "lineHeight": 1.4,
+        "letterSpacing": 0
+      },
+      "media": []
+    },
+    "productive-heading-04": {
+      "sourceExport": "productiveHeading04",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "1.75rem",
+        "fontWeight": 400,
+        "lineHeight": 1.28572,
+        "letterSpacing": 0
+      },
+      "media": []
+    },
+    "productive-heading-05": {
+      "sourceExport": "productiveHeading05",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "2rem",
+        "fontWeight": 400,
+        "lineHeight": 1.25,
+        "letterSpacing": 0
+      },
+      "media": []
+    },
+    "productive-heading-06": {
+      "sourceExport": "productiveHeading06",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "2.625rem",
+        "fontWeight": 300,
+        "lineHeight": 1.199,
+        "letterSpacing": 0
+      },
+      "media": []
+    },
+    "productive-heading-07": {
+      "sourceExport": "productiveHeading07",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "3.375rem",
+        "fontWeight": 300,
+        "lineHeight": 1.199,
+        "letterSpacing": 0
+      },
+      "media": []
+    },
+    "expressive-paragraph-01": {
+      "sourceExport": "expressiveParagraph01",
+      "kind": "fluid",
+      "base": {
+        "fontSize": "calc(1.5rem + 0.25 * ((100vw - 20rem) / 46))",
+        "fontWeight": 300,
+        "lineHeight": 1.334,
+        "letterSpacing": 0
+      },
+      "media": [
+        {
+          "query": "(min-width: 66rem)",
+          "declarations": {
+            "fontSize": "calc(1.75rem + 0.25 * ((100vw - 66rem) / 33))",
+            "lineHeight": 1.28572
+          }
+        },
+        {
+          "query": "(min-width: 99rem)",
+          "declarations": {
+            "fontSize": "2rem",
+            "lineHeight": 1.25
+          }
+        }
+      ]
+    },
+    "expressive-heading-01": {
+      "sourceExport": "expressiveHeading01",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "0.875rem",
+        "fontWeight": 600,
+        "lineHeight": 1.25,
+        "letterSpacing": "0.16px"
+      },
+      "media": []
+    },
+    "expressive-heading-02": {
+      "sourceExport": "expressiveHeading02",
+      "kind": "fixed",
+      "base": {
+        "fontSize": "1rem",
+        "fontWeight": 600,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      "media": []
+    },
+    "expressive-heading-03": {
+      "sourceExport": "expressiveHeading03",
+      "kind": "fluid",
+      "base": {
+        "fontSize": "calc(1.25rem + 0 * ((100vw - 20rem) / 62))",
+        "fontWeight": 400,
+        "lineHeight": 1.4,
+        "letterSpacing": 0
+      },
+      "media": [
+        {
+          "query": "(min-width: 82rem)",
+          "declarations": {
+            "fontSize": "calc(1.25rem + 0.25 * ((100vw - 82rem) / 17))",
+            "lineHeight": 1.4
+          }
+        },
+        {
+          "query": "(min-width: 99rem)",
+          "declarations": {
+            "fontSize": "1.5rem",
+            "lineHeight": 1.334
+          }
+        }
+      ]
+    },
+    "expressive-heading-04": {
+      "sourceExport": "expressiveHeading04",
+      "kind": "fluid",
+      "base": {
+        "fontSize": "calc(1.75rem + 0.25 * ((100vw - 20rem) / 62))",
+        "fontWeight": 400,
+        "lineHeight": 1.28572,
+        "letterSpacing": 0
+      },
+      "media": [
+        {
+          "query": "(min-width: 82rem)",
+          "declarations": {
+            "fontSize": "calc(2rem + 0 * ((100vw - 82rem) / 17))",
+            "fontWeight": 400,
+            "lineHeight": 1.25
+          }
+        },
+        {
+          "query": "(min-width: 99rem)",
+          "declarations": {
+            "fontSize": "2rem",
+            "fontWeight": 400
+          }
+        }
+      ]
+    },
+    "expressive-heading-05": {
+      "sourceExport": "expressiveHeading05",
+      "kind": "fluid",
+      "base": {
+        "fontSize": "calc(2rem + 0.25 * ((100vw - 20rem) / 22))",
+        "fontWeight": 400,
+        "lineHeight": 1.25,
+        "letterSpacing": 0
+      },
+      "media": [
+        {
+          "query": "(min-width: 42rem)",
+          "declarations": {
+            "fontSize": "calc(2.25rem + 0.375 * ((100vw - 42rem) / 24))",
+            "fontWeight": 300,
+            "lineHeight": 1.22,
+            "letterSpacing": 0
+          }
+        },
+        {
+          "query": "(min-width: 66rem)",
+          "declarations": {
+            "fontSize": "calc(2.625rem + 0.375 * ((100vw - 66rem) / 16))",
+            "lineHeight": 1.19,
+            "letterSpacing": 0
+          }
+        },
+        {
+          "query": "(min-width: 82rem)",
+          "declarations": {
+            "fontSize": "calc(3rem + 0.75 * ((100vw - 82rem) / 17))",
+            "lineHeight": 1.17,
+            "letterSpacing": 0
+          }
+        },
+        {
+          "query": "(min-width: 99rem)",
+          "declarations": {
+            "fontSize": "3.75rem",
+            "letterSpacing": 0
+          }
+        }
+      ]
+    },
+    "expressive-heading-06": {
+      "sourceExport": "expressiveHeading06",
+      "kind": "fluid",
+      "base": {
+        "fontSize": "calc(2rem + 0.25 * ((100vw - 20rem) / 22))",
+        "fontWeight": 600,
+        "lineHeight": 1.25,
+        "letterSpacing": 0
+      },
+      "media": [
+        {
+          "query": "(min-width: 42rem)",
+          "declarations": {
+            "fontSize": "calc(2.25rem + 0.375 * ((100vw - 42rem) / 24))",
+            "fontWeight": 600,
+            "lineHeight": 1.22,
+            "letterSpacing": 0
+          }
+        },
+        {
+          "query": "(min-width: 66rem)",
+          "declarations": {
+            "fontSize": "calc(2.625rem + 0.375 * ((100vw - 66rem) / 16))",
+            "fontWeight": 600,
+            "lineHeight": 1.19,
+            "letterSpacing": 0
+          }
+        },
+        {
+          "query": "(min-width: 82rem)",
+          "declarations": {
+            "fontSize": "calc(3rem + 0.75 * ((100vw - 82rem) / 17))",
+            "fontWeight": 600,
+            "lineHeight": 1.17,
+            "letterSpacing": 0
+          }
+        },
+        {
+          "query": "(min-width: 99rem)",
+          "declarations": {
+            "fontSize": "3.75rem",
+            "fontWeight": 600,
+            "letterSpacing": 0
+          }
+        }
+      ]
+    },
+    "quotation-01": {
+      "sourceExport": "quotation01",
+      "kind": "fluid",
+      "base": {
+        "fontFamily": "'IBM Plex Serif', 'Georgia', Times, serif",
+        "fontSize": "calc(1.25rem + 0 * ((100vw - 20rem) / 22))",
+        "fontWeight": 400,
+        "lineHeight": 1.3,
+        "letterSpacing": 0
+      },
+      "media": [
+        {
+          "query": "(min-width: 42rem)",
+          "declarations": {
+            "fontSize": "calc(1.25rem + 0.25 * ((100vw - 42rem) / 24))",
+            "fontWeight": 400,
+            "letterSpacing": 0
+          }
+        },
+        {
+          "query": "(min-width: 66rem)",
+          "declarations": {
+            "fontSize": "calc(1.5rem + 0.25 * ((100vw - 66rem) / 16))",
+            "fontWeight": 400,
+            "lineHeight": 1.334,
+            "letterSpacing": 0
+          }
+        },
+        {
+          "query": "(min-width: 82rem)",
+          "declarations": {
+            "fontSize": "calc(1.75rem + 0.25 * ((100vw - 82rem) / 17))",
+            "fontWeight": 400,
+            "lineHeight": 1.28572,
+            "letterSpacing": 0
+          }
+        },
+        {
+          "query": "(min-width: 99rem)",
+          "declarations": {
+            "fontSize": "2rem",
+            "fontWeight": 400,
+            "lineHeight": 1.25,
+            "letterSpacing": 0
+          }
+        }
+      ]
+    },
+    "quotation-02": {
+      "sourceExport": "quotation02",
+      "kind": "fluid",
+      "base": {
+        "fontFamily": "'IBM Plex Serif', 'Georgia', Times, serif",
+        "fontSize": "calc(2rem + 0.25 * ((100vw - 20rem) / 22))",
+        "fontWeight": 300,
+        "lineHeight": 1.25,
+        "letterSpacing": 0
+      },
+      "media": [
+        {
+          "query": "(min-width: 42rem)",
+          "declarations": {
+            "fontSize": "calc(2.25rem + 0.375 * ((100vw - 42rem) / 24))",
+            "lineHeight": 1.22
+          }
+        },
+        {
+          "query": "(min-width: 66rem)",
+          "declarations": {
+            "fontSize": "calc(2.625rem + 0.375 * ((100vw - 66rem) / 16))",
+            "lineHeight": 1.19
+          }
+        },
+        {
+          "query": "(min-width: 82rem)",
+          "declarations": {
+            "fontSize": "calc(3rem + 0.75 * ((100vw - 82rem) / 17))",
+            "lineHeight": 1.17
+          }
+        },
+        {
+          "query": "(min-width: 99rem)",
+          "declarations": {
+            "fontSize": "3.75rem"
+          }
+        }
+      ]
+    },
+    "display-01": {
+      "sourceExport": "display01",
+      "kind": "fluid",
+      "base": {
+        "fontSize": "calc(2.625rem + 0 * ((100vw - 20rem) / 22))",
+        "fontWeight": 300,
+        "lineHeight": 1.19,
+        "letterSpacing": 0
+      },
+      "media": [
+        {
+          "query": "(min-width: 42rem)",
+          "declarations": {
+            "fontSize": "calc(2.625rem + 0.75 * ((100vw - 42rem) / 24))"
+          }
+        },
+        {
+          "query": "(min-width: 66rem)",
+          "declarations": {
+            "fontSize": "calc(3.375rem + 0.375 * ((100vw - 66rem) / 16))"
+          }
+        },
+        {
+          "query": "(min-width: 82rem)",
+          "declarations": {
+            "fontSize": "calc(3.75rem + 1 * ((100vw - 82rem) / 17))",
+            "lineHeight": 1.17
+          }
+        },
+        {
+          "query": "(min-width: 99rem)",
+          "declarations": {
+            "fontSize": "4.75rem",
+            "lineHeight": 1.13
+          }
+        }
+      ]
+    },
+    "display-02": {
+      "sourceExport": "display02",
+      "kind": "fluid",
+      "base": {
+        "fontSize": "calc(2.625rem + 0 * ((100vw - 20rem) / 22))",
+        "fontWeight": 600,
+        "lineHeight": 1.19,
+        "letterSpacing": 0
+      },
+      "media": [
+        {
+          "query": "(min-width: 42rem)",
+          "declarations": {
+            "fontSize": "calc(2.625rem + 0.75 * ((100vw - 42rem) / 24))"
+          }
+        },
+        {
+          "query": "(min-width: 66rem)",
+          "declarations": {
+            "fontSize": "calc(3.375rem + 0.375 * ((100vw - 66rem) / 16))"
+          }
+        },
+        {
+          "query": "(min-width: 82rem)",
+          "declarations": {
+            "fontSize": "calc(3.75rem + 1 * ((100vw - 82rem) / 17))",
+            "lineHeight": 1.16
+          }
+        },
+        {
+          "query": "(min-width: 99rem)",
+          "declarations": {
+            "fontSize": "4.75rem",
+            "lineHeight": 1.13
+          }
+        }
+      ]
+    },
+    "display-03": {
+      "sourceExport": "display03",
+      "kind": "fluid",
+      "base": {
+        "fontSize": "calc(2.625rem + 0.75 * ((100vw - 20rem) / 22))",
+        "fontWeight": 300,
+        "lineHeight": 1.19,
+        "letterSpacing": 0
+      },
+      "media": [
+        {
+          "query": "(min-width: 42rem)",
+          "declarations": {
+            "fontSize": "calc(3.375rem + 0.375 * ((100vw - 42rem) / 24))",
+            "lineHeight": 1.18
+          }
+        },
+        {
+          "query": "(min-width: 66rem)",
+          "declarations": {
+            "fontSize": "calc(3.75rem + 1 * ((100vw - 66rem) / 16))",
+            "lineHeight": 1.16,
+            "letterSpacing": "-0.64px"
+          }
+        },
+        {
+          "query": "(min-width: 82rem)",
+          "declarations": {
+            "fontSize": "calc(4.75rem + 0.5 * ((100vw - 82rem) / 17))",
+            "lineHeight": 1.13
+          }
+        },
+        {
+          "query": "(min-width: 99rem)",
+          "declarations": {
+            "fontSize": "5.25rem",
+            "lineHeight": 1.11,
+            "letterSpacing": "-0.96px"
+          }
+        }
+      ]
+    },
+    "display-04": {
+      "sourceExport": "display04",
+      "kind": "fluid",
+      "base": {
+        "fontSize": "calc(2.625rem + 1.625 * ((100vw - 20rem) / 22))",
+        "fontWeight": 300,
+        "lineHeight": 1.19,
+        "letterSpacing": 0
+      },
+      "media": [
+        {
+          "query": "(min-width: 42rem)",
+          "declarations": {
+            "fontSize": "calc(4.25rem + 1.5 * ((100vw - 42rem) / 24))",
+            "lineHeight": 1.15
+          }
+        },
+        {
+          "query": "(min-width: 66rem)",
+          "declarations": {
+            "fontSize": "calc(5.75rem + 1.875 * ((100vw - 66rem) / 16))",
+            "lineHeight": 1.11,
+            "letterSpacing": "-0.64px"
+          }
+        },
+        {
+          "query": "(min-width: 82rem)",
+          "declarations": {
+            "fontSize": "calc(7.625rem + 2.125 * ((100vw - 82rem) / 17))",
+            "lineHeight": 1.07,
+            "letterSpacing": "-0.64px"
+          }
+        },
+        {
+          "query": "(min-width: 99rem)",
+          "declarations": {
+            "fontSize": "9.75rem",
+            "lineHeight": 1.05,
+            "letterSpacing": "-0.96px"
+          }
+        }
+      ]
+    }
+  },
+  "textColors": {
+    "white": {
+      "primary": "#161616",
+      "secondary": "#525252",
+      "placeholder": "rgba(22, 22, 22, 0.4)",
+      "helper": "#6f6f6f",
+      "on-color": "#ffffff",
+      "inverse": "#ffffff",
+      "error": "#da1e28",
+      "link": "#0f62fe",
+      "disabled": "rgba(22, 22, 22, 0.25)"
+    },
+    "g10": {
+      "primary": "#161616",
+      "secondary": "#525252",
+      "placeholder": "rgba(22, 22, 22, 0.4)",
+      "helper": "#6f6f6f",
+      "on-color": "#ffffff",
+      "inverse": "#ffffff",
+      "error": "#da1e28",
+      "link": "#0f62fe",
+      "disabled": "rgba(22, 22, 22, 0.25)"
+    },
+    "g90": {
+      "primary": "#f4f4f4",
+      "secondary": "#c6c6c6",
+      "placeholder": "rgba(244, 244, 244, 0.4)",
+      "helper": "#c6c6c6",
+      "on-color": "#ffffff",
+      "inverse": "#161616",
+      "error": "#ffb3b8",
+      "link": "#78a9ff",
+      "disabled": "rgba(244, 244, 244, 0.25)"
+    },
+    "g100": {
+      "primary": "#f4f4f4",
+      "secondary": "#c6c6c6",
+      "placeholder": "rgba(244, 244, 244, 0.4)",
+      "helper": "#a8a8a8",
+      "on-color": "#ffffff",
+      "inverse": "#161616",
+      "error": "#ff8389",
+      "link": "#78a9ff",
+      "disabled": "rgba(244, 244, 244, 0.25)"
+    }
+  }
+}

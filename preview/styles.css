@@ -1,0 +1,22 @@
+@import "tailwindcss" source(none);
+@import "../src/styles/theme.css";
+@source "../src/lib";
+@source "./";
+@source "../scripts/component-reference";
+
+/* 예시의 입력 그룹 간격은 검증 화면의 배치에만 적용한다. */
+[data-form-spacing] {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  gap: var(--cds-spacing-05);
+}
+[data-form-spacing="standalone"] {
+  gap: var(--cds-spacing-07);
+}
+[data-form-spacing="contained"] {
+  gap: var(--cds-spacing-06);
+}
+[data-form-spacing="fluid"] {
+  gap: 0;
+}

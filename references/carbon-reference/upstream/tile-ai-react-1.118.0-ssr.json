@@ -1,0 +1,3234 @@
+{
+  "source": "@carbon/react",
+  "version": "1.118.0",
+  "gitHead": "44f90d8d6b24889af06cee1422ceb37f58e40bed",
+  "reactVersion": "19.3.0",
+  "cases": [
+    {
+      "name": "tile none",
+      "component": "tile",
+      "mode": "none",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile ai",
+      "component": "tile",
+      "mode": "ai",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile generic",
+      "component": "tile",
+      "mode": "generic",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile slug-ai",
+      "component": "tile",
+      "mode": "slug-ai",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": true,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "SLUG 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile slug-generic",
+      "component": "tile",
+      "mode": "slug-generic",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": true,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile both",
+      "component": "tile",
+      "mode": "both",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": true,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "SLUG 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          },
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "DECORATOR 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile nested",
+      "component": "tile",
+      "mode": "nested",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          },
+          {
+            "size": "lg",
+            "inline": false,
+            "name": "N 중첩 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile inline",
+      "component": "tile",
+      "mode": "inline",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": true,
+            "name": "AI 추가 표시",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile revert",
+      "component": "tile",
+      "mode": "revert",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "revert",
+            "inline": false,
+            "name": "AI 입력 복원",
+            "expanded": null,
+            "linkedContent": false,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile wrapper",
+      "component": "tile",
+      "mode": "wrapper",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile body",
+      "component": "tile",
+      "mode": "body",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "BODY 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "body"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile generic-body-ai",
+      "component": "tile",
+      "mode": "generic-body-ai",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "BODY 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "body"
+          }
+        ],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable none",
+      "component": "clickable",
+      "mode": "none",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable ai",
+      "component": "clickable",
+      "mode": "ai",
+      "semantic": {
+        "clickableWrapper": true,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable generic",
+      "component": "clickable",
+      "mode": "generic",
+      "semantic": {
+        "clickableWrapper": true,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable boolean",
+      "component": "clickable",
+      "mode": "boolean",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [
+          {
+            "hidden": "true",
+            "width": "24",
+            "paths": [
+              "M19,21v-2h1v-7h-1v-2h4v2h-1v7h1v2h-4Z",
+              "M15.5005,21h2l-3.5005-11h-3l-3.4966,11h1.9988l.6018-2h4.7781l.6184,2ZM10.7058,17l1.6284-5.4111.2559-.0024,1.6736,5.4136h-3.5579Z",
+              "M32,32H0V0h32v32ZM2,30h28V2H2v28Z"
+            ]
+          }
+        ],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable scalar-text",
+      "component": "clickable",
+      "mode": "scalar-text",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable text-fragment",
+      "component": "clickable",
+      "mode": "text-fragment",
+      "semantic": {
+        "clickableWrapper": true,
+        "fragmentText": true,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable empty-fragment",
+      "component": "clickable",
+      "mode": "empty-fragment",
+      "semantic": {
+        "clickableWrapper": true,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable slug-boolean",
+      "component": "clickable",
+      "mode": "slug-boolean",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": true,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [
+          {
+            "hidden": "true",
+            "width": "24",
+            "paths": [
+              "M19,21v-2h1v-7h-1v-2h4v2h-1v7h1v2h-4Z",
+              "M15.5005,21h2l-3.5005-11h-3l-3.4966,11h1.9988l.6018-2h4.7781l.6184,2ZM10.7058,17l1.6284-5.4111.2559-.0024,1.6736,5.4136h-3.5579Z",
+              "M32,32H0V0h32v32ZM2,30h28V2H2v28Z"
+            ]
+          }
+        ],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable both",
+      "component": "clickable",
+      "mode": "both",
+      "semantic": {
+        "clickableWrapper": true,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": true,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "DECORATOR 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [
+          {
+            "hidden": "true",
+            "width": "24",
+            "paths": [
+              "M19,21v-2h1v-7h-1v-2h4v2h-1v7h1v2h-4Z",
+              "M15.5005,21h2l-3.5005-11h-3l-3.4966,11h1.9988l.6018-2h4.7781l.6184,2ZM10.7058,17l1.6284-5.4111.2559-.0024,1.6736,5.4136h-3.5579Z",
+              "M32,32H0V0h32v32ZM2,30h28V2H2v28Z"
+            ]
+          }
+        ],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable nested",
+      "component": "clickable",
+      "mode": "nested",
+      "semantic": {
+        "clickableWrapper": true,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          },
+          {
+            "size": "lg",
+            "inline": false,
+            "name": "N 중첩 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable inline",
+      "component": "clickable",
+      "mode": "inline",
+      "semantic": {
+        "clickableWrapper": true,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": true,
+            "name": "AI 추가 표시",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable revert",
+      "component": "clickable",
+      "mode": "revert",
+      "semantic": {
+        "clickableWrapper": true,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "revert",
+            "inline": false,
+            "name": "AI 입력 복원",
+            "expanded": null,
+            "linkedContent": false,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable wrapper",
+      "component": "clickable",
+      "mode": "wrapper",
+      "semantic": {
+        "clickableWrapper": true,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable none",
+      "component": "selectable",
+      "mode": "none",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable ai",
+      "component": "selectable",
+      "mode": "ai",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable generic",
+      "component": "selectable",
+      "mode": "generic",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable slug-ai",
+      "component": "selectable",
+      "mode": "slug-ai",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": true,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "SLUG 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable slug-generic",
+      "component": "selectable",
+      "mode": "slug-generic",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": true,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable both",
+      "component": "selectable",
+      "mode": "both",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": true,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "SLUG 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable nested",
+      "component": "selectable",
+      "mode": "nested",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          },
+          {
+            "size": "lg",
+            "inline": false,
+            "name": "N 중첩 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable inline",
+      "component": "selectable",
+      "mode": "inline",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": true,
+            "name": "AI 추가 표시",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable revert",
+      "component": "selectable",
+      "mode": "revert",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "revert",
+            "inline": false,
+            "name": "AI 입력 복원",
+            "expanded": null,
+            "linkedContent": false,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable wrapper",
+      "component": "selectable",
+      "mode": "wrapper",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio none",
+      "component": "radio",
+      "mode": "none",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio ai",
+      "component": "radio",
+      "mode": "ai",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio generic",
+      "component": "radio",
+      "mode": "generic",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio slug-ai",
+      "component": "radio",
+      "mode": "slug-ai",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": true,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "SLUG 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio slug-generic",
+      "component": "radio",
+      "mode": "slug-generic",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": true,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio both",
+      "component": "radio",
+      "mode": "both",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": true,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "SLUG 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio nested",
+      "component": "radio",
+      "mode": "nested",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          },
+          {
+            "size": "lg",
+            "inline": false,
+            "name": "N 중첩 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio inline",
+      "component": "radio",
+      "mode": "inline",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": true,
+            "name": "AI 추가 표시",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio revert",
+      "component": "radio",
+      "mode": "revert",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "revert",
+            "inline": false,
+            "name": "AI 입력 복원",
+            "expanded": null,
+            "linkedContent": false,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio wrapper",
+      "component": "radio",
+      "mode": "wrapper",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable none",
+      "component": "expandable",
+      "mode": "none",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable ai",
+      "component": "expandable",
+      "mode": "ai",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": "div"
+      }
+    },
+    {
+      "name": "expandable generic",
+      "component": "expandable",
+      "mode": "generic",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable slug-ai",
+      "component": "expandable",
+      "mode": "slug-ai",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": true,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "SLUG 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": "div"
+      }
+    },
+    {
+      "name": "expandable slug-generic",
+      "component": "expandable",
+      "mode": "slug-generic",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": true,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable both",
+      "component": "expandable",
+      "mode": "both",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": true,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "SLUG 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": "div"
+      }
+    },
+    {
+      "name": "expandable nested",
+      "component": "expandable",
+      "mode": "nested",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          },
+          {
+            "size": "lg",
+            "inline": false,
+            "name": "N 중첩 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": "div"
+      }
+    },
+    {
+      "name": "expandable inline",
+      "component": "expandable",
+      "mode": "inline",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": true,
+            "name": "AI 추가 표시",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": "div"
+      }
+    },
+    {
+      "name": "expandable revert",
+      "component": "expandable",
+      "mode": "revert",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "revert",
+            "inline": false,
+            "name": "AI 입력 복원",
+            "expanded": null,
+            "linkedContent": false,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": "div"
+      }
+    },
+    {
+      "name": "expandable wrapper",
+      "component": "expandable",
+      "mode": "wrapper",
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": "div"
+      }
+    },
+    {
+      "name": "tile rounded AI",
+      "component": "tile",
+      "mode": "ai",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": true,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile rounded generic",
+      "component": "tile",
+      "mode": "generic",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": true,
+        "decorators": 1,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile rounded without decoration",
+      "component": "tile",
+      "mode": "none",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "tile light AI",
+      "component": "tile",
+      "mode": "ai",
+      "light": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable rounded AI",
+      "component": "clickable",
+      "mode": "ai",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": true,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": true,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable rounded generic",
+      "component": "clickable",
+      "mode": "generic",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": true,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": true,
+        "decorators": 1,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable rounded without decoration",
+      "component": "clickable",
+      "mode": "none",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable light AI",
+      "component": "clickable",
+      "mode": "ai",
+      "light": true,
+      "semantic": {
+        "clickableWrapper": true,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable rounded AI",
+      "component": "selectable",
+      "mode": "ai",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": true,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable rounded generic",
+      "component": "selectable",
+      "mode": "generic",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": true,
+        "decorators": 1,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable rounded without decoration",
+      "component": "selectable",
+      "mode": "none",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable light AI",
+      "component": "selectable",
+      "mode": "ai",
+      "light": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio rounded AI",
+      "component": "radio",
+      "mode": "ai",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": true,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio rounded generic",
+      "component": "radio",
+      "mode": "generic",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": true,
+        "decorators": 1,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio rounded without decoration",
+      "component": "radio",
+      "mode": "none",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio light AI",
+      "component": "radio",
+      "mode": "ai",
+      "light": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable rounded AI",
+      "component": "expandable",
+      "mode": "ai",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": true,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": "div"
+      }
+    },
+    {
+      "name": "expandable rounded generic",
+      "component": "expandable",
+      "mode": "generic",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": true,
+        "decorators": 1,
+        "labels": [],
+        "generic": ["일반 장식"],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable rounded without decoration",
+      "component": "expandable",
+      "mode": "none",
+      "rounded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable light AI",
+      "component": "expandable",
+      "mode": "ai",
+      "light": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": "div"
+      }
+    },
+    {
+      "name": "clickable disabled AI",
+      "component": "clickable",
+      "mode": "ai",
+      "disabled": true,
+      "semantic": {
+        "clickableWrapper": true,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xl",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable disabled AI",
+      "component": "selectable",
+      "mode": "ai",
+      "disabled": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio disabled AI",
+      "component": "radio",
+      "mode": "ai",
+      "disabled": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable selected AI",
+      "component": "selectable",
+      "mode": "ai",
+      "selected": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox-checked",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM14,21.5,9,16.5427,10.5908,15,14,18.3456,21.4087,11l1.5918,1.5772Z",
+          "M14,21.5,9,16.5427,10.5908,15,14,18.3456,21.4087,11l1.5918,1.5772Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable disabled selected AI",
+      "component": "selectable",
+      "mode": "ai",
+      "selected": true,
+      "disabled": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox-checked",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM14,21.5,9,16.5427,10.5908,15,14,18.3456,21.4087,11l1.5918,1.5772Z",
+          "M14,21.5,9,16.5427,10.5908,15,14,18.3456,21.4087,11l1.5918,1.5772Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio selected AI",
+      "component": "radio",
+      "mode": "ai",
+      "selected": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio disabled selected AI",
+      "component": "radio",
+      "mode": "ai",
+      "selected": true,
+      "disabled": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "sibling"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable expanded AI",
+      "component": "expandable",
+      "mode": "ai",
+      "expanded": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": true,
+        "slug": false,
+        "rounded": false,
+        "decorators": 1,
+        "labels": [
+          {
+            "size": "xs",
+            "inline": false,
+            "name": "AI 생성 정보",
+            "expanded": "false",
+            "linkedContent": true,
+            "position": "surface"
+          }
+        ],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "true",
+        "decoratedExpandable": "div"
+      }
+    },
+    {
+      "name": "clickable flag default",
+      "component": "clickable",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {},
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable flag radio-runtime",
+      "component": "clickable",
+      "mode": "none",
+      "featureFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "styleFlags": {},
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable flag radio-style",
+      "component": "clickable",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable flag radio-both",
+      "component": "clickable",
+      "mode": "none",
+      "featureFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "styleFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable flag contrast",
+      "component": "clickable",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {
+        "enable-tile-contrast": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable flag experimental-contrast",
+      "component": "clickable",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {
+        "enable-experimental-tile-contrast": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable flag all",
+      "component": "clickable",
+      "mode": "none",
+      "featureFlags": {
+        "enable-v12-tile-radio-icons": true,
+        "enable-v12-tile-default-icons": true
+      },
+      "styleFlags": {
+        "enable-v12-tile-radio-icons": true,
+        "enable-tile-contrast": true,
+        "enable-experimental-tile-contrast": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": {
+          "custom": false,
+          "hidden": "true"
+        },
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio flag default",
+      "component": "radio",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {},
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio flag radio-runtime",
+      "component": "radio",
+      "mode": "none",
+      "featureFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "styleFlags": {},
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "radio",
+        "selectionGlyphPaths": [
+          "M16,2A14,14,0,1,0,30,16,14,14,0,0,0,16,2Zm0,26A12,12,0,1,1,28,16,12,12,0,0,1,16,28Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio flag radio-style",
+      "component": "radio",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio flag radio-both",
+      "component": "radio",
+      "mode": "none",
+      "featureFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "styleFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "radio",
+        "selectionGlyphPaths": [
+          "M16,2A14,14,0,1,0,30,16,14,14,0,0,0,16,2Zm0,26A12,12,0,1,1,28,16,12,12,0,0,1,16,28Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio flag contrast",
+      "component": "radio",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {
+        "enable-tile-contrast": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio flag experimental-contrast",
+      "component": "radio",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {
+        "enable-experimental-tile-contrast": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkmark",
+        "selectionGlyphPaths": null,
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "radio flag all",
+      "component": "radio",
+      "mode": "none",
+      "featureFlags": {
+        "enable-v12-tile-radio-icons": true,
+        "enable-v12-tile-default-icons": true
+      },
+      "styleFlags": {
+        "enable-v12-tile-radio-icons": true,
+        "enable-tile-contrast": true,
+        "enable-experimental-tile-contrast": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "radio",
+        "selectionGlyphPaths": [
+          "M16,2A14,14,0,1,0,30,16,14,14,0,0,0,16,2Zm0,26A12,12,0,1,1,28,16,12,12,0,0,1,16,28Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable flag default",
+      "component": "selectable",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {},
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable flag radio-runtime",
+      "component": "selectable",
+      "mode": "none",
+      "featureFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "styleFlags": {},
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable flag radio-style",
+      "component": "selectable",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable flag radio-both",
+      "component": "selectable",
+      "mode": "none",
+      "featureFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "styleFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable flag contrast",
+      "component": "selectable",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {
+        "enable-tile-contrast": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable flag experimental-contrast",
+      "component": "selectable",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {
+        "enable-experimental-tile-contrast": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "selectable flag all",
+      "component": "selectable",
+      "mode": "none",
+      "featureFlags": {
+        "enable-v12-tile-radio-icons": true,
+        "enable-v12-tile-default-icons": true
+      },
+      "styleFlags": {
+        "enable-v12-tile-radio-icons": true,
+        "enable-tile-contrast": true,
+        "enable-experimental-tile-contrast": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": "checkbox",
+        "selectionGlyphPaths": [
+          "M26,4H6A2,2,0,0,0,4,6V26a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4ZM6,26V6H26V26Z"
+        ],
+        "actionIcon": null,
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable flag default",
+      "component": "expandable",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {},
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable flag radio-runtime",
+      "component": "expandable",
+      "mode": "none",
+      "featureFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "styleFlags": {},
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable flag radio-style",
+      "component": "expandable",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable flag radio-both",
+      "component": "expandable",
+      "mode": "none",
+      "featureFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "styleFlags": {
+        "enable-v12-tile-radio-icons": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable flag contrast",
+      "component": "expandable",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {
+        "enable-tile-contrast": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable flag experimental-contrast",
+      "component": "expandable",
+      "mode": "none",
+      "featureFlags": {},
+      "styleFlags": {
+        "enable-experimental-tile-contrast": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "expandable flag all",
+      "component": "expandable",
+      "mode": "none",
+      "featureFlags": {
+        "enable-v12-tile-radio-icons": true,
+        "enable-v12-tile-default-icons": true
+      },
+      "styleFlags": {
+        "enable-v12-tile-radio-icons": true,
+        "enable-tile-contrast": true,
+        "enable-experimental-tile-contrast": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": null,
+        "expanded": "false",
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable custom false",
+      "component": "clickable",
+      "mode": "none",
+      "customIcon": true,
+      "disabled": false,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": {
+          "custom": true,
+          "hidden": "true"
+        },
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable default custom false",
+      "component": "clickable",
+      "mode": "none",
+      "customIcon": true,
+      "disabled": false,
+      "featureFlags": {
+        "enable-v12-tile-default-icons": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": {
+          "custom": true,
+          "hidden": "true"
+        },
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable custom true",
+      "component": "clickable",
+      "mode": "none",
+      "customIcon": true,
+      "disabled": true,
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": {
+          "custom": true,
+          "hidden": "true"
+        },
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    },
+    {
+      "name": "clickable default custom true",
+      "component": "clickable",
+      "mode": "none",
+      "customIcon": true,
+      "disabled": true,
+      "featureFlags": {
+        "enable-v12-tile-default-icons": true
+      },
+      "semantic": {
+        "clickableWrapper": false,
+        "fragmentText": false,
+        "decorator": false,
+        "slug": false,
+        "rounded": false,
+        "decorators": 0,
+        "labels": [],
+        "generic": [],
+        "aiIcons": [],
+        "selectionGlyph": null,
+        "selectionGlyphPaths": [],
+        "actionIcon": {
+          "custom": false,
+          "hidden": "true"
+        },
+        "expanded": null,
+        "decoratedExpandable": null
+      }
+    }
+  ]
+}

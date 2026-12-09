@@ -1,0 +1,1651 @@
+{
+  "source": "@carbon/react",
+  "version": "1.118.0",
+  "gitHead": "44f90d8d6b24889af06cee1422ceb37f58e40bed",
+  "cases": [
+    {
+      "component": "multi",
+      "mode": "none",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "revert": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "slug",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 0,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "both",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 0,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "generic",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "revert": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "generic-text",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "revert": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "generic-button",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "revert": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "slug-generic",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "revert": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "empty",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "revert": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "revert",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "inline-ai",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "inline-small",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "disabled": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "readonly": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "light": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "fluid": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "condensed": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "readonly": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "selected": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "selected": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "selected": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "selected": true,
+        "fluid": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "selected": true,
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "selected": true,
+        "fluid": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "revert",
+      "props": {
+        "selected": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "revert",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "revert",
+      "props": {
+        "selected": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "revert",
+      "props": {
+        "fluid": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "revert",
+      "props": {
+        "selected": true,
+        "fluid": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "revert",
+      "props": {
+        "selected": true,
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "size": "xs"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "size": "sm"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "size": "xl"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "type": "inline"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "ai",
+      "props": {
+        "type": "inline",
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "multi",
+      "mode": "revert",
+      "props": {
+        "type": "inline"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "none",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "revert": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "slug",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 0,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "both",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 0,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "generic",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "revert": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "generic-text",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "revert": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "generic-button",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "revert": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "slug-generic",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "revert": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "empty",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "revert": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "revert",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "inline-ai",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "inline-small",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "disabled": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "readonly": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "warn": true,
+        "warnText": "경고"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "light": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "fluid": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "condensed": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "fluid": true,
+        "readonly": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "selected": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "selected": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "selected": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "selected": true,
+        "fluid": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "selected": true,
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "selected": true,
+        "fluid": true,
+        "warn": true,
+        "warnText": "경고"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "revert",
+      "props": {
+        "selected": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "revert",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "revert",
+      "props": {
+        "selected": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "revert",
+      "props": {
+        "fluid": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "revert",
+      "props": {
+        "selected": true,
+        "fluid": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "revert",
+      "props": {
+        "selected": true,
+        "fluid": true,
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "size": "xs"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "size": "sm"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "size": "xl"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "type": "inline"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "ai",
+      "props": {
+        "type": "inline",
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": false,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI Show information",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "filterable",
+      "mode": "revert",
+      "props": {
+        "type": "inline"
+      },
+      "semantic": {
+        "hasAI": true,
+        "revert": true,
+        "size": "revert",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-labelledby": "$TOOLTIP"
+        },
+        "linkedContent": false,
+        "leaked": false
+      }
+    }
+  ],
+  "wrapped": {
+    "multi": {
+      "hasAI": true,
+      "revert": false,
+      "size": "lg",
+      "wrappers": 1,
+      "generic": false,
+      "button": {
+        "type": "button",
+        "aria-label": "AI Show information",
+        "aria-expanded": "false",
+        "aria-controls": "$CONTENT"
+      },
+      "linkedContent": true,
+      "leaked": false
+    },
+    "filterable": {
+      "hasAI": true,
+      "revert": false,
+      "size": "lg",
+      "wrappers": 1,
+      "generic": false,
+      "button": {
+        "type": "button",
+        "aria-label": "AI Show information",
+        "aria-expanded": "false",
+        "aria-controls": "$CONTENT"
+      },
+      "linkedContent": true,
+      "leaked": false
+    }
+  }
+}

@@ -1,0 +1,1568 @@
+/*
+생성 파일. 직접 수정하지 않는다.
+출처: @carbon/type 11.70.0, @carbon/layout 11.62.0, @carbon/styles 1.118.0, carbon-components-svelte 0.113.1.
+고정·유동 글자 전체와 컴포넌트 SCSS의 글자 규격을 생성한다. 기본 sans 서체는 앱의 --font-sans를 따르고 명시한 컴포넌트 글꼴 계열은 원본을 유지한다. 원본에 없는 굵기는 상속한다.
+생성: npm --prefix references/carbon-reference run export:tokens
+라이선스: references/carbon-reference/licenses/Apache-2.0.txt
+*/
+
+@theme {
+  --font-mono: 'IBM Plex Mono', 'Menlo', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', Courier, monospace;
+  --font-serif: 'IBM Plex Serif', 'Georgia', Times, serif;
+}
+
+:root {
+  --cds-body-01-font-family: var(--font-sans);
+  --cds-body-01-font-size: 0.875rem;
+  --cds-body-01-font-weight: 400;
+  --cds-body-01-letter-spacing: 0.16px;
+  --cds-body-01-line-height: 1.42857;
+  --cds-body-02-font-family: var(--font-sans);
+  --cds-body-02-font-size: 1rem;
+  --cds-body-02-font-weight: 400;
+  --cds-body-02-letter-spacing: 0;
+  --cds-body-02-line-height: 1.5;
+  --cds-body-compact-01-font-family: var(--font-sans);
+  --cds-body-compact-01-font-size: 0.875rem;
+  --cds-body-compact-01-font-weight: 400;
+  --cds-body-compact-01-letter-spacing: 0.16px;
+  --cds-body-compact-01-line-height: 1.28572;
+  --cds-body-compact-02-font-family: var(--font-sans);
+  --cds-body-compact-02-font-size: 1rem;
+  --cds-body-compact-02-font-weight: 400;
+  --cds-body-compact-02-letter-spacing: 0;
+  --cds-body-compact-02-line-height: 1.375;
+  --cds-body-long-01-font-family: var(--font-sans);
+  --cds-body-long-01-font-size: 0.875rem;
+  --cds-body-long-01-font-weight: 400;
+  --cds-body-long-01-letter-spacing: 0.16px;
+  --cds-body-long-01-line-height: 1.42857;
+  --cds-body-long-02-font-family: var(--font-sans);
+  --cds-body-long-02-font-size: 1rem;
+  --cds-body-long-02-font-weight: 400;
+  --cds-body-long-02-letter-spacing: 0;
+  --cds-body-long-02-line-height: 1.5;
+  --cds-body-short-01-font-family: var(--font-sans);
+  --cds-body-short-01-font-size: 0.875rem;
+  --cds-body-short-01-font-weight: 400;
+  --cds-body-short-01-letter-spacing: 0.16px;
+  --cds-body-short-01-line-height: 1.28572;
+  --cds-body-short-02-font-family: var(--font-sans);
+  --cds-body-short-02-font-size: 1rem;
+  --cds-body-short-02-font-weight: 400;
+  --cds-body-short-02-letter-spacing: 0;
+  --cds-body-short-02-line-height: 1.375;
+  --cds-caption-01-font-family: var(--font-sans);
+  --cds-caption-01-font-size: 0.75rem;
+  --cds-caption-01-font-weight: 400;
+  --cds-caption-01-letter-spacing: 0.32px;
+  --cds-caption-01-line-height: 1.33333;
+  --cds-caption-02-font-family: var(--font-sans);
+  --cds-caption-02-font-size: 0.875rem;
+  --cds-caption-02-font-weight: 400;
+  --cds-caption-02-letter-spacing: 0.32px;
+  --cds-caption-02-line-height: 1.28572;
+  --cds-code-01-font-family: var(--font-mono);
+  --cds-code-01-font-size: 0.75rem;
+  --cds-code-01-font-weight: 400;
+  --cds-code-01-letter-spacing: 0.32px;
+  --cds-code-01-line-height: 1.33333;
+  --cds-code-02-font-family: var(--font-mono);
+  --cds-code-02-font-size: 0.875rem;
+  --cds-code-02-font-weight: 400;
+  --cds-code-02-letter-spacing: 0.32px;
+  --cds-code-02-line-height: 1.42857;
+  --cds-display-01-font-family: var(--font-sans);
+  --cds-display-01-font-size: calc(2.625rem + 0 * ((100vw - 20rem) / 22));
+  --cds-display-01-font-weight: 300;
+  --cds-display-01-letter-spacing: 0;
+  --cds-display-01-line-height: 1.19;
+  --cds-display-02-font-family: var(--font-sans);
+  --cds-display-02-font-size: calc(2.625rem + 0 * ((100vw - 20rem) / 22));
+  --cds-display-02-font-weight: 600;
+  --cds-display-02-letter-spacing: 0;
+  --cds-display-02-line-height: 1.19;
+  --cds-display-03-font-family: var(--font-sans);
+  --cds-display-03-font-size: calc(2.625rem + 0.75 * ((100vw - 20rem) / 22));
+  --cds-display-03-font-weight: 300;
+  --cds-display-03-letter-spacing: 0;
+  --cds-display-03-line-height: 1.19;
+  --cds-display-04-font-family: var(--font-sans);
+  --cds-display-04-font-size: calc(2.625rem + 1.625 * ((100vw - 20rem) / 22));
+  --cds-display-04-font-weight: 300;
+  --cds-display-04-letter-spacing: 0;
+  --cds-display-04-line-height: 1.19;
+  --cds-expressive-heading-01-font-family: var(--font-sans);
+  --cds-expressive-heading-01-font-size: 0.875rem;
+  --cds-expressive-heading-01-font-weight: 600;
+  --cds-expressive-heading-01-letter-spacing: 0.16px;
+  --cds-expressive-heading-01-line-height: 1.25;
+  --cds-expressive-heading-02-font-family: var(--font-sans);
+  --cds-expressive-heading-02-font-size: 1rem;
+  --cds-expressive-heading-02-font-weight: 600;
+  --cds-expressive-heading-02-letter-spacing: 0;
+  --cds-expressive-heading-02-line-height: 1.5;
+  --cds-expressive-heading-03-font-family: var(--font-sans);
+  --cds-expressive-heading-03-font-size: calc(1.25rem + 0 * ((100vw - 20rem) / 62));
+  --cds-expressive-heading-03-font-weight: 400;
+  --cds-expressive-heading-03-letter-spacing: 0;
+  --cds-expressive-heading-03-line-height: 1.4;
+  --cds-expressive-heading-04-font-family: var(--font-sans);
+  --cds-expressive-heading-04-font-size: calc(1.75rem + 0.25 * ((100vw - 20rem) / 62));
+  --cds-expressive-heading-04-font-weight: 400;
+  --cds-expressive-heading-04-letter-spacing: 0;
+  --cds-expressive-heading-04-line-height: 1.28572;
+  --cds-expressive-heading-05-font-family: var(--font-sans);
+  --cds-expressive-heading-05-font-size: calc(2rem + 0.25 * ((100vw - 20rem) / 22));
+  --cds-expressive-heading-05-font-weight: 400;
+  --cds-expressive-heading-05-letter-spacing: 0;
+  --cds-expressive-heading-05-line-height: 1.25;
+  --cds-expressive-heading-06-font-family: var(--font-sans);
+  --cds-expressive-heading-06-font-size: calc(2rem + 0.25 * ((100vw - 20rem) / 22));
+  --cds-expressive-heading-06-font-weight: 600;
+  --cds-expressive-heading-06-letter-spacing: 0;
+  --cds-expressive-heading-06-line-height: 1.25;
+  --cds-expressive-paragraph-01-font-family: var(--font-sans);
+  --cds-expressive-paragraph-01-font-size: calc(1.5rem + 0.25 * ((100vw - 20rem) / 46));
+  --cds-expressive-paragraph-01-font-weight: 300;
+  --cds-expressive-paragraph-01-letter-spacing: 0;
+  --cds-expressive-paragraph-01-line-height: 1.334;
+  --cds-fluid-display-01-font-family: var(--font-sans);
+  --cds-fluid-display-01-font-size: calc(2.625rem + 0 * ((100vw - 20rem) / 22));
+  --cds-fluid-display-01-font-weight: 300;
+  --cds-fluid-display-01-letter-spacing: 0;
+  --cds-fluid-display-01-line-height: 1.19;
+  --cds-fluid-display-02-font-family: var(--font-sans);
+  --cds-fluid-display-02-font-size: calc(2.625rem + 0 * ((100vw - 20rem) / 22));
+  --cds-fluid-display-02-font-weight: 600;
+  --cds-fluid-display-02-letter-spacing: 0;
+  --cds-fluid-display-02-line-height: 1.19;
+  --cds-fluid-display-03-font-family: var(--font-sans);
+  --cds-fluid-display-03-font-size: calc(2.625rem + 0.75 * ((100vw - 20rem) / 22));
+  --cds-fluid-display-03-font-weight: 300;
+  --cds-fluid-display-03-letter-spacing: 0;
+  --cds-fluid-display-03-line-height: 1.19;
+  --cds-fluid-display-04-font-family: var(--font-sans);
+  --cds-fluid-display-04-font-size: calc(2.625rem + 1.625 * ((100vw - 20rem) / 22));
+  --cds-fluid-display-04-font-weight: 300;
+  --cds-fluid-display-04-letter-spacing: 0;
+  --cds-fluid-display-04-line-height: 1.19;
+  --cds-fluid-heading-03-font-family: var(--font-sans);
+  --cds-fluid-heading-03-font-size: calc(1.25rem + 0 * ((100vw - 20rem) / 62));
+  --cds-fluid-heading-03-font-weight: 400;
+  --cds-fluid-heading-03-letter-spacing: 0;
+  --cds-fluid-heading-03-line-height: 1.4;
+  --cds-fluid-heading-04-font-family: var(--font-sans);
+  --cds-fluid-heading-04-font-size: calc(1.75rem + 0.25 * ((100vw - 20rem) / 62));
+  --cds-fluid-heading-04-font-weight: 400;
+  --cds-fluid-heading-04-letter-spacing: 0;
+  --cds-fluid-heading-04-line-height: 1.28572;
+  --cds-fluid-heading-05-font-family: var(--font-sans);
+  --cds-fluid-heading-05-font-size: calc(2rem + 0.25 * ((100vw - 20rem) / 22));
+  --cds-fluid-heading-05-font-weight: 400;
+  --cds-fluid-heading-05-letter-spacing: 0;
+  --cds-fluid-heading-05-line-height: 1.25;
+  --cds-fluid-heading-06-font-family: var(--font-sans);
+  --cds-fluid-heading-06-font-size: calc(2rem + 0.25 * ((100vw - 20rem) / 22));
+  --cds-fluid-heading-06-font-weight: 600;
+  --cds-fluid-heading-06-letter-spacing: 0;
+  --cds-fluid-heading-06-line-height: 1.25;
+  --cds-fluid-paragraph-01-font-family: var(--font-sans);
+  --cds-fluid-paragraph-01-font-size: calc(1.5rem + 0.25 * ((100vw - 20rem) / 46));
+  --cds-fluid-paragraph-01-font-weight: 300;
+  --cds-fluid-paragraph-01-letter-spacing: 0;
+  --cds-fluid-paragraph-01-line-height: 1.334;
+  --cds-fluid-quotation-01-font-family: var(--font-serif);
+  --cds-fluid-quotation-01-font-size: calc(1.25rem + 0 * ((100vw - 20rem) / 22));
+  --cds-fluid-quotation-01-font-weight: 400;
+  --cds-fluid-quotation-01-letter-spacing: 0;
+  --cds-fluid-quotation-01-line-height: 1.3;
+  --cds-fluid-quotation-02-font-family: var(--font-serif);
+  --cds-fluid-quotation-02-font-size: calc(2rem + 0.25 * ((100vw - 20rem) / 22));
+  --cds-fluid-quotation-02-font-weight: 300;
+  --cds-fluid-quotation-02-letter-spacing: 0;
+  --cds-fluid-quotation-02-line-height: 1.25;
+  --cds-font-weight-light: 300;
+  --cds-font-weight-regular: 400;
+  --cds-font-weight-semibold: 600;
+  --cds-heading-01-font-family: var(--font-sans);
+  --cds-heading-01-font-size: 0.875rem;
+  --cds-heading-01-font-weight: 600;
+  --cds-heading-01-letter-spacing: 0.16px;
+  --cds-heading-01-line-height: 1.42857;
+  --cds-heading-02-font-family: var(--font-sans);
+  --cds-heading-02-font-size: 1rem;
+  --cds-heading-02-font-weight: 600;
+  --cds-heading-02-letter-spacing: 0;
+  --cds-heading-02-line-height: 1.5;
+  --cds-heading-03-font-family: var(--font-sans);
+  --cds-heading-03-font-size: 1.25rem;
+  --cds-heading-03-font-weight: 400;
+  --cds-heading-03-letter-spacing: 0;
+  --cds-heading-03-line-height: 1.4;
+  --cds-heading-04-font-family: var(--font-sans);
+  --cds-heading-04-font-size: 1.75rem;
+  --cds-heading-04-font-weight: 400;
+  --cds-heading-04-letter-spacing: 0;
+  --cds-heading-04-line-height: 1.28572;
+  --cds-heading-05-font-family: var(--font-sans);
+  --cds-heading-05-font-size: 2rem;
+  --cds-heading-05-font-weight: 400;
+  --cds-heading-05-letter-spacing: 0;
+  --cds-heading-05-line-height: 1.25;
+  --cds-heading-06-font-family: var(--font-sans);
+  --cds-heading-06-font-size: 2.625rem;
+  --cds-heading-06-font-weight: 300;
+  --cds-heading-06-letter-spacing: 0;
+  --cds-heading-06-line-height: 1.199;
+  --cds-heading-07-font-family: var(--font-sans);
+  --cds-heading-07-font-size: 3.375rem;
+  --cds-heading-07-font-weight: 300;
+  --cds-heading-07-letter-spacing: 0;
+  --cds-heading-07-line-height: 1.199;
+  --cds-heading-compact-01-font-family: var(--font-sans);
+  --cds-heading-compact-01-font-size: 0.875rem;
+  --cds-heading-compact-01-font-weight: 600;
+  --cds-heading-compact-01-letter-spacing: 0.16px;
+  --cds-heading-compact-01-line-height: 1.28572;
+  --cds-heading-compact-02-font-family: var(--font-sans);
+  --cds-heading-compact-02-font-size: 1rem;
+  --cds-heading-compact-02-font-weight: 600;
+  --cds-heading-compact-02-letter-spacing: 0;
+  --cds-heading-compact-02-line-height: 1.375;
+  --cds-helper-text-01-font-family: var(--font-sans);
+  --cds-helper-text-01-font-size: 0.75rem;
+  --cds-helper-text-01-letter-spacing: 0.32px;
+  --cds-helper-text-01-line-height: 1.33333;
+  --cds-helper-text-02-font-family: var(--font-sans);
+  --cds-helper-text-02-font-size: 0.875rem;
+  --cds-helper-text-02-letter-spacing: 0.16px;
+  --cds-helper-text-02-line-height: 1.28572;
+  --cds-label-01-font-family: var(--font-sans);
+  --cds-label-01-font-size: 0.75rem;
+  --cds-label-01-font-weight: 400;
+  --cds-label-01-letter-spacing: 0.32px;
+  --cds-label-01-line-height: 1.33333;
+  --cds-label-02-font-family: var(--font-sans);
+  --cds-label-02-font-size: 0.875rem;
+  --cds-label-02-font-weight: 400;
+  --cds-label-02-letter-spacing: 0.16px;
+  --cds-label-02-line-height: 1.28572;
+  --cds-legal-01-font-family: var(--font-sans);
+  --cds-legal-01-font-size: 0.75rem;
+  --cds-legal-01-font-weight: 400;
+  --cds-legal-01-letter-spacing: 0.32px;
+  --cds-legal-01-line-height: 1.33333;
+  --cds-legal-02-font-family: var(--font-sans);
+  --cds-legal-02-font-size: 0.875rem;
+  --cds-legal-02-font-weight: 400;
+  --cds-legal-02-letter-spacing: 0.16px;
+  --cds-legal-02-line-height: 1.28572;
+  --cds-productive-heading-01-font-family: var(--font-sans);
+  --cds-productive-heading-01-font-size: 0.875rem;
+  --cds-productive-heading-01-font-weight: 600;
+  --cds-productive-heading-01-letter-spacing: 0.16px;
+  --cds-productive-heading-01-line-height: 1.28572;
+  --cds-productive-heading-02-font-family: var(--font-sans);
+  --cds-productive-heading-02-font-size: 1rem;
+  --cds-productive-heading-02-font-weight: 600;
+  --cds-productive-heading-02-letter-spacing: 0;
+  --cds-productive-heading-02-line-height: 1.375;
+  --cds-productive-heading-03-font-family: var(--font-sans);
+  --cds-productive-heading-03-font-size: 1.25rem;
+  --cds-productive-heading-03-font-weight: 400;
+  --cds-productive-heading-03-letter-spacing: 0;
+  --cds-productive-heading-03-line-height: 1.4;
+  --cds-productive-heading-04-font-family: var(--font-sans);
+  --cds-productive-heading-04-font-size: 1.75rem;
+  --cds-productive-heading-04-font-weight: 400;
+  --cds-productive-heading-04-letter-spacing: 0;
+  --cds-productive-heading-04-line-height: 1.28572;
+  --cds-productive-heading-05-font-family: var(--font-sans);
+  --cds-productive-heading-05-font-size: 2rem;
+  --cds-productive-heading-05-font-weight: 400;
+  --cds-productive-heading-05-letter-spacing: 0;
+  --cds-productive-heading-05-line-height: 1.25;
+  --cds-productive-heading-06-font-family: var(--font-sans);
+  --cds-productive-heading-06-font-size: 2.625rem;
+  --cds-productive-heading-06-font-weight: 300;
+  --cds-productive-heading-06-letter-spacing: 0;
+  --cds-productive-heading-06-line-height: 1.199;
+  --cds-productive-heading-07-font-family: var(--font-sans);
+  --cds-productive-heading-07-font-size: 3.375rem;
+  --cds-productive-heading-07-font-weight: 300;
+  --cds-productive-heading-07-letter-spacing: 0;
+  --cds-productive-heading-07-line-height: 1.199;
+  --cds-quotation-01-font-family: var(--font-serif);
+  --cds-quotation-01-font-size: calc(1.25rem + 0 * ((100vw - 20rem) / 22));
+  --cds-quotation-01-font-weight: 400;
+  --cds-quotation-01-letter-spacing: 0;
+  --cds-quotation-01-line-height: 1.3;
+  --cds-quotation-02-font-family: var(--font-serif);
+  --cds-quotation-02-font-size: calc(2rem + 0.25 * ((100vw - 20rem) / 22));
+  --cds-quotation-02-font-weight: 300;
+  --cds-quotation-02-letter-spacing: 0;
+  --cds-quotation-02-line-height: 1.25;
+}
+
+@media (min-width: 42rem) {
+  :root {
+    --cds-display-01-font-size: calc(2.625rem + 0.75 * ((100vw - 42rem) / 24));
+    --cds-display-02-font-size: calc(2.625rem + 0.75 * ((100vw - 42rem) / 24));
+    --cds-display-03-font-size: calc(3.375rem + 0.375 * ((100vw - 42rem) / 24));
+    --cds-display-03-line-height: 1.18;
+    --cds-display-04-font-size: calc(4.25rem + 1.5 * ((100vw - 42rem) / 24));
+    --cds-display-04-line-height: 1.15;
+    --cds-expressive-heading-05-font-size: calc(2.25rem + 0.375 * ((100vw - 42rem) / 24));
+    --cds-expressive-heading-05-font-weight: 300;
+    --cds-expressive-heading-05-letter-spacing: 0;
+    --cds-expressive-heading-05-line-height: 1.22;
+    --cds-expressive-heading-06-font-size: calc(2.25rem + 0.375 * ((100vw - 42rem) / 24));
+    --cds-expressive-heading-06-font-weight: 600;
+    --cds-expressive-heading-06-letter-spacing: 0;
+    --cds-expressive-heading-06-line-height: 1.22;
+    --cds-fluid-display-01-font-size: calc(2.625rem + 0.75 * ((100vw - 42rem) / 24));
+    --cds-fluid-display-02-font-size: calc(2.625rem + 0.75 * ((100vw - 42rem) / 24));
+    --cds-fluid-display-03-font-size: calc(3.375rem + 0.375 * ((100vw - 42rem) / 24));
+    --cds-fluid-display-03-line-height: 1.18;
+    --cds-fluid-display-04-font-size: calc(4.25rem + 1.5 * ((100vw - 42rem) / 24));
+    --cds-fluid-display-04-line-height: 1.15;
+    --cds-fluid-heading-05-font-size: calc(2.25rem + 0.375 * ((100vw - 42rem) / 24));
+    --cds-fluid-heading-05-font-weight: 300;
+    --cds-fluid-heading-05-letter-spacing: 0;
+    --cds-fluid-heading-05-line-height: 1.22;
+    --cds-fluid-heading-06-font-size: calc(2.25rem + 0.375 * ((100vw - 42rem) / 24));
+    --cds-fluid-heading-06-font-weight: 600;
+    --cds-fluid-heading-06-letter-spacing: 0;
+    --cds-fluid-heading-06-line-height: 1.22;
+    --cds-fluid-quotation-01-font-size: calc(1.25rem + 0.25 * ((100vw - 42rem) / 24));
+    --cds-fluid-quotation-01-font-weight: 400;
+    --cds-fluid-quotation-01-letter-spacing: 0;
+    --cds-fluid-quotation-02-font-size: calc(2.25rem + 0.375 * ((100vw - 42rem) / 24));
+    --cds-fluid-quotation-02-line-height: 1.22;
+    --cds-quotation-01-font-size: calc(1.25rem + 0.25 * ((100vw - 42rem) / 24));
+    --cds-quotation-01-font-weight: 400;
+    --cds-quotation-01-letter-spacing: 0;
+    --cds-quotation-02-font-size: calc(2.25rem + 0.375 * ((100vw - 42rem) / 24));
+    --cds-quotation-02-line-height: 1.22;
+  }
+}
+
+@media (min-width: 66rem) {
+  :root {
+    --cds-display-01-font-size: calc(3.375rem + 0.375 * ((100vw - 66rem) / 16));
+    --cds-display-02-font-size: calc(3.375rem + 0.375 * ((100vw - 66rem) / 16));
+    --cds-display-03-font-size: calc(3.75rem + 1 * ((100vw - 66rem) / 16));
+    --cds-display-03-letter-spacing: -0.64px;
+    --cds-display-03-line-height: 1.16;
+    --cds-display-04-font-size: calc(5.75rem + 1.875 * ((100vw - 66rem) / 16));
+    --cds-display-04-letter-spacing: -0.64px;
+    --cds-display-04-line-height: 1.11;
+    --cds-expressive-heading-05-font-size: calc(2.625rem + 0.375 * ((100vw - 66rem) / 16));
+    --cds-expressive-heading-05-letter-spacing: 0;
+    --cds-expressive-heading-05-line-height: 1.19;
+    --cds-expressive-heading-06-font-size: calc(2.625rem + 0.375 * ((100vw - 66rem) / 16));
+    --cds-expressive-heading-06-font-weight: 600;
+    --cds-expressive-heading-06-letter-spacing: 0;
+    --cds-expressive-heading-06-line-height: 1.19;
+    --cds-expressive-paragraph-01-font-size: calc(1.75rem + 0.25 * ((100vw - 66rem) / 33));
+    --cds-expressive-paragraph-01-line-height: 1.28572;
+    --cds-fluid-display-01-font-size: calc(3.375rem + 0.375 * ((100vw - 66rem) / 16));
+    --cds-fluid-display-02-font-size: calc(3.375rem + 0.375 * ((100vw - 66rem) / 16));
+    --cds-fluid-display-03-font-size: calc(3.75rem + 1 * ((100vw - 66rem) / 16));
+    --cds-fluid-display-03-letter-spacing: -0.64px;
+    --cds-fluid-display-03-line-height: 1.16;
+    --cds-fluid-display-04-font-size: calc(5.75rem + 1.875 * ((100vw - 66rem) / 16));
+    --cds-fluid-display-04-letter-spacing: -0.64px;
+    --cds-fluid-display-04-line-height: 1.11;
+    --cds-fluid-heading-05-font-size: calc(2.625rem + 0.375 * ((100vw - 66rem) / 16));
+    --cds-fluid-heading-05-letter-spacing: 0;
+    --cds-fluid-heading-05-line-height: 1.19;
+    --cds-fluid-heading-06-font-size: calc(2.625rem + 0.375 * ((100vw - 66rem) / 16));
+    --cds-fluid-heading-06-font-weight: 600;
+    --cds-fluid-heading-06-letter-spacing: 0;
+    --cds-fluid-heading-06-line-height: 1.19;
+    --cds-fluid-paragraph-01-font-size: calc(1.75rem + 0.25 * ((100vw - 66rem) / 33));
+    --cds-fluid-paragraph-01-line-height: 1.28572;
+    --cds-fluid-quotation-01-font-size: calc(1.5rem + 0.25 * ((100vw - 66rem) / 16));
+    --cds-fluid-quotation-01-font-weight: 400;
+    --cds-fluid-quotation-01-letter-spacing: 0;
+    --cds-fluid-quotation-01-line-height: 1.334;
+    --cds-fluid-quotation-02-font-size: calc(2.625rem + 0.375 * ((100vw - 66rem) / 16));
+    --cds-fluid-quotation-02-line-height: 1.19;
+    --cds-quotation-01-font-size: calc(1.5rem + 0.25 * ((100vw - 66rem) / 16));
+    --cds-quotation-01-font-weight: 400;
+    --cds-quotation-01-letter-spacing: 0;
+    --cds-quotation-01-line-height: 1.334;
+    --cds-quotation-02-font-size: calc(2.625rem + 0.375 * ((100vw - 66rem) / 16));
+    --cds-quotation-02-line-height: 1.19;
+  }
+}
+
+@media (min-width: 82rem) {
+  :root {
+    --cds-display-01-font-size: calc(3.75rem + 1 * ((100vw - 82rem) / 17));
+    --cds-display-01-line-height: 1.17;
+    --cds-display-02-font-size: calc(3.75rem + 1 * ((100vw - 82rem) / 17));
+    --cds-display-02-line-height: 1.16;
+    --cds-display-03-font-size: calc(4.75rem + 0.5 * ((100vw - 82rem) / 17));
+    --cds-display-03-line-height: 1.13;
+    --cds-display-04-font-size: calc(7.625rem + 2.125 * ((100vw - 82rem) / 17));
+    --cds-display-04-letter-spacing: -0.64px;
+    --cds-display-04-line-height: 1.07;
+    --cds-expressive-heading-03-font-size: calc(1.25rem + 0.25 * ((100vw - 82rem) / 17));
+    --cds-expressive-heading-03-line-height: 1.4;
+    --cds-expressive-heading-04-font-size: calc(2rem + 0 * ((100vw - 82rem) / 17));
+    --cds-expressive-heading-04-font-weight: 400;
+    --cds-expressive-heading-04-line-height: 1.25;
+    --cds-expressive-heading-05-font-size: calc(3rem + 0.75 * ((100vw - 82rem) / 17));
+    --cds-expressive-heading-05-letter-spacing: 0;
+    --cds-expressive-heading-05-line-height: 1.17;
+    --cds-expressive-heading-06-font-size: calc(3rem + 0.75 * ((100vw - 82rem) / 17));
+    --cds-expressive-heading-06-font-weight: 600;
+    --cds-expressive-heading-06-letter-spacing: 0;
+    --cds-expressive-heading-06-line-height: 1.17;
+    --cds-fluid-display-01-font-size: calc(3.75rem + 1 * ((100vw - 82rem) / 17));
+    --cds-fluid-display-01-line-height: 1.17;
+    --cds-fluid-display-02-font-size: calc(3.75rem + 1 * ((100vw - 82rem) / 17));
+    --cds-fluid-display-02-line-height: 1.16;
+    --cds-fluid-display-03-font-size: calc(4.75rem + 0.5 * ((100vw - 82rem) / 17));
+    --cds-fluid-display-03-line-height: 1.13;
+    --cds-fluid-display-04-font-size: calc(7.625rem + 2.125 * ((100vw - 82rem) / 17));
+    --cds-fluid-display-04-letter-spacing: -0.64px;
+    --cds-fluid-display-04-line-height: 1.07;
+    --cds-fluid-heading-03-font-size: calc(1.25rem + 0.25 * ((100vw - 82rem) / 17));
+    --cds-fluid-heading-03-line-height: 1.4;
+    --cds-fluid-heading-04-font-size: calc(2rem + 0 * ((100vw - 82rem) / 17));
+    --cds-fluid-heading-04-font-weight: 400;
+    --cds-fluid-heading-04-line-height: 1.25;
+    --cds-fluid-heading-05-font-size: calc(3rem + 0.75 * ((100vw - 82rem) / 17));
+    --cds-fluid-heading-05-letter-spacing: 0;
+    --cds-fluid-heading-05-line-height: 1.17;
+    --cds-fluid-heading-06-font-size: calc(3rem + 0.75 * ((100vw - 82rem) / 17));
+    --cds-fluid-heading-06-font-weight: 600;
+    --cds-fluid-heading-06-letter-spacing: 0;
+    --cds-fluid-heading-06-line-height: 1.17;
+    --cds-fluid-quotation-01-font-size: calc(1.75rem + 0.25 * ((100vw - 82rem) / 17));
+    --cds-fluid-quotation-01-font-weight: 400;
+    --cds-fluid-quotation-01-letter-spacing: 0;
+    --cds-fluid-quotation-01-line-height: 1.28572;
+    --cds-fluid-quotation-02-font-size: calc(3rem + 0.75 * ((100vw - 82rem) / 17));
+    --cds-fluid-quotation-02-line-height: 1.17;
+    --cds-quotation-01-font-size: calc(1.75rem + 0.25 * ((100vw - 82rem) / 17));
+    --cds-quotation-01-font-weight: 400;
+    --cds-quotation-01-letter-spacing: 0;
+    --cds-quotation-01-line-height: 1.28572;
+    --cds-quotation-02-font-size: calc(3rem + 0.75 * ((100vw - 82rem) / 17));
+    --cds-quotation-02-line-height: 1.17;
+  }
+}
+
+@media (min-width: 99rem) {
+  :root {
+    --cds-display-01-font-size: 4.75rem;
+    --cds-display-01-line-height: 1.13;
+    --cds-display-02-font-size: 4.75rem;
+    --cds-display-02-line-height: 1.13;
+    --cds-display-03-font-size: 5.25rem;
+    --cds-display-03-letter-spacing: -0.96px;
+    --cds-display-03-line-height: 1.11;
+    --cds-display-04-font-size: 9.75rem;
+    --cds-display-04-letter-spacing: -0.96px;
+    --cds-display-04-line-height: 1.05;
+    --cds-expressive-heading-03-font-size: 1.5rem;
+    --cds-expressive-heading-03-line-height: 1.334;
+    --cds-expressive-heading-04-font-size: 2rem;
+    --cds-expressive-heading-04-font-weight: 400;
+    --cds-expressive-heading-05-font-size: 3.75rem;
+    --cds-expressive-heading-05-letter-spacing: 0;
+    --cds-expressive-heading-06-font-size: 3.75rem;
+    --cds-expressive-heading-06-font-weight: 600;
+    --cds-expressive-heading-06-letter-spacing: 0;
+    --cds-expressive-paragraph-01-font-size: 2rem;
+    --cds-expressive-paragraph-01-line-height: 1.25;
+    --cds-fluid-display-01-font-size: 4.75rem;
+    --cds-fluid-display-01-line-height: 1.13;
+    --cds-fluid-display-02-font-size: 4.75rem;
+    --cds-fluid-display-02-line-height: 1.13;
+    --cds-fluid-display-03-font-size: 5.25rem;
+    --cds-fluid-display-03-letter-spacing: -0.96px;
+    --cds-fluid-display-03-line-height: 1.11;
+    --cds-fluid-display-04-font-size: 9.75rem;
+    --cds-fluid-display-04-letter-spacing: -0.96px;
+    --cds-fluid-display-04-line-height: 1.05;
+    --cds-fluid-heading-03-font-size: 1.5rem;
+    --cds-fluid-heading-03-line-height: 1.334;
+    --cds-fluid-heading-04-font-size: 2rem;
+    --cds-fluid-heading-04-font-weight: 400;
+    --cds-fluid-heading-05-font-size: 3.75rem;
+    --cds-fluid-heading-05-letter-spacing: 0;
+    --cds-fluid-heading-06-font-size: 3.75rem;
+    --cds-fluid-heading-06-font-weight: 600;
+    --cds-fluid-heading-06-letter-spacing: 0;
+    --cds-fluid-paragraph-01-font-size: 2rem;
+    --cds-fluid-paragraph-01-line-height: 1.25;
+    --cds-fluid-quotation-01-font-size: 2rem;
+    --cds-fluid-quotation-01-font-weight: 400;
+    --cds-fluid-quotation-01-letter-spacing: 0;
+    --cds-fluid-quotation-01-line-height: 1.25;
+    --cds-fluid-quotation-02-font-size: 3.75rem;
+    --cds-quotation-01-font-size: 2rem;
+    --cds-quotation-01-font-weight: 400;
+    --cds-quotation-01-letter-spacing: 0;
+    --cds-quotation-01-line-height: 1.25;
+    --cds-quotation-02-font-size: 3.75rem;
+  }
+}
+
+@theme inline {
+  --font-weight-light: var(--cds-font-weight-light);
+  --font-weight-regular: var(--cds-font-weight-regular);
+  --font-weight-semibold: var(--cds-font-weight-semibold);
+  --text-body-01: var(--cds-body-01-font-size);
+  --text-body-01--font-weight: var(--cds-body-01-font-weight);
+  --text-body-01--letter-spacing: var(--cds-body-01-letter-spacing);
+  --text-body-01--line-height: var(--cds-body-01-line-height);
+  --text-body-02: var(--cds-body-02-font-size);
+  --text-body-02--font-weight: var(--cds-body-02-font-weight);
+  --text-body-02--letter-spacing: var(--cds-body-02-letter-spacing);
+  --text-body-02--line-height: var(--cds-body-02-line-height);
+  --text-body-compact-01: var(--cds-body-compact-01-font-size);
+  --text-body-compact-01--font-weight: var(--cds-body-compact-01-font-weight);
+  --text-body-compact-01--letter-spacing: var(--cds-body-compact-01-letter-spacing);
+  --text-body-compact-01--line-height: var(--cds-body-compact-01-line-height);
+  --text-body-compact-02: var(--cds-body-compact-02-font-size);
+  --text-body-compact-02--font-weight: var(--cds-body-compact-02-font-weight);
+  --text-body-compact-02--letter-spacing: var(--cds-body-compact-02-letter-spacing);
+  --text-body-compact-02--line-height: var(--cds-body-compact-02-line-height);
+  --text-body-long-01: var(--cds-body-long-01-font-size);
+  --text-body-long-01--font-weight: var(--cds-body-long-01-font-weight);
+  --text-body-long-01--letter-spacing: var(--cds-body-long-01-letter-spacing);
+  --text-body-long-01--line-height: var(--cds-body-long-01-line-height);
+  --text-body-long-02: var(--cds-body-long-02-font-size);
+  --text-body-long-02--font-weight: var(--cds-body-long-02-font-weight);
+  --text-body-long-02--letter-spacing: var(--cds-body-long-02-letter-spacing);
+  --text-body-long-02--line-height: var(--cds-body-long-02-line-height);
+  --text-body-short-01: var(--cds-body-short-01-font-size);
+  --text-body-short-01--font-weight: var(--cds-body-short-01-font-weight);
+  --text-body-short-01--letter-spacing: var(--cds-body-short-01-letter-spacing);
+  --text-body-short-01--line-height: var(--cds-body-short-01-line-height);
+  --text-body-short-02: var(--cds-body-short-02-font-size);
+  --text-body-short-02--font-weight: var(--cds-body-short-02-font-weight);
+  --text-body-short-02--letter-spacing: var(--cds-body-short-02-letter-spacing);
+  --text-body-short-02--line-height: var(--cds-body-short-02-line-height);
+  --text-caption-01: var(--cds-caption-01-font-size);
+  --text-caption-01--font-weight: var(--cds-caption-01-font-weight);
+  --text-caption-01--letter-spacing: var(--cds-caption-01-letter-spacing);
+  --text-caption-01--line-height: var(--cds-caption-01-line-height);
+  --text-caption-02: var(--cds-caption-02-font-size);
+  --text-caption-02--font-weight: var(--cds-caption-02-font-weight);
+  --text-caption-02--letter-spacing: var(--cds-caption-02-letter-spacing);
+  --text-caption-02--line-height: var(--cds-caption-02-line-height);
+  --text-code-01: var(--cds-code-01-font-size);
+  --text-code-01--font-weight: var(--cds-code-01-font-weight);
+  --text-code-01--letter-spacing: var(--cds-code-01-letter-spacing);
+  --text-code-01--line-height: var(--cds-code-01-line-height);
+  --text-code-02: var(--cds-code-02-font-size);
+  --text-code-02--font-weight: var(--cds-code-02-font-weight);
+  --text-code-02--letter-spacing: var(--cds-code-02-letter-spacing);
+  --text-code-02--line-height: var(--cds-code-02-line-height);
+  --text-display-01: var(--cds-display-01-font-size);
+  --text-display-01--font-weight: var(--cds-display-01-font-weight);
+  --text-display-01--letter-spacing: var(--cds-display-01-letter-spacing);
+  --text-display-01--line-height: var(--cds-display-01-line-height);
+  --text-display-02: var(--cds-display-02-font-size);
+  --text-display-02--font-weight: var(--cds-display-02-font-weight);
+  --text-display-02--letter-spacing: var(--cds-display-02-letter-spacing);
+  --text-display-02--line-height: var(--cds-display-02-line-height);
+  --text-display-03: var(--cds-display-03-font-size);
+  --text-display-03--font-weight: var(--cds-display-03-font-weight);
+  --text-display-03--letter-spacing: var(--cds-display-03-letter-spacing);
+  --text-display-03--line-height: var(--cds-display-03-line-height);
+  --text-display-04: var(--cds-display-04-font-size);
+  --text-display-04--font-weight: var(--cds-display-04-font-weight);
+  --text-display-04--letter-spacing: var(--cds-display-04-letter-spacing);
+  --text-display-04--line-height: var(--cds-display-04-line-height);
+  --text-expressive-heading-01: var(--cds-expressive-heading-01-font-size);
+  --text-expressive-heading-01--font-weight: var(--cds-expressive-heading-01-font-weight);
+  --text-expressive-heading-01--letter-spacing: var(--cds-expressive-heading-01-letter-spacing);
+  --text-expressive-heading-01--line-height: var(--cds-expressive-heading-01-line-height);
+  --text-expressive-heading-02: var(--cds-expressive-heading-02-font-size);
+  --text-expressive-heading-02--font-weight: var(--cds-expressive-heading-02-font-weight);
+  --text-expressive-heading-02--letter-spacing: var(--cds-expressive-heading-02-letter-spacing);
+  --text-expressive-heading-02--line-height: var(--cds-expressive-heading-02-line-height);
+  --text-expressive-heading-03: var(--cds-expressive-heading-03-font-size);
+  --text-expressive-heading-03--font-weight: var(--cds-expressive-heading-03-font-weight);
+  --text-expressive-heading-03--letter-spacing: var(--cds-expressive-heading-03-letter-spacing);
+  --text-expressive-heading-03--line-height: var(--cds-expressive-heading-03-line-height);
+  --text-expressive-heading-04: var(--cds-expressive-heading-04-font-size);
+  --text-expressive-heading-04--font-weight: var(--cds-expressive-heading-04-font-weight);
+  --text-expressive-heading-04--letter-spacing: var(--cds-expressive-heading-04-letter-spacing);
+  --text-expressive-heading-04--line-height: var(--cds-expressive-heading-04-line-height);
+  --text-expressive-heading-05: var(--cds-expressive-heading-05-font-size);
+  --text-expressive-heading-05--font-weight: var(--cds-expressive-heading-05-font-weight);
+  --text-expressive-heading-05--letter-spacing: var(--cds-expressive-heading-05-letter-spacing);
+  --text-expressive-heading-05--line-height: var(--cds-expressive-heading-05-line-height);
+  --text-expressive-heading-06: var(--cds-expressive-heading-06-font-size);
+  --text-expressive-heading-06--font-weight: var(--cds-expressive-heading-06-font-weight);
+  --text-expressive-heading-06--letter-spacing: var(--cds-expressive-heading-06-letter-spacing);
+  --text-expressive-heading-06--line-height: var(--cds-expressive-heading-06-line-height);
+  --text-expressive-paragraph-01: var(--cds-expressive-paragraph-01-font-size);
+  --text-expressive-paragraph-01--font-weight: var(--cds-expressive-paragraph-01-font-weight);
+  --text-expressive-paragraph-01--letter-spacing: var(--cds-expressive-paragraph-01-letter-spacing);
+  --text-expressive-paragraph-01--line-height: var(--cds-expressive-paragraph-01-line-height);
+  --text-fluid-display-01: var(--cds-fluid-display-01-font-size);
+  --text-fluid-display-01--font-weight: var(--cds-fluid-display-01-font-weight);
+  --text-fluid-display-01--letter-spacing: var(--cds-fluid-display-01-letter-spacing);
+  --text-fluid-display-01--line-height: var(--cds-fluid-display-01-line-height);
+  --text-fluid-display-02: var(--cds-fluid-display-02-font-size);
+  --text-fluid-display-02--font-weight: var(--cds-fluid-display-02-font-weight);
+  --text-fluid-display-02--letter-spacing: var(--cds-fluid-display-02-letter-spacing);
+  --text-fluid-display-02--line-height: var(--cds-fluid-display-02-line-height);
+  --text-fluid-display-03: var(--cds-fluid-display-03-font-size);
+  --text-fluid-display-03--font-weight: var(--cds-fluid-display-03-font-weight);
+  --text-fluid-display-03--letter-spacing: var(--cds-fluid-display-03-letter-spacing);
+  --text-fluid-display-03--line-height: var(--cds-fluid-display-03-line-height);
+  --text-fluid-display-04: var(--cds-fluid-display-04-font-size);
+  --text-fluid-display-04--font-weight: var(--cds-fluid-display-04-font-weight);
+  --text-fluid-display-04--letter-spacing: var(--cds-fluid-display-04-letter-spacing);
+  --text-fluid-display-04--line-height: var(--cds-fluid-display-04-line-height);
+  --text-fluid-heading-03: var(--cds-fluid-heading-03-font-size);
+  --text-fluid-heading-03--font-weight: var(--cds-fluid-heading-03-font-weight);
+  --text-fluid-heading-03--letter-spacing: var(--cds-fluid-heading-03-letter-spacing);
+  --text-fluid-heading-03--line-height: var(--cds-fluid-heading-03-line-height);
+  --text-fluid-heading-04: var(--cds-fluid-heading-04-font-size);
+  --text-fluid-heading-04--font-weight: var(--cds-fluid-heading-04-font-weight);
+  --text-fluid-heading-04--letter-spacing: var(--cds-fluid-heading-04-letter-spacing);
+  --text-fluid-heading-04--line-height: var(--cds-fluid-heading-04-line-height);
+  --text-fluid-heading-05: var(--cds-fluid-heading-05-font-size);
+  --text-fluid-heading-05--font-weight: var(--cds-fluid-heading-05-font-weight);
+  --text-fluid-heading-05--letter-spacing: var(--cds-fluid-heading-05-letter-spacing);
+  --text-fluid-heading-05--line-height: var(--cds-fluid-heading-05-line-height);
+  --text-fluid-heading-06: var(--cds-fluid-heading-06-font-size);
+  --text-fluid-heading-06--font-weight: var(--cds-fluid-heading-06-font-weight);
+  --text-fluid-heading-06--letter-spacing: var(--cds-fluid-heading-06-letter-spacing);
+  --text-fluid-heading-06--line-height: var(--cds-fluid-heading-06-line-height);
+  --text-fluid-paragraph-01: var(--cds-fluid-paragraph-01-font-size);
+  --text-fluid-paragraph-01--font-weight: var(--cds-fluid-paragraph-01-font-weight);
+  --text-fluid-paragraph-01--letter-spacing: var(--cds-fluid-paragraph-01-letter-spacing);
+  --text-fluid-paragraph-01--line-height: var(--cds-fluid-paragraph-01-line-height);
+  --text-fluid-quotation-01: var(--cds-fluid-quotation-01-font-size);
+  --text-fluid-quotation-01--font-weight: var(--cds-fluid-quotation-01-font-weight);
+  --text-fluid-quotation-01--letter-spacing: var(--cds-fluid-quotation-01-letter-spacing);
+  --text-fluid-quotation-01--line-height: var(--cds-fluid-quotation-01-line-height);
+  --text-fluid-quotation-02: var(--cds-fluid-quotation-02-font-size);
+  --text-fluid-quotation-02--font-weight: var(--cds-fluid-quotation-02-font-weight);
+  --text-fluid-quotation-02--letter-spacing: var(--cds-fluid-quotation-02-letter-spacing);
+  --text-fluid-quotation-02--line-height: var(--cds-fluid-quotation-02-line-height);
+  --text-heading-01: var(--cds-heading-01-font-size);
+  --text-heading-01--font-weight: var(--cds-heading-01-font-weight);
+  --text-heading-01--letter-spacing: var(--cds-heading-01-letter-spacing);
+  --text-heading-01--line-height: var(--cds-heading-01-line-height);
+  --text-heading-02: var(--cds-heading-02-font-size);
+  --text-heading-02--font-weight: var(--cds-heading-02-font-weight);
+  --text-heading-02--letter-spacing: var(--cds-heading-02-letter-spacing);
+  --text-heading-02--line-height: var(--cds-heading-02-line-height);
+  --text-heading-03: var(--cds-heading-03-font-size);
+  --text-heading-03--font-weight: var(--cds-heading-03-font-weight);
+  --text-heading-03--letter-spacing: var(--cds-heading-03-letter-spacing);
+  --text-heading-03--line-height: var(--cds-heading-03-line-height);
+  --text-heading-04: var(--cds-heading-04-font-size);
+  --text-heading-04--font-weight: var(--cds-heading-04-font-weight);
+  --text-heading-04--letter-spacing: var(--cds-heading-04-letter-spacing);
+  --text-heading-04--line-height: var(--cds-heading-04-line-height);
+  --text-heading-05: var(--cds-heading-05-font-size);
+  --text-heading-05--font-weight: var(--cds-heading-05-font-weight);
+  --text-heading-05--letter-spacing: var(--cds-heading-05-letter-spacing);
+  --text-heading-05--line-height: var(--cds-heading-05-line-height);
+  --text-heading-06: var(--cds-heading-06-font-size);
+  --text-heading-06--font-weight: var(--cds-heading-06-font-weight);
+  --text-heading-06--letter-spacing: var(--cds-heading-06-letter-spacing);
+  --text-heading-06--line-height: var(--cds-heading-06-line-height);
+  --text-heading-07: var(--cds-heading-07-font-size);
+  --text-heading-07--font-weight: var(--cds-heading-07-font-weight);
+  --text-heading-07--letter-spacing: var(--cds-heading-07-letter-spacing);
+  --text-heading-07--line-height: var(--cds-heading-07-line-height);
+  --text-heading-compact-01: var(--cds-heading-compact-01-font-size);
+  --text-heading-compact-01--font-weight: var(--cds-heading-compact-01-font-weight);
+  --text-heading-compact-01--letter-spacing: var(--cds-heading-compact-01-letter-spacing);
+  --text-heading-compact-01--line-height: var(--cds-heading-compact-01-line-height);
+  --text-heading-compact-02: var(--cds-heading-compact-02-font-size);
+  --text-heading-compact-02--font-weight: var(--cds-heading-compact-02-font-weight);
+  --text-heading-compact-02--letter-spacing: var(--cds-heading-compact-02-letter-spacing);
+  --text-heading-compact-02--line-height: var(--cds-heading-compact-02-line-height);
+  --text-helper-text-01: var(--cds-helper-text-01-font-size);
+  --text-helper-text-01--letter-spacing: var(--cds-helper-text-01-letter-spacing);
+  --text-helper-text-01--line-height: var(--cds-helper-text-01-line-height);
+  --text-helper-text-02: var(--cds-helper-text-02-font-size);
+  --text-helper-text-02--letter-spacing: var(--cds-helper-text-02-letter-spacing);
+  --text-helper-text-02--line-height: var(--cds-helper-text-02-line-height);
+  --text-label-01: var(--cds-label-01-font-size);
+  --text-label-01--font-weight: var(--cds-label-01-font-weight);
+  --text-label-01--letter-spacing: var(--cds-label-01-letter-spacing);
+  --text-label-01--line-height: var(--cds-label-01-line-height);
+  --text-label-02: var(--cds-label-02-font-size);
+  --text-label-02--font-weight: var(--cds-label-02-font-weight);
+  --text-label-02--letter-spacing: var(--cds-label-02-letter-spacing);
+  --text-label-02--line-height: var(--cds-label-02-line-height);
+  --text-legal-01: var(--cds-legal-01-font-size);
+  --text-legal-01--font-weight: var(--cds-legal-01-font-weight);
+  --text-legal-01--letter-spacing: var(--cds-legal-01-letter-spacing);
+  --text-legal-01--line-height: var(--cds-legal-01-line-height);
+  --text-legal-02: var(--cds-legal-02-font-size);
+  --text-legal-02--font-weight: var(--cds-legal-02-font-weight);
+  --text-legal-02--letter-spacing: var(--cds-legal-02-letter-spacing);
+  --text-legal-02--line-height: var(--cds-legal-02-line-height);
+  --text-productive-heading-01: var(--cds-productive-heading-01-font-size);
+  --text-productive-heading-01--font-weight: var(--cds-productive-heading-01-font-weight);
+  --text-productive-heading-01--letter-spacing: var(--cds-productive-heading-01-letter-spacing);
+  --text-productive-heading-01--line-height: var(--cds-productive-heading-01-line-height);
+  --text-productive-heading-02: var(--cds-productive-heading-02-font-size);
+  --text-productive-heading-02--font-weight: var(--cds-productive-heading-02-font-weight);
+  --text-productive-heading-02--letter-spacing: var(--cds-productive-heading-02-letter-spacing);
+  --text-productive-heading-02--line-height: var(--cds-productive-heading-02-line-height);
+  --text-productive-heading-03: var(--cds-productive-heading-03-font-size);
+  --text-productive-heading-03--font-weight: var(--cds-productive-heading-03-font-weight);
+  --text-productive-heading-03--letter-spacing: var(--cds-productive-heading-03-letter-spacing);
+  --text-productive-heading-03--line-height: var(--cds-productive-heading-03-line-height);
+  --text-productive-heading-04: var(--cds-productive-heading-04-font-size);
+  --text-productive-heading-04--font-weight: var(--cds-productive-heading-04-font-weight);
+  --text-productive-heading-04--letter-spacing: var(--cds-productive-heading-04-letter-spacing);
+  --text-productive-heading-04--line-height: var(--cds-productive-heading-04-line-height);
+  --text-productive-heading-05: var(--cds-productive-heading-05-font-size);
+  --text-productive-heading-05--font-weight: var(--cds-productive-heading-05-font-weight);
+  --text-productive-heading-05--letter-spacing: var(--cds-productive-heading-05-letter-spacing);
+  --text-productive-heading-05--line-height: var(--cds-productive-heading-05-line-height);
+  --text-productive-heading-06: var(--cds-productive-heading-06-font-size);
+  --text-productive-heading-06--font-weight: var(--cds-productive-heading-06-font-weight);
+  --text-productive-heading-06--letter-spacing: var(--cds-productive-heading-06-letter-spacing);
+  --text-productive-heading-06--line-height: var(--cds-productive-heading-06-line-height);
+  --text-productive-heading-07: var(--cds-productive-heading-07-font-size);
+  --text-productive-heading-07--font-weight: var(--cds-productive-heading-07-font-weight);
+  --text-productive-heading-07--letter-spacing: var(--cds-productive-heading-07-letter-spacing);
+  --text-productive-heading-07--line-height: var(--cds-productive-heading-07-line-height);
+  --text-quotation-01: var(--cds-quotation-01-font-size);
+  --text-quotation-01--font-weight: var(--cds-quotation-01-font-weight);
+  --text-quotation-01--letter-spacing: var(--cds-quotation-01-letter-spacing);
+  --text-quotation-01--line-height: var(--cds-quotation-01-line-height);
+  --text-quotation-02: var(--cds-quotation-02-font-size);
+  --text-quotation-02--font-weight: var(--cds-quotation-02-font-weight);
+  --text-quotation-02--letter-spacing: var(--cds-quotation-02-letter-spacing);
+  --text-quotation-02--line-height: var(--cds-quotation-02-line-height);
+}
+
+@utility type-body-01 {
+  font-family: var(--cds-body-01-font-family);
+  font-size: var(--cds-body-01-font-size);
+  font-weight: var(--cds-body-01-font-weight);
+  letter-spacing: var(--cds-body-01-letter-spacing);
+  line-height: var(--cds-body-01-line-height);
+}
+
+@utility type-body-02 {
+  font-family: var(--cds-body-02-font-family);
+  font-size: var(--cds-body-02-font-size);
+  font-weight: var(--cds-body-02-font-weight);
+  letter-spacing: var(--cds-body-02-letter-spacing);
+  line-height: var(--cds-body-02-line-height);
+}
+
+@utility type-body-compact-01 {
+  font-family: var(--cds-body-compact-01-font-family);
+  font-size: var(--cds-body-compact-01-font-size);
+  font-weight: var(--cds-body-compact-01-font-weight);
+  letter-spacing: var(--cds-body-compact-01-letter-spacing);
+  line-height: var(--cds-body-compact-01-line-height);
+}
+
+@utility type-body-compact-02 {
+  font-family: var(--cds-body-compact-02-font-family);
+  font-size: var(--cds-body-compact-02-font-size);
+  font-weight: var(--cds-body-compact-02-font-weight);
+  letter-spacing: var(--cds-body-compact-02-letter-spacing);
+  line-height: var(--cds-body-compact-02-line-height);
+}
+
+@utility type-body-long-01 {
+  font-family: var(--cds-body-long-01-font-family);
+  font-size: var(--cds-body-long-01-font-size);
+  font-weight: var(--cds-body-long-01-font-weight);
+  letter-spacing: var(--cds-body-long-01-letter-spacing);
+  line-height: var(--cds-body-long-01-line-height);
+}
+
+@utility type-body-long-02 {
+  font-family: var(--cds-body-long-02-font-family);
+  font-size: var(--cds-body-long-02-font-size);
+  font-weight: var(--cds-body-long-02-font-weight);
+  letter-spacing: var(--cds-body-long-02-letter-spacing);
+  line-height: var(--cds-body-long-02-line-height);
+}
+
+@utility type-body-short-01 {
+  font-family: var(--cds-body-short-01-font-family);
+  font-size: var(--cds-body-short-01-font-size);
+  font-weight: var(--cds-body-short-01-font-weight);
+  letter-spacing: var(--cds-body-short-01-letter-spacing);
+  line-height: var(--cds-body-short-01-line-height);
+}
+
+@utility type-body-short-02 {
+  font-family: var(--cds-body-short-02-font-family);
+  font-size: var(--cds-body-short-02-font-size);
+  font-weight: var(--cds-body-short-02-font-weight);
+  letter-spacing: var(--cds-body-short-02-letter-spacing);
+  line-height: var(--cds-body-short-02-line-height);
+}
+
+@utility type-caption-01 {
+  font-family: var(--cds-caption-01-font-family);
+  font-size: var(--cds-caption-01-font-size);
+  font-weight: var(--cds-caption-01-font-weight);
+  letter-spacing: var(--cds-caption-01-letter-spacing);
+  line-height: var(--cds-caption-01-line-height);
+}
+
+@utility type-caption-02 {
+  font-family: var(--cds-caption-02-font-family);
+  font-size: var(--cds-caption-02-font-size);
+  font-weight: var(--cds-caption-02-font-weight);
+  letter-spacing: var(--cds-caption-02-letter-spacing);
+  line-height: var(--cds-caption-02-line-height);
+}
+
+@utility type-code-01 {
+  font-family: var(--cds-code-01-font-family);
+  font-size: var(--cds-code-01-font-size);
+  font-weight: var(--cds-code-01-font-weight);
+  letter-spacing: var(--cds-code-01-letter-spacing);
+  line-height: var(--cds-code-01-line-height);
+}
+
+@utility type-code-02 {
+  font-family: var(--cds-code-02-font-family);
+  font-size: var(--cds-code-02-font-size);
+  font-weight: var(--cds-code-02-font-weight);
+  letter-spacing: var(--cds-code-02-letter-spacing);
+  line-height: var(--cds-code-02-line-height);
+}
+
+@utility type-display-01 {
+  font-family: var(--cds-display-01-font-family);
+  font-size: var(--cds-display-01-font-size);
+  font-weight: var(--cds-display-01-font-weight);
+  letter-spacing: var(--cds-display-01-letter-spacing);
+  line-height: var(--cds-display-01-line-height);
+}
+
+@utility type-display-02 {
+  font-family: var(--cds-display-02-font-family);
+  font-size: var(--cds-display-02-font-size);
+  font-weight: var(--cds-display-02-font-weight);
+  letter-spacing: var(--cds-display-02-letter-spacing);
+  line-height: var(--cds-display-02-line-height);
+}
+
+@utility type-display-03 {
+  font-family: var(--cds-display-03-font-family);
+  font-size: var(--cds-display-03-font-size);
+  font-weight: var(--cds-display-03-font-weight);
+  letter-spacing: var(--cds-display-03-letter-spacing);
+  line-height: var(--cds-display-03-line-height);
+}
+
+@utility type-display-04 {
+  font-family: var(--cds-display-04-font-family);
+  font-size: var(--cds-display-04-font-size);
+  font-weight: var(--cds-display-04-font-weight);
+  letter-spacing: var(--cds-display-04-letter-spacing);
+  line-height: var(--cds-display-04-line-height);
+}
+
+@utility type-expressive-heading-01 {
+  font-family: var(--cds-expressive-heading-01-font-family);
+  font-size: var(--cds-expressive-heading-01-font-size);
+  font-weight: var(--cds-expressive-heading-01-font-weight);
+  letter-spacing: var(--cds-expressive-heading-01-letter-spacing);
+  line-height: var(--cds-expressive-heading-01-line-height);
+}
+
+@utility type-expressive-heading-02 {
+  font-family: var(--cds-expressive-heading-02-font-family);
+  font-size: var(--cds-expressive-heading-02-font-size);
+  font-weight: var(--cds-expressive-heading-02-font-weight);
+  letter-spacing: var(--cds-expressive-heading-02-letter-spacing);
+  line-height: var(--cds-expressive-heading-02-line-height);
+}
+
+@utility type-expressive-heading-03 {
+  font-family: var(--cds-expressive-heading-03-font-family);
+  font-size: var(--cds-expressive-heading-03-font-size);
+  font-weight: var(--cds-expressive-heading-03-font-weight);
+  letter-spacing: var(--cds-expressive-heading-03-letter-spacing);
+  line-height: var(--cds-expressive-heading-03-line-height);
+}
+
+@utility type-expressive-heading-04 {
+  font-family: var(--cds-expressive-heading-04-font-family);
+  font-size: var(--cds-expressive-heading-04-font-size);
+  font-weight: var(--cds-expressive-heading-04-font-weight);
+  letter-spacing: var(--cds-expressive-heading-04-letter-spacing);
+  line-height: var(--cds-expressive-heading-04-line-height);
+}
+
+@utility type-expressive-heading-05 {
+  font-family: var(--cds-expressive-heading-05-font-family);
+  font-size: var(--cds-expressive-heading-05-font-size);
+  font-weight: var(--cds-expressive-heading-05-font-weight);
+  letter-spacing: var(--cds-expressive-heading-05-letter-spacing);
+  line-height: var(--cds-expressive-heading-05-line-height);
+}
+
+@utility type-expressive-heading-06 {
+  font-family: var(--cds-expressive-heading-06-font-family);
+  font-size: var(--cds-expressive-heading-06-font-size);
+  font-weight: var(--cds-expressive-heading-06-font-weight);
+  letter-spacing: var(--cds-expressive-heading-06-letter-spacing);
+  line-height: var(--cds-expressive-heading-06-line-height);
+}
+
+@utility type-expressive-paragraph-01 {
+  font-family: var(--cds-expressive-paragraph-01-font-family);
+  font-size: var(--cds-expressive-paragraph-01-font-size);
+  font-weight: var(--cds-expressive-paragraph-01-font-weight);
+  letter-spacing: var(--cds-expressive-paragraph-01-letter-spacing);
+  line-height: var(--cds-expressive-paragraph-01-line-height);
+}
+
+@utility type-fluid-display-01 {
+  font-family: var(--cds-fluid-display-01-font-family);
+  font-size: var(--cds-fluid-display-01-font-size);
+  font-weight: var(--cds-fluid-display-01-font-weight);
+  letter-spacing: var(--cds-fluid-display-01-letter-spacing);
+  line-height: var(--cds-fluid-display-01-line-height);
+}
+
+@utility type-fluid-display-02 {
+  font-family: var(--cds-fluid-display-02-font-family);
+  font-size: var(--cds-fluid-display-02-font-size);
+  font-weight: var(--cds-fluid-display-02-font-weight);
+  letter-spacing: var(--cds-fluid-display-02-letter-spacing);
+  line-height: var(--cds-fluid-display-02-line-height);
+}
+
+@utility type-fluid-display-03 {
+  font-family: var(--cds-fluid-display-03-font-family);
+  font-size: var(--cds-fluid-display-03-font-size);
+  font-weight: var(--cds-fluid-display-03-font-weight);
+  letter-spacing: var(--cds-fluid-display-03-letter-spacing);
+  line-height: var(--cds-fluid-display-03-line-height);
+}
+
+@utility type-fluid-display-04 {
+  font-family: var(--cds-fluid-display-04-font-family);
+  font-size: var(--cds-fluid-display-04-font-size);
+  font-weight: var(--cds-fluid-display-04-font-weight);
+  letter-spacing: var(--cds-fluid-display-04-letter-spacing);
+  line-height: var(--cds-fluid-display-04-line-height);
+}
+
+@utility type-fluid-heading-03 {
+  font-family: var(--cds-fluid-heading-03-font-family);
+  font-size: var(--cds-fluid-heading-03-font-size);
+  font-weight: var(--cds-fluid-heading-03-font-weight);
+  letter-spacing: var(--cds-fluid-heading-03-letter-spacing);
+  line-height: var(--cds-fluid-heading-03-line-height);
+}
+
+@utility type-fluid-heading-04 {
+  font-family: var(--cds-fluid-heading-04-font-family);
+  font-size: var(--cds-fluid-heading-04-font-size);
+  font-weight: var(--cds-fluid-heading-04-font-weight);
+  letter-spacing: var(--cds-fluid-heading-04-letter-spacing);
+  line-height: var(--cds-fluid-heading-04-line-height);
+}
+
+@utility type-fluid-heading-05 {
+  font-family: var(--cds-fluid-heading-05-font-family);
+  font-size: var(--cds-fluid-heading-05-font-size);
+  font-weight: var(--cds-fluid-heading-05-font-weight);
+  letter-spacing: var(--cds-fluid-heading-05-letter-spacing);
+  line-height: var(--cds-fluid-heading-05-line-height);
+}
+
+@utility type-fluid-heading-06 {
+  font-family: var(--cds-fluid-heading-06-font-family);
+  font-size: var(--cds-fluid-heading-06-font-size);
+  font-weight: var(--cds-fluid-heading-06-font-weight);
+  letter-spacing: var(--cds-fluid-heading-06-letter-spacing);
+  line-height: var(--cds-fluid-heading-06-line-height);
+}
+
+@utility type-fluid-paragraph-01 {
+  font-family: var(--cds-fluid-paragraph-01-font-family);
+  font-size: var(--cds-fluid-paragraph-01-font-size);
+  font-weight: var(--cds-fluid-paragraph-01-font-weight);
+  letter-spacing: var(--cds-fluid-paragraph-01-letter-spacing);
+  line-height: var(--cds-fluid-paragraph-01-line-height);
+}
+
+@utility type-fluid-quotation-01 {
+  font-family: var(--cds-fluid-quotation-01-font-family);
+  font-size: var(--cds-fluid-quotation-01-font-size);
+  font-weight: var(--cds-fluid-quotation-01-font-weight);
+  letter-spacing: var(--cds-fluid-quotation-01-letter-spacing);
+  line-height: var(--cds-fluid-quotation-01-line-height);
+}
+
+@utility type-fluid-quotation-02 {
+  font-family: var(--cds-fluid-quotation-02-font-family);
+  font-size: var(--cds-fluid-quotation-02-font-size);
+  font-weight: var(--cds-fluid-quotation-02-font-weight);
+  letter-spacing: var(--cds-fluid-quotation-02-letter-spacing);
+  line-height: var(--cds-fluid-quotation-02-line-height);
+}
+
+@utility type-heading-01 {
+  font-family: var(--cds-heading-01-font-family);
+  font-size: var(--cds-heading-01-font-size);
+  font-weight: var(--cds-heading-01-font-weight);
+  letter-spacing: var(--cds-heading-01-letter-spacing);
+  line-height: var(--cds-heading-01-line-height);
+}
+
+@utility type-heading-02 {
+  font-family: var(--cds-heading-02-font-family);
+  font-size: var(--cds-heading-02-font-size);
+  font-weight: var(--cds-heading-02-font-weight);
+  letter-spacing: var(--cds-heading-02-letter-spacing);
+  line-height: var(--cds-heading-02-line-height);
+}
+
+@utility type-heading-03 {
+  font-family: var(--cds-heading-03-font-family);
+  font-size: var(--cds-heading-03-font-size);
+  font-weight: var(--cds-heading-03-font-weight);
+  letter-spacing: var(--cds-heading-03-letter-spacing);
+  line-height: var(--cds-heading-03-line-height);
+}
+
+@utility type-heading-04 {
+  font-family: var(--cds-heading-04-font-family);
+  font-size: var(--cds-heading-04-font-size);
+  font-weight: var(--cds-heading-04-font-weight);
+  letter-spacing: var(--cds-heading-04-letter-spacing);
+  line-height: var(--cds-heading-04-line-height);
+}
+
+@utility type-heading-05 {
+  font-family: var(--cds-heading-05-font-family);
+  font-size: var(--cds-heading-05-font-size);
+  font-weight: var(--cds-heading-05-font-weight);
+  letter-spacing: var(--cds-heading-05-letter-spacing);
+  line-height: var(--cds-heading-05-line-height);
+}
+
+@utility type-heading-06 {
+  font-family: var(--cds-heading-06-font-family);
+  font-size: var(--cds-heading-06-font-size);
+  font-weight: var(--cds-heading-06-font-weight);
+  letter-spacing: var(--cds-heading-06-letter-spacing);
+  line-height: var(--cds-heading-06-line-height);
+}
+
+@utility type-heading-07 {
+  font-family: var(--cds-heading-07-font-family);
+  font-size: var(--cds-heading-07-font-size);
+  font-weight: var(--cds-heading-07-font-weight);
+  letter-spacing: var(--cds-heading-07-letter-spacing);
+  line-height: var(--cds-heading-07-line-height);
+}
+
+@utility type-heading-compact-01 {
+  font-family: var(--cds-heading-compact-01-font-family);
+  font-size: var(--cds-heading-compact-01-font-size);
+  font-weight: var(--cds-heading-compact-01-font-weight);
+  letter-spacing: var(--cds-heading-compact-01-letter-spacing);
+  line-height: var(--cds-heading-compact-01-line-height);
+}
+
+@utility type-heading-compact-02 {
+  font-family: var(--cds-heading-compact-02-font-family);
+  font-size: var(--cds-heading-compact-02-font-size);
+  font-weight: var(--cds-heading-compact-02-font-weight);
+  letter-spacing: var(--cds-heading-compact-02-letter-spacing);
+  line-height: var(--cds-heading-compact-02-line-height);
+}
+
+@utility type-helper-text-01 {
+  font-family: var(--cds-helper-text-01-font-family);
+  font-size: var(--cds-helper-text-01-font-size);
+  letter-spacing: var(--cds-helper-text-01-letter-spacing);
+  line-height: var(--cds-helper-text-01-line-height);
+}
+
+@utility type-helper-text-02 {
+  font-family: var(--cds-helper-text-02-font-family);
+  font-size: var(--cds-helper-text-02-font-size);
+  letter-spacing: var(--cds-helper-text-02-letter-spacing);
+  line-height: var(--cds-helper-text-02-line-height);
+}
+
+@utility type-label-01 {
+  font-family: var(--cds-label-01-font-family);
+  font-size: var(--cds-label-01-font-size);
+  font-weight: var(--cds-label-01-font-weight);
+  letter-spacing: var(--cds-label-01-letter-spacing);
+  line-height: var(--cds-label-01-line-height);
+}
+
+@utility type-label-02 {
+  font-family: var(--cds-label-02-font-family);
+  font-size: var(--cds-label-02-font-size);
+  font-weight: var(--cds-label-02-font-weight);
+  letter-spacing: var(--cds-label-02-letter-spacing);
+  line-height: var(--cds-label-02-line-height);
+}
+
+@utility type-legal-01 {
+  font-family: var(--cds-legal-01-font-family);
+  font-size: var(--cds-legal-01-font-size);
+  font-weight: var(--cds-legal-01-font-weight);
+  letter-spacing: var(--cds-legal-01-letter-spacing);
+  line-height: var(--cds-legal-01-line-height);
+}
+
+@utility type-legal-02 {
+  font-family: var(--cds-legal-02-font-family);
+  font-size: var(--cds-legal-02-font-size);
+  font-weight: var(--cds-legal-02-font-weight);
+  letter-spacing: var(--cds-legal-02-letter-spacing);
+  line-height: var(--cds-legal-02-line-height);
+}
+
+@utility type-productive-heading-01 {
+  font-family: var(--cds-productive-heading-01-font-family);
+  font-size: var(--cds-productive-heading-01-font-size);
+  font-weight: var(--cds-productive-heading-01-font-weight);
+  letter-spacing: var(--cds-productive-heading-01-letter-spacing);
+  line-height: var(--cds-productive-heading-01-line-height);
+}
+
+@utility type-productive-heading-02 {
+  font-family: var(--cds-productive-heading-02-font-family);
+  font-size: var(--cds-productive-heading-02-font-size);
+  font-weight: var(--cds-productive-heading-02-font-weight);
+  letter-spacing: var(--cds-productive-heading-02-letter-spacing);
+  line-height: var(--cds-productive-heading-02-line-height);
+}
+
+@utility type-productive-heading-03 {
+  font-family: var(--cds-productive-heading-03-font-family);
+  font-size: var(--cds-productive-heading-03-font-size);
+  font-weight: var(--cds-productive-heading-03-font-weight);
+  letter-spacing: var(--cds-productive-heading-03-letter-spacing);
+  line-height: var(--cds-productive-heading-03-line-height);
+}
+
+@utility type-productive-heading-04 {
+  font-family: var(--cds-productive-heading-04-font-family);
+  font-size: var(--cds-productive-heading-04-font-size);
+  font-weight: var(--cds-productive-heading-04-font-weight);
+  letter-spacing: var(--cds-productive-heading-04-letter-spacing);
+  line-height: var(--cds-productive-heading-04-line-height);
+}
+
+@utility type-productive-heading-05 {
+  font-family: var(--cds-productive-heading-05-font-family);
+  font-size: var(--cds-productive-heading-05-font-size);
+  font-weight: var(--cds-productive-heading-05-font-weight);
+  letter-spacing: var(--cds-productive-heading-05-letter-spacing);
+  line-height: var(--cds-productive-heading-05-line-height);
+}
+
+@utility type-productive-heading-06 {
+  font-family: var(--cds-productive-heading-06-font-family);
+  font-size: var(--cds-productive-heading-06-font-size);
+  font-weight: var(--cds-productive-heading-06-font-weight);
+  letter-spacing: var(--cds-productive-heading-06-letter-spacing);
+  line-height: var(--cds-productive-heading-06-line-height);
+}
+
+@utility type-productive-heading-07 {
+  font-family: var(--cds-productive-heading-07-font-family);
+  font-size: var(--cds-productive-heading-07-font-size);
+  font-weight: var(--cds-productive-heading-07-font-weight);
+  letter-spacing: var(--cds-productive-heading-07-letter-spacing);
+  line-height: var(--cds-productive-heading-07-line-height);
+}
+
+@utility type-quotation-01 {
+  font-family: var(--cds-quotation-01-font-family);
+  font-size: var(--cds-quotation-01-font-size);
+  font-weight: var(--cds-quotation-01-font-weight);
+  letter-spacing: var(--cds-quotation-01-letter-spacing);
+  line-height: var(--cds-quotation-01-line-height);
+}
+
+@utility type-quotation-02 {
+  font-family: var(--cds-quotation-02-font-family);
+  font-size: var(--cds-quotation-02-font-size);
+  font-weight: var(--cds-quotation-02-font-weight);
+  letter-spacing: var(--cds-quotation-02-letter-spacing);
+  line-height: var(--cds-quotation-02-line-height);
+}
+
+@utility type-ai-label-2xs {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1rem;
+}
+
+@utility type-ai-label-additional-large {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.375;
+}
+
+@utility type-ai-label-additional-medium {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.375;
+}
+
+@utility type-ai-label-additional-small {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.375;
+}
+
+@utility type-ai-label-inline-large {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: normal;
+}
+
+@utility type-ai-label-inline-medium {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: normal;
+}
+
+@utility type-ai-label-inline-small {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: normal;
+}
+
+@utility type-ai-label-lg {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.3125rem;
+}
+
+@utility type-ai-label-md {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.3125rem;
+}
+
+@utility type-ai-label-mini {
+  font-family: var(--font-sans);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 0.75rem;
+}
+
+@utility type-ai-label-sm {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.3125rem;
+}
+
+@utility type-ai-label-xl {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.625rem;
+}
+
+@utility type-ai-label-xs {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1rem;
+}
+
+@utility type-choice-ailabel-inline {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: inherit;
+}
+
+@utility type-copy-button {
+  font-family: inherit;
+  font-size: 0;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: normal;
+}
+
+@utility type-data-table-sort {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: 1;
+}
+
+@utility type-definition-term {
+  font-family: inherit;
+  font-size: 100%;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: normal;
+}
+
+@utility type-form-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.32px;
+  line-height: 1rem;
+}
+
+@utility type-header-panel-divider {
+  font-family: inherit;
+  font-size: .75rem;
+  font-weight: inherit;
+  letter-spacing: .02rem;
+  line-height: 1.3;
+}
+
+@utility type-header-search-description {
+  font-family: inherit;
+  font-size: .75rem;
+  font-weight: 400;
+  letter-spacing: .32px;
+  line-height: 1.34;
+}
+
+@utility type-header-search-result {
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .16px;
+  line-height: 1.29;
+}
+
+@utility type-list-box-option {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: normal;
+  letter-spacing: 0.16px;
+  line-height: 1rem;
+}
+
+@utility type-loading-small {
+  font-family: var(--font-sans);
+  font-size: 100%;
+  font-weight: 400;
+  letter-spacing: inherit;
+  line-height: 1rem;
+}
+
+@utility type-pagination-nav-page {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+  line-height: 1;
+}
+
+@utility type-pagination-nav-page-active {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.16px;
+  line-height: 1;
+}
+
+@utility type-pagination-nav-root {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+  line-height: 0;
+}
+
+@utility type-pagination-select {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+  line-height: var(--pagination-control-size);
+}
+
+@utility type-progress-indicator-label {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+  line-height: 1.45;
+}
+
+@utility type-search-menu-highlight {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+@utility type-shape-indicator-12 {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.32px;
+  line-height: unset;
+}
+
+@utility type-shape-indicator-14 {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+  line-height: unset;
+}
+
+@utility type-text-family-mono {
+  font-family: IBM Plex Mono,Menlo,DejaVu Sans Mono,Bitstream Vera Sans Mono,Courier,monospace;
+}
+
+@utility type-text-family-sans {
+  font-family: IBM Plex Sans,Helvetica Neue,Arial,sans-serif;
+}
+
+@utility type-text-family-sans-condensed {
+  font-family: IBM Plex Sans Condensed,Helvetica Neue,Arial,sans-serif;
+}
+
+@utility type-text-family-sans-hebrew {
+  font-family: IBM Plex Sans Hebrew,Helvetica Hebrew,Arial Hebrew,sans-serif;
+}
+
+@utility type-text-family-serif {
+  font-family: IBM Plex Serif,Georgia,Times,serif;
+}
+
+@utility type-text-italic {
+  font-style: italic;
+}
+
+@utility type-text-weight-light {
+  font-weight: 300;
+}
+
+@utility type-text-weight-regular {
+  font-weight: 400;
+}
+
+@utility type-text-weight-semibold {
+  font-weight: 600;
+}
+
+@utility type-tooltip-content-trigger {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.32px;
+  line-height: 1.33333;
+}
+
+@utility type-tooltip-icon-trigger {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: normal;
+}
+
+@utility type-tree-node-label {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+  line-height: 1.2;
+}
+
+@utility type-ui-shell-action {
+  font-family: var(--font-sans);
+  font-size: 100%;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+  line-height: 1.28572;
+}
+
+@utility type-ui-shell-label {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  line-height: 1.25rem;
+}
+
+@utility type-ui-shell-label-regular {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+  line-height: 1.25rem;
+}
+
+@utility type-ui-shell-menu {
+  font-family: var(--font-sans);
+  font-size: 100%;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: normal;
+}
+
+@utility type-ui-shell-nav-item {
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.125rem;
+}
+
+@utility type-ui-shell-text {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  letter-spacing: 0.1px;
+  line-height: 1.25rem;
+}

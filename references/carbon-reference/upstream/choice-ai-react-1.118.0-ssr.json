@@ -1,0 +1,1171 @@
+{
+  "source": "@carbon/react",
+  "version": "1.118.0",
+  "gitHead": "44f90d8d6b24889af06cee1422ceb37f58e40bed",
+  "cases": [
+    {
+      "component": "checkbox",
+      "mode": "none",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "ai",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "inline-ai",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "inline-medium",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "slug",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 0,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "이전 AI 이전 설명",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "both",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 0,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "이전 AI 이전 설명",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "generic",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "generic-text",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "slug-generic",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "empty",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "ai",
+      "props": {
+        "disabled": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "ai",
+      "props": {
+        "readonly": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "ai",
+      "props": {
+        "hideLabel": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "ai",
+      "props": {
+        "noLabel": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "ai",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "ai",
+      "props": {
+        "orientation": "vertical"
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox",
+      "mode": "ai",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "none",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "ai",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "inline-ai",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "slug",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 0,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "이전 AI 이전 설명",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "both",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 0,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "이전 AI 이전 설명",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "generic",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "generic-text",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "slug-generic",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "empty",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "ai",
+      "props": {
+        "disabled": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "ai",
+      "props": {
+        "readonly": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "ai",
+      "props": {
+        "hideLabel": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "ai",
+      "props": {
+        "noLabel": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "ai",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "ai",
+      "props": {
+        "orientation": "vertical"
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "checkbox-group",
+      "mode": "ai",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "none",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "ai",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "inline-ai",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "inline-medium",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "slug",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 0,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "이전 AI 이전 설명",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "both",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 0,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "이전 AI 이전 설명",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "generic",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "generic-text",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "slug-generic",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "empty",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "ai",
+      "props": {
+        "disabled": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "ai",
+      "props": {
+        "readonly": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "ai",
+      "props": {
+        "hideLabel": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "ai",
+      "props": {
+        "noLabel": true
+      },
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "ai",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "ai",
+      "props": {
+        "orientation": "vertical"
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio",
+      "mode": "ai",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "none",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "ai",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "inline-ai",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "slug",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 0,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "이전 AI 이전 설명",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "both",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 0,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "이전 AI 이전 설명",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "generic",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "generic-text",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "slug-generic",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "empty",
+      "props": {},
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 1,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "ai",
+      "props": {
+        "disabled": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "ai",
+      "props": {
+        "readonly": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "ai",
+      "props": {
+        "hideLabel": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "ai",
+      "props": {
+        "noLabel": true
+      },
+      "semantic": {
+        "hasAI": false,
+        "size": null,
+        "wrappers": 0,
+        "generic": false,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "ai",
+      "props": {
+        "invalid": true,
+        "invalidText": "오류"
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "ai",
+      "props": {
+        "orientation": "vertical"
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    },
+    {
+      "component": "radio-group",
+      "mode": "ai",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "semantic": {
+        "hasAI": true,
+        "size": "mini",
+        "wrappers": 1,
+        "generic": false,
+        "button": {
+          "type": "button",
+          "aria-label": "AI 생성",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "linkedContent": true,
+        "outsideLabel": true,
+        "leaked": false
+      }
+    }
+  ]
+}

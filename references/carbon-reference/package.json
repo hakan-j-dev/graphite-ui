@@ -1,0 +1,22 @@
+{
+  "name": "@workspace/carbon-reference",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Carbon UI 패키지의 원본 대조와 토큰 생성용 독립 참고 환경",
+  "scripts": {
+    "export:tokens": "node export-tokens.mjs",
+    "check:tokens": "node export-tokens.mjs --check",
+    "check:packages": "node verify.mjs",
+    "test": "node --test --test-reporter=dot tests/*.test.mjs",
+    "check": "npm run check:packages && npm run check:tokens && npm test"
+  },
+  "devDependencies": {
+    "@carbon/grid": "11.65.0",
+    "@carbon/layout": "11.62.0",
+    "@carbon/styles": "1.118.0",
+    "@carbon/themes": "11.84.0",
+    "@carbon/type": "11.70.0",
+    "carbon-components-svelte": "0.113.1"
+  }
+}

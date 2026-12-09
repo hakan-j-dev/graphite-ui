@@ -1,0 +1,8 @@
+{
+  "package": "carbon-components-svelte",
+  "version": "0.113.1",
+  "repository": "https://github.com/carbon-design-system/carbon-components-svelte",
+  "gitHead": "4b034c0925250b4693f78976896c50b1f255eda2",
+  "verifiedAt": "2026-10-28",
+  "evidence": "npm view carbon-components-svelte@0.113.1 gitHead repository --json"
+}

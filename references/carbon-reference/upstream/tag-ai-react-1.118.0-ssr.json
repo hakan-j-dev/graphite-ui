@@ -1,0 +1,204 @@
+{
+  "source": "@carbon/react",
+  "version": "1.118.0",
+  "gitHead": "44f90d8d6b24889af06cee1422ceb37f58e40bed",
+  "cases": [
+    {
+      "mode": "decorator",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "inline": true,
+        "small": true,
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "linkedContent": true
+      }
+    },
+    {
+      "mode": "slug",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "inline": true,
+        "small": true,
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "linkedContent": true
+      }
+    },
+    {
+      "mode": "both",
+      "props": {},
+      "semantic": {
+        "hasAI": true,
+        "inline": true,
+        "small": true,
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "linkedContent": true
+      }
+    },
+    {
+      "mode": "none",
+      "props": {},
+      "semantic": {
+        "hasAI": false
+      }
+    },
+    {
+      "mode": "decorator",
+      "props": {
+        "size": "sm"
+      },
+      "semantic": {
+        "hasAI": true,
+        "inline": true,
+        "small": true,
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "linkedContent": true
+      }
+    },
+    {
+      "mode": "decorator",
+      "props": {
+        "size": "default"
+      },
+      "semantic": {
+        "hasAI": true,
+        "inline": true,
+        "small": true,
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "linkedContent": true
+      }
+    },
+    {
+      "mode": "decorator",
+      "props": {
+        "size": "lg"
+      },
+      "semantic": {
+        "hasAI": true,
+        "inline": true,
+        "small": true,
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "linkedContent": true
+      }
+    },
+    {
+      "mode": "decorator",
+      "props": {
+        "filter": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "inline": true,
+        "small": true,
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "linkedContent": true
+      }
+    },
+    {
+      "mode": "decorator",
+      "props": {
+        "disabled": true,
+        "filter": true
+      },
+      "semantic": {
+        "hasAI": true,
+        "inline": true,
+        "small": true,
+        "button": {
+          "type": "button",
+          "aria-label": "",
+          "aria-expanded": "false",
+          "aria-controls": "$CONTENT"
+        },
+        "toggletip": {
+          "tag": "span"
+        },
+        "linkedContent": true
+      }
+    },
+    {
+      "mode": "decorator",
+      "props": {
+        "class": "cds--tag--selectable"
+      },
+      "semantic": {
+        "hasAI": false
+      }
+    },
+    {
+      "mode": "decorator",
+      "props": {
+        "class": "cds--tag--filter"
+      },
+      "semantic": {
+        "hasAI": false
+      }
+    },
+    {
+      "mode": "decorator",
+      "props": {
+        "class": "cds--tag--operational"
+      },
+      "semantic": {
+        "hasAI": false
+      }
+    }
+  ]
+}

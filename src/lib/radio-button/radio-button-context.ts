@@ -1,0 +1,20 @@
+export type RadioValue = string | number;
+export const radioButtonGroupContext = Symbol("careflow:RadioButtonGroup");
+export type RadioButtonGroupContext = {
+  readonly selected: RadioValue | undefined;
+  readonly name: string | undefined;
+  readonly fallbackName: string;
+  readonly required: boolean | undefined;
+  readonly disabled: boolean;
+  readonly readonly: boolean;
+  readonly allowDeselect: boolean;
+  readonly helperId: string | undefined;
+  readonly invalid: boolean;
+  readonly orientation: "horizontal" | "vertical";
+  readonly labelPosition: "left" | "right";
+  add(data: { checked: boolean; value: RadioValue }): void;
+  registerSelection(restore: () => void): () => void;
+  restoreSelection(): void;
+  update(value: RadioValue): void;
+  deselect(): void;
+};

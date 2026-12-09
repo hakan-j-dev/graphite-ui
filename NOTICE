@@ -1,0 +1,7 @@
+Carbon Design System
+Copyright IBM Corp. 2016, 2026
+
+Graphite UI (graphite-ui) is a derivative of the IBM Carbon Design System.
+It contains modified Svelte 5 ports of Carbon components and generated Carbon design tokens.
+Original projects: carbon-design-system/carbon and carbon-design-system/carbon-components-svelte.
+See LICENSE for the Apache License, Version 2.0.

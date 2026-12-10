@@ -33,6 +33,20 @@
       "svelte": "./dist/accordion/Accordion.svelte",
       "default": "./dist/accordion/Accordion.svelte"
     },
+    "./ActionSheet.svelte": {
+      "types": "./dist/action-sheet/ActionSheet.svelte.d.ts",
+      "svelte": "./dist/action-sheet/ActionSheet.svelte",
+      "default": "./dist/action-sheet/ActionSheet.svelte"
+    },
+    "./ActionSheet*.svelte": {
+      "types": "./dist/action-sheet/ActionSheet*.svelte.d.ts",
+      "svelte": "./dist/action-sheet/ActionSheet*.svelte",
+      "default": "./dist/action-sheet/ActionSheet*.svelte"
+    },
+    "./action-sheet.js": {
+      "types": "./dist/action-sheet/action-sheet.d.ts",
+      "default": "./dist/action-sheet/action-sheet.js"
+    },
     "./Accordion*.svelte": {
       "types": "./dist/accordion/Accordion*.svelte.d.ts",
       "svelte": "./dist/accordion/Accordion*.svelte",

@@ -1,4 +1,5 @@
 export * from "./accordion/index.js";
+export * from "./action-sheet/index.js";
 export * from "./ai-label/index.js";
 export * from "./breadcrumb/index.js";
 export * from "./button/index.js";

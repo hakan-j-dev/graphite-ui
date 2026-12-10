@@ -7,7 +7,7 @@
   import ModalFooter from "graphite-ui/ModalFooter.svelte";
   import Dropdown from "graphite-ui/Dropdown.svelte";
   import Button from "graphite-ui/Button.svelte";
-  import type { ModalSize } from "graphite-ui/modal.js";
+  import type { ModalSecondaryButton, ModalSize } from "graphite-ui/modal.js";
   let open = $state(
     new URLSearchParams(window.location.search).get("initial") === "1",
   );
@@ -24,7 +24,7 @@
   let primaryDisabled = $state(false);
   let primaryLoading = $state(false);
   let secondaryLoading = $state(false);
-  let multipleSecondary = $state(false);
+  let secondaryButtonCount = $state(1);
   let useIcon = $state(false);
   let preventOutside = $state(false);
   let preventClose = $state(false);
@@ -48,6 +48,11 @@
     { id: "first", text: "첫 번째 선택" },
     { id: "second", text: "두 번째 선택" },
     { id: "third", text: "세 번째 선택" },
+  ];
+  const secondaryActions: ModalSecondaryButton[] = [
+    { text: "임시 저장", kind: "ghost" },
+    { text: "나중에" },
+    { text: "계속" },
   ];
   const longRows = Array.from({ length: 48 }, (_value, index) => index);
 </script>
@@ -83,7 +88,14 @@
       ><input type="checkbox" bind:checked={secondaryLoading} />보조 행동 로딩</label
     >
     <label
-      ><input type="checkbox" bind:checked={multipleSecondary} />보조 행동 두 개</label
+      >보조 행동 수<select
+        aria-label="보조 행동 수"
+        bind:value={secondaryButtonCount}
+      >
+        <option value={1}>한 개</option>
+        <option value={2}>두 개</option>
+        <option value={3}>세 개</option>
+      </select></label
     >
     <label><input type="checkbox" bind:checked={useIcon} />주 행동 아이콘</label
     >
@@ -145,8 +157,8 @@
     secondaryButtonText="취소"
     secondaryButtonLoading={secondaryLoading}
     secondaryButtonLoadingDescription="취소 처리 중"
-    secondaryButtons={multipleSecondary
-      ? [{ text: "임시 저장", kind: "ghost" }, { text: "나중에" }]
+    secondaryButtons={secondaryButtonCount > 1
+      ? secondaryActions.slice(0, secondaryButtonCount)
       : []}
     shouldSubmitOnEnter={submitOnEnter}
     formId={linkedForm ? "source-modal-form" : undefined}

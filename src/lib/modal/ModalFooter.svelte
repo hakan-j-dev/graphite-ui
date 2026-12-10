@@ -66,12 +66,34 @@
   const SECONDARY_BUTTONS_IN_THREE_BUTTON_FOOTER = 2;
   const THREE_BUTTONS = 3;
   const SINGLE_BUTTON = 1;
-  let observedButtons = $state<number | undefined>(undefined);
+  const FIRST_SECONDARY_BUTTON = 0;
+  const mobileButtonSizing =
+    "mobile:*:[&.cf-button]:block-auto mobile:*:[&.cf-button]:min-block-10 mobile:*:[&.cf-button]:pb-[calc(var(--cds-spacing-05)-1px)] mobile:*:[&.cf-button]:wrap-anywhere mobile:*:[&.cf-button:not([data-has-icon],:has(.cf-button-icon))]:pe-[calc(var(--cds-spacing-05)-1px)] mobile:[&>button:not(.cf-button)]:min-block-10";
+  // 모바일 세로 푸터의 행 역할이 Button의 kind별 외형과 상태보다 우선한다.
+  const mobileActionRow = [
+    "mobile:[&.cf-button]:bg-transparent! mobile:[&.cf-button]:text-link-primary! mobile:[&.cf-button[data-button-kind^=danger]:not(:disabled,[data-button-disabled=true])]:text-button-danger-secondary! mobile:[&.cf-button:is(:disabled,[data-button-disabled=true])]:text-text-disabled!",
+    "mobile:[@media(any-hover:hover)]:[&.cf-button:hover:not(:disabled,[data-button-disabled=true],:active)]:bg-layer-hover! mobile:[&.cf-button:active:not(:disabled,[data-button-disabled=true])]:bg-layer-active!",
+    "mobile:[&.cf-button:not(:focus)]:border-x-transparent! mobile:[&.cf-button:not(:focus)]:border-b-transparent! mobile:[&.cf-button:not(:focus)]:border-t-border-subtle! mobile:[&_.cf-button-icon]:fill-current!",
+  ];
+  const mobileCancelRow = [
+    "mobile:[&.cf-button]:bg-button-secondary! mobile:[&.cf-button]:text-text-on-color! mobile:[&.cf-button:not(:focus)]:border-transparent!",
+    "mobile:[@media(any-hover:hover)]:[&.cf-button:hover:not(:disabled,[data-button-disabled=true],:active)]:bg-button-secondary-hover! mobile:[&.cf-button:active:not(:disabled,[data-button-disabled=true])]:bg-button-secondary-active!",
+    "mobile:[&.cf-button:is(:disabled,[data-button-disabled=true])]:bg-button-disabled! mobile:[&.cf-button:is(:disabled,[data-button-disabled=true])]:text-text-on-color-disabled! mobile:[&.cf-button:is(:disabled,[data-button-disabled=true]):not(:focus)]:border-button-disabled! mobile:[&_.cf-button-icon]:fill-current!",
+  ];
+  let observedButtons = $state<{ web: number; mobile: number }>();
+  const hasPrimary = $derived(alwaysPrimary || Boolean(primaryButtonText));
   const generatedCount = $derived(
     (secondaryButtons.length || Number(Boolean(secondaryButtonText))) +
-      Number(alwaysPrimary || Boolean(primaryButtonText)),
+      Number(hasPrimary),
   );
-  const count = $derived(observedButtons ?? generatedCount);
+  const count = $derived(observedButtons?.web ?? generatedCount);
+  const mobileStack = $derived(
+    (observedButtons?.mobile ?? generatedCount) >= THREE_BUTTONS,
+  );
+  const standardMobileStack = $derived(
+    hasPrimary &&
+      secondaryButtons.length >= SECONDARY_BUTTONS_IN_THREE_BUTTON_FOOTER,
+  );
   const threeButtons = $derived(
     secondaryButtons.length === SECONDARY_BUTTONS_IN_THREE_BUTTON_FOOTER,
   );
@@ -89,7 +111,11 @@
   );
   function observeButtons(node: HTMLElement) {
     const measure = () => {
-      observedButtons = node.querySelectorAll(".cf-button").length;
+      const web = node.querySelectorAll(".cf-button").length;
+      const customButtons = node.querySelectorAll(
+        ":scope > .cf-button-group > button:not(.cf-button)",
+      ).length;
+      observedButtons = { web, mobile: web + customButtons };
     };
     const observer = new MutationObserver(measure);
     observer.observe(node, { childList: true, subtree: true });
@@ -111,19 +137,44 @@
   {...rest}
   data-modal-footer
   class={[
-    "cf-modal__footer col-span-full row-start-3 grid grid-cols-4 block-10 mt-auto",
+    "cf-modal__footer col-span-full row-start-3 grid grid-cols-4 block-10 mt-auto mobile:block-auto mobile:min-block-10",
     className,
   ]}
   use:observeButtons
 >
   {#if generatedCount || children}
-    <ButtonGroup layout="block" connected class={allocation}>
+    <ButtonGroup
+      layout="block"
+      connected
+      class={[
+        allocation,
+        "mobile:col-start-1 mobile:col-span-4",
+        mobileButtonSizing,
+        mobileStack &&
+          "mobile:grid-flow-row mobile:grid-cols-1 mobile:auto-rows-auto",
+        standardMobileStack && "mobile:*:order-2",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       {#if secondaryButtons.length}
-        {#each secondaryButtons as button (button.text)}
+        {#each secondaryButtons as button, index (button.text)}
           <Button
             kind={(button.kind ?? "secondary") as ButtonKind}
             size="lg"
-            class={[modalFooterButtonClasses, alignment]}
+            class={[
+              modalFooterButtonClasses,
+              alignment,
+              standardMobileStack &&
+                (index === FIRST_SECONDARY_BUTTON
+                  ? [
+                      "mobile:[&.cf-button]:order-3",
+                      button.kind &&
+                        button.kind !== "secondary" &&
+                        mobileCancelRow,
+                    ]
+                  : mobileActionRow),
+            ]}
             data-modal-secondary
             disabled={button.disabled || button.loading}
             onclick={() => {
@@ -154,11 +205,19 @@
             />{:else}{secondaryButtonText}{/if}
         </Button>
       {/if}
-      {#if primaryButtonText || alwaysPrimary}
+      {#if hasPrimary}
         <Button
           kind={danger ? "danger" : "primary"}
           size="lg"
-          class={[modalFooterButtonClasses, alignment, primaryClass]}
+          class={[
+            modalFooterButtonClasses,
+            alignment,
+            primaryClass,
+            standardMobileStack && [
+              "mobile:[&.cf-button]:order-1",
+              mobileActionRow,
+            ],
+          ]}
           data-modal-primary
           disabled={primaryButtonDisabled || primaryButtonLoading}
           icon={primaryButtonLoading ? undefined : primaryButtonIcon}

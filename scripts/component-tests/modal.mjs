@@ -16,7 +16,11 @@ export default async function checkModal(page) {
   const body = root.locator("[data-modal-body]");
   const primary = root.locator("[data-modal-primary]");
   const secondary = root.locator("[data-modal-secondary]");
+  const footer = root.locator("[data-modal-footer]");
   const closeButton = root.locator("[data-modal-close]");
+  const MOBILE_BREAKPOINT_PX = 672;
+  const FOOTER_ROW_PX = 64;
+  const GEOMETRY_TOLERANCE_PX = 1;
   const button = (name) => page.getByRole("button", { name, exact: true });
   const setting = (name) => page.getByLabel(name, { exact: true });
   const state = async (name = "source") =>
@@ -77,6 +81,236 @@ export default async function checkModal(page) {
     await button("조합 모달 열기").click();
     await settled("composed-modal");
   }
+  async function footerGeometry() {
+    return footer.evaluate((node) => {
+      const frame = (element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return { x, y, width, height };
+      };
+      return {
+        frame: frame(node),
+        rows: [
+          ...node.querySelectorAll(
+            "[data-modal-primary], [data-modal-secondary]",
+          ),
+        ].map((button) => {
+          const style = getComputedStyle(button);
+          return {
+            ...frame(button),
+            kind: button.dataset.buttonKind,
+            text: button.textContent.trim(),
+            paddingBlockStart: style.paddingBlockStart,
+            paddingBlockEnd: style.paddingBlockEnd,
+          };
+        }),
+      };
+    });
+  }
+  const near = (actual, expected) =>
+    Math.abs(actual - expected) < GEOMETRY_TOLERANCE_PX;
+  async function checkFooterPair(width) {
+    const { frame, rows } = await footerGeometry();
+    const [left, right] = rows;
+    const PAIR_COUNT = 2;
+    const expectedBottomPadding =
+      width < MOBILE_BREAKPOINT_PX ? "15px" : "32px";
+    assert(
+      rows.length === PAIR_COUNT &&
+        left.kind === "secondary" &&
+        right.kind === "primary" &&
+        frame.height === FOOTER_ROW_PX &&
+        rows.every(
+          (row) =>
+            near(row.y, frame.y) &&
+            row.height === FOOTER_ROW_PX &&
+            near(row.width, frame.width / PAIR_COUNT) &&
+            row.paddingBlockStart === "14px" &&
+            row.paddingBlockEnd === expectedBottomPadding,
+        ) &&
+        near(left.x, frame.x) &&
+        near(right.x, left.x + left.width),
+      `두 행동의 64px 높이와 패딩, 절반 너비 (${width}px) ${JSON.stringify(rows)}`,
+    );
+  }
+  async function checkSingleFooter(width) {
+    // 공용 예시의 보조 버튼을 옮겨 기존 개수 관찰과 단일 버튼의 배치를 확인한다.
+    const geometry = await secondary.evaluate(async (node) => {
+      const group = node.parentElement;
+      const next = node.nextSibling;
+      node.remove();
+      try {
+        await new Promise(requestAnimationFrame);
+        const footer = group.closest("[data-modal-footer]");
+        const primary = group.querySelector("[data-modal-primary]");
+        const frame = footer.getBoundingClientRect();
+        const row = primary.getBoundingClientRect();
+        return {
+          x: row.x - frame.x,
+          width: row.width,
+          height: row.height,
+          footerWidth: frame.width,
+          kind: primary.dataset.buttonKind,
+        };
+      } finally {
+        group.insertBefore(node, next);
+      }
+    });
+    const mobile = width < MOBILE_BREAKPOINT_PX;
+    const expectedWidth = mobile
+      ? geometry.footerWidth
+      : geometry.footerWidth / 2;
+    assert(
+      geometry.kind === "primary" &&
+        near(geometry.x, geometry.footerWidth - expectedWidth) &&
+        near(geometry.width, expectedWidth) &&
+        geometry.height === FOOTER_ROW_PX,
+      `단일 주 행동의 64px 높이와 푸터 너비 (${width}px) ${JSON.stringify(geometry)}`,
+    );
+  }
+  async function checkMultipleFooter(width, secondaryCount) {
+    const { frame, rows } = await footerGeometry();
+    const count = secondaryCount + 1;
+    const detail = `행동 ${count}개의 배치 (${width}px) ${JSON.stringify(rows)}`;
+    assert(rows.length === count, detail);
+    if (width >= MOBILE_BREAKPOINT_PX) {
+      const columnWidth = frame.width / 4;
+      assert(
+        frame.height === FOOTER_ROW_PX &&
+          rows.every(
+            (row, index) =>
+              near(row.x, frame.x + (4 - count + index) * columnWidth) &&
+              near(row.y, frame.y) &&
+              near(row.width, columnWidth) &&
+              row.height === FOOTER_ROW_PX,
+          ),
+        detail,
+      );
+      return;
+    }
+    const cancel = rows[0];
+    const main = rows.at(-1);
+    const actions = rows.slice(1, -1);
+    const visualOrder = [main, ...actions, cancel];
+    assert(
+      rows.map((row) => row.text).join() ===
+        (count === 3
+          ? "임시 저장,나중에,저장"
+          : "임시 저장,나중에,계속,저장") &&
+        cancel.kind === "ghost" &&
+        main.kind === "primary" &&
+        actions.every((row) => row.kind === "secondary") &&
+        visualOrder.every(
+          (row, index) =>
+            near(row.x, frame.x) &&
+            near(row.y, frame.y + index * FOOTER_ROW_PX) &&
+            near(row.width, frame.width) &&
+            row.height === FOOTER_ROW_PX,
+        ) &&
+        frame.height === count * FOOTER_ROW_PX,
+      detail,
+    );
+  }
+  async function checkButtonColors(locator, expected) {
+    const matches = await locator.evaluate((node, tokens) => {
+      const styles = getComputedStyle(node);
+      const probe = document.createElement("span");
+      probe.hidden = true;
+      document.body.append(probe);
+      try {
+        return Object.entries(tokens).every(([property, token]) => {
+          probe.style.color = styles.getPropertyValue(`--cds-${token}`).trim();
+          return (
+            probe.style.color &&
+            styles[property] === getComputedStyle(probe).color
+          );
+        });
+      } finally {
+        probe.remove();
+      }
+    }, expected);
+    assert(matches, `모바일 행동의 색상 토큰 ${JSON.stringify(expected)}`);
+  }
+  async function checkMobileFooterStates() {
+    const [cancel, action] = await secondary.all();
+    assert(await active(primary), "모바일 스택의 주 행동 초기 포커스");
+    await page.keyboard.press("Shift+Tab");
+    assert(await active(action), "모바일 스택의 역방향 Tab은 DOM 순서를 따름");
+    await captureReady(footer);
+    await checkButtonColors(action, { borderTopColor: "focus" });
+    assert(
+      (await action.evaluate((node) => getComputedStyle(node).boxShadow)) !==
+        "none",
+      "모바일 액션 행의 Carbon 포커스 링",
+    );
+    await closeButton.focus();
+    await surface.locator("h3").hover();
+    await captureReady(footer);
+    await checkButtonColors(cancel, {
+      backgroundColor: "button-secondary",
+      color: "text-on-color",
+    });
+    await checkButtonColors(action, {
+      color: "link-primary",
+      borderTopColor: "border-subtle",
+    });
+    const padded = await primary.evaluate((node) => {
+      const style = getComputedStyle(node);
+      const icon = node.querySelector(".cf-button-icon");
+      if (!icon) return false;
+      const iconStyle = getComputedStyle(icon);
+      return (
+        parseFloat(style.paddingInlineEnd) >
+          parseFloat(style.paddingInlineStart) &&
+        iconStyle.color === style.color &&
+        (iconStyle.fill === style.color ||
+          iconStyle.fill.toLowerCase() === "currentcolor")
+      );
+    });
+    assert(padded, "모바일 아이콘 여백과 글자색을 따르는 아이콘 채움");
+    await action.hover();
+    await captureReady(footer);
+    await checkButtonColors(action, { backgroundColor: "layer-hover" });
+    await page.mouse.down();
+    try {
+      await captureReady(footer);
+      await checkButtonColors(action, { backgroundColor: "layer-active" });
+      await surface.locator("h3").hover();
+    } finally {
+      await page.mouse.up();
+    }
+  }
+  async function checkMobileWrappedLabel() {
+    const label =
+      "처리 전에 모든 변경 사항을 검토하고 내용이 올바른지 확인해 주세요";
+    const measurement = await secondary.evaluate((node, text) => {
+      const style = getComputedStyle(node);
+      const labelNode = document.createTextNode(text.repeat(4));
+      node.append(labelNode);
+      try {
+        return {
+          symmetric:
+            style.paddingInlineStart === "15px" &&
+            style.paddingInlineEnd === "15px",
+          height: node.getBoundingClientRect().height,
+          footerHeight: node
+            .closest("[data-modal-footer]")
+            .getBoundingClientRect().height,
+          visible:
+            node.scrollHeight <= node.clientHeight &&
+            node.scrollWidth <= node.clientWidth,
+        };
+      } finally {
+        labelNode.remove();
+      }
+    }, label);
+    assert(
+      measurement.symmetric &&
+        measurement.height > FOOTER_ROW_PX &&
+        near(measurement.height, measurement.footerHeight) &&
+        measurement.visible,
+      "모바일의 아이콘 없는 긴 한글 행동은 여백이 대칭이고 행 전체가 늘어남",
+    );
+  }
   const results = [];
   for (const width of [390, 768, 1280])
     for (const theme of ["white", "g100"]) {
@@ -117,6 +351,11 @@ export default async function checkModal(page) {
         "heading snippet",
       );
       assert(await active(primary), "일반 확인의 주 행동 초기 포커스");
+      if (width < MOBILE_BREAKPOINT_PX) {
+        await checkFooterPair(width);
+        await checkSingleFooter(width);
+        await checkMobileWrappedLabel();
+      }
       assert(
         (await page.evaluate(() => document.body.style.overflow)) === "hidden",
         "배경 스크롤 잠금",
@@ -262,10 +501,12 @@ export default async function checkModal(page) {
         .waitFor();
       await dropdown.press("Escape");
       assert(
-        !(await state()).open &&
+        (await state()).open === true &&
           (await dropdown.getAttribute("aria-expanded")) === "false",
-        "고정 Dropdown의 Escape가 원본 모달까지 전달됨",
+        "첫 Escape는 열린 Dropdown 메뉴만 닫고 모달은 유지",
       );
+      await dropdown.press("Escape");
+      assert(!(await state()).open, "메뉴가 닫힌 뒤 다음 Escape는 모달을 닫음");
       await closed("source-modal");
       assert(
         (await state()).sourceValue === "변경한 원본 값",
@@ -320,29 +561,12 @@ export default async function checkModal(page) {
       await closed("source-modal");
       await setting("주 행동 로딩").uncheck();
       await setting("보조 행동 로딩").uncheck();
-      await setting("보조 행동 두 개").check();
+      await setting("보조 행동 수").selectOption("2");
       await setting("주 행동 아이콘").check();
       await openSource();
-      const three = await root
-        .locator("[data-modal-footer] button")
-        .evaluateAll((nodes) =>
-          nodes.map((node) => ({
-            width: node.getBoundingClientRect().width,
-            height: node.getBoundingClientRect().height,
-          })),
-        );
-      const footerWidth = await root
-        .locator("[data-modal-footer]")
-        .evaluate((node) => node.getBoundingClientRect().width);
-      assert(
-        three.length === 3 &&
-          three.every(
-            (rect) =>
-              rect.height === 64 && Math.abs(rect.width - footerWidth / 4) < 1,
-          ),
-        `세 행동의 원본 너비·높이 ${JSON.stringify(three)}`,
-      );
+      await checkMultipleFooter(width, 2);
       assert((await primary.locator("svg").count()) === 1, "주 행동 아이콘");
+      if (width < MOBILE_BREAKPOINT_PX) await checkMobileFooterStates();
       await button("임시 저장").click();
       assert(
         (await state()).events.at(-1) === "secondary:임시 저장:false" &&
@@ -350,7 +574,33 @@ export default async function checkModal(page) {
         "배열 보조는 자동 닫지 않음",
       );
       await closeSource();
-      await setting("보조 행동 두 개").uncheck();
+      if (width < MOBILE_BREAKPOINT_PX) {
+        await setting("위험 모달").check();
+        await openSource();
+        assert(
+          await active(secondary.last()),
+          "모바일 스택의 위험 모달은 기존 secondary 종류에 초기 포커스",
+        );
+        await checkButtonColors(primary, { color: "button-danger-secondary" });
+        await closeSource();
+        await setting("주 행동 비활성").check();
+        await openSource();
+        await checkButtonColors(primary, { color: "text-disabled" });
+        assert(
+          (await primary.evaluate(
+            (node) => getComputedStyle(node).backgroundColor,
+          )) === "rgba(0, 0, 0, 0)",
+          "모바일 비활성 액션의 배경은 투명",
+        );
+        await closeSource();
+        await setting("주 행동 비활성").uncheck();
+        await setting("위험 모달").uncheck();
+        await setting("보조 행동 수").selectOption("3");
+        await openSource();
+        await checkMultipleFooter(width, 3);
+        await closeSource();
+      }
+      await setting("보조 행동 수").selectOption("1");
       await setting("주 행동 아이콘").uncheck();
 
       await setting("스크롤 본문").check();
@@ -567,12 +817,30 @@ export default async function checkModal(page) {
     await openSource();
     const rect = await surface.boundingBox();
     const ratio =
-      width < 672 ? 1 : width < 1056 ? 0.84 : width < 1312 ? 0.6 : 0.48;
+      width < MOBILE_BREAKPOINT_PX
+        ? 1
+        : width < 1056
+          ? 0.84
+          : width < 1312
+            ? 0.6
+            : 0.48;
     assert(
       Math.abs(rect.width - width * ratio) < 1,
       `원본 전환점 너비 ${width}`,
     );
+    if (width <= MOBILE_BREAKPOINT_PX) {
+      await checkFooterPair(width);
+      await checkSingleFooter(width);
+    }
     await closeSource();
+    if (width <= MOBILE_BREAKPOINT_PX) {
+      for (const secondaryCount of [2, 3]) {
+        await setting("보조 행동 수").selectOption(String(secondaryCount));
+        await openSource();
+        await checkMultipleFooter(width, secondaryCount);
+        await closeSource();
+      }
+    }
     boundaries.push(width);
   }
   assert(errors.length === 0, `브라우저 오류·경고 ${errors.join(" | ")}`);

@@ -46,17 +46,33 @@
 
 `ModalBody`는 Carbon 모달 본문에서 필드와 표면의 대비를 유지하도록 기본 `data-layer="2"`를 제공한다. 호출자가 지정한 `data-layer`가 우선한다.
 
-네 크기의 반응형 폭·최대 높이, 머리글·본문의 여백과 글자 역할은 원본 SCSS를 따른다. `fullWidth`는 본문 여백을 제거한다. 본문 문구는 오른쪽 읽기 여백을 두고 입력·표 같은 콘텐츠는 배정 영역을 사용할 수 있다. 푸터는 64px이며 한 행동은 오른쪽 절반, 두 행동은 전체, 세 행동은 각각 25%를 배정한다. 원본 모달이 푸터 영역을 정하고 내부 균등 배분은 ButtonGroup으로 연결한다.
+네 크기의 반응형 폭·최대 높이, 머리글·본문의 여백과 글자 역할은 원본 SCSS를 따른다. `fullWidth`는 본문 여백을 제거한다. 본문 문구는 오른쪽 읽기 여백을 두고 입력·표 같은 콘텐츠는 배정 영역을 사용할 수 있다. 푸터는 모달이 영역을 정하고 ButtonGroup이 안쪽 버튼을 배치한다.
 
 온라인 규격 도표의 닫기 아이콘은 16px이지만 고정 Svelte와 SCSS는 20px을 사용한다. 현재 공용·서비스 표면은 고정 원본의 아이콘 크기를 유지한다.
 
 진입·퇴장은 `moderate-02`와 표현형 곡선, 원본의 위쪽 이동을 사용한다. 모션은 개별 translate 속성 대신 원본과 같은 CSS transform을 전환해 실제 종료 이벤트를 유지한다. 처음부터 열린 원본 div는 서버에서도 보이는 상태다. 동작 줄이기에서는 모션을 생략한다. 제목은 짧은 작업 이름, 버튼은 수행할 행동을 쓰고 label은 필요한 문맥만 알린다.
 
+### 모바일 푸터
+
+2026-12-10에 Carbon Web 모달 규격과 고정 SCSS를 확인했다. 같은 날 Antigravity에서 공식 Figma 커뮤니티 키트 `(Beta) Carbon Native Mobile - Carbon Design System`의 `🟢 Modal`을 열어 `_Modal footer item`의 `Actions` 값 1·2·3·4를 직접 확인했다. `mobile:`의 버튼 세로 배치는 `Actions` 3·4를 따른다. [Carbon Web 모달 규격](https://www.carbondesignsystem.com/building-blocks/core/components/modal/specifications), [Carbon Native Mobile 키트 안내](https://www.carbondesignsystem.com/getting-started/designing/design-resources#native-mobile)
+
+| 행동     | `mobile:` (672px 미만)                        | `md:` 이상 (672px 이상)                                                    |
+| -------- | --------------------------------------------- | -------------------------------------------------------------------------- |
+| 1개      | 주 버튼이 전체 너비를 사용한다.               | 단일 버튼은 오른쪽 절반을 사용한다.                                        |
+| 2개      | 보조·주 버튼이 한 행을 절반씩 사용한다.       | 표준 두 버튼 푸터는 한 행을 절반씩 사용한다.                               |
+| 3개 이상 | 각 버튼이 전체 너비를 사용하는 세로 스택이다. | 보조 배열이 두 항목인 경우 오른쪽 75%를, 나머지는 전체 행을 균등 분할한다. |
+
+모바일 푸터와 각 버튼의 최소 높이는 64px이며 긴 문구에 맞춰 늘어난다. 버튼의 위쪽 패딩은 원본과 같은 `spacing-05 - 2px`이고, 모바일의 아래쪽 패딩은 `spacing-05 - 1px`이다. 아이콘 없는 버튼의 좌우 패딩도 `spacing-05 - 1px`로 맞춘다. 아이콘과 로딩 표시가 있는 버튼은 기존 좌우 여백을 쓴다. 태블릿 이상은 고정 64px의 Web 푸터를 사용한다.
+
+주 행동과 두 개 이상의 보조 배열을 함께 쓰면 위에서부터 주 행동, 배열의 두 번째 이후 보조 행동, 배열의 첫 항목 순으로 표시한다. 위쪽 액션 행은 투명 표면과 위쪽 구분선을 쓰고, 호버·활성 시 레이어 색을 사용한다. 일반 행동은 링크 색, danger 계열은 위험 행동 색, 비활성 행동은 비활성 글자색을 쓰며 아이콘은 글자색을 따른다. 맨 아래는 Carbon Secondary의 기본·호버·활성·비활성 외형을 사용한다. 슬롯으로만 구성한 푸터는 지정한 순서와 버튼 종류로 쌓는다.
+
+CSS가 시각 순서를 정하며 DOM·Tab 순서, `data-button-kind`, 기존 Carbon 포커스 표시와 일반·danger 모달의 초기 포커스 계약을 유지한다. 첫 보조 행동의 클릭·닫기 계약은 `secondaryButtons`의 기존 규칙을 따른다.
+
 ### 고정 원본의 확인된 한계
 
 - div 모달에서 바깥 닫기를 차단해도 배경 클릭은 포커스를 BODY로 보낼 수 있다. 이 상태의 Escape는 root-local handler에 도달하지 않는다. 원본에서 직접 재현한 동작을 보존하며 네이티브 서비스 표면의 배경 비활성과 구분한다.
 - `formId`와 `shouldSubmitOnEnter=true`를 함께 쓰는 일반 입력은 직접 주 버튼 클릭 뒤 브라우저의 implicit submit이 이어질 수 있다. 고정 원본의 실제 Chromium에서 Enter 한 번에 submit·primary·form이 두 번 발생하는 것을 확인했다. 이 원본 동작을 보존하며 서비스는 아래의 단일 네이티브 폼 제출을 사용한다.
-- 고정 Dropdown의 Escape는 전파를 멈추지 않으므로 원본 모달까지 전달된다. 원본의 기본 동작을 새 닫기 정책으로 바꾸지 않는다.
+- Graphite UI 모달 안에서 열린 Dropdown의 첫 Escape는 메뉴만 닫고, 메뉴가 닫힌 상태에서 다음 Escape를 누르면 모달이 닫힌다.
 
 ## AI 장식과 설명
 
@@ -71,5 +87,7 @@ AI 설명의 클릭·키보드·중첩·포커스는 공용 [AILabel](ai-label.m
 `modal-ssr.test.mjs`로 Modal 26개와 ComposedModal 20개의 총 46개 상태에서 세 하위 부품을 포함한 서버 역할·이름·ID 연결·기본값·콘텐츠·네이티브 속성과 최초 가시 상태를 고정 Svelte 원본과 대조했다. 스크롤 Body의 마운트 전 tabindex 차이는 따로 확인했다. 실제 브라우저 조작은 `ModalPreview`와 `npm run test:browser -- modal`로 반복하며 원본 한계의 직접 비교는 `OriginalModalPreview`에서 확인한다.
 
 Chromium의 390·768·1280px와 white·g100의 6개 조합, white의 671/672·1055/1056·1311/1312px 경계 6개를 실제 조작했고 오류·경고와 문서 가로 넘침이 없었다. 일반·danger·passive·alert, 네 크기와 fullWidth, 단일·배열 행동과 독립 로딩, snippet·ref·네이티브 전달, 취소 가능한 닫기와 이벤트 순서, 키보드·IME·폼 연결, 스크롤·마스크·포커스, RTL·고대비·동작 줄이기와 서비스 완료·입력 보존을 확인했다. 서비스의 role=radio 초기 포커스, summary 탭 순서, 비활성 닫기 아이콘과 touch·pen 유형의 포인터 이벤트도 확인했다. source·서비스의 대표 12개 캡처는 표면과 자식의 유한 전환이 끝난 상태에서 대조했다.
+
+2026-12-10에 Antigravity에서 `npm run test:browser -- modal modal-ai action-sheet`를 실제 Chromium으로 실행했다. 390·768·1280px, 671/672px 경계, white·g100, RTL, 고대비, 동작 줄이기 조건에서 모든 조작 검사가 오류·경고 0개로 통과했다. 모바일 푸터는 1~4개 버튼 배치, 상하 패딩, 긴 한글 문구, 아이콘 여백, 호버·활성·비활성과 포커스를 확인했다.
 
 `modal-ai-ssr.test.mjs`는 고정 React의 장식·이전 slug·inline·되돌리기·중첩·수동형·위험·푸터 없는 조합 25개의 서버 결과와 대조한다. 위의 snippet wrapper 크기 차이를 명시적으로 구분한다. `ModalAIPreview`와 `npm run test:browser -- modal-ai`로 세 너비·두 테마의 `Modal`·`ComposedModal`·서비스 표면 18개와 추가 변형 20개를 실제 조작했다. 일반 장식·본문 AI의 적용 범위, 크기 정규화, 설명 행동과 중첩 Escape, 조작 포커스와 복귀, 다섯 크기 이름, 푸터 유무, 긴 본문 스크롤, RTL·고대비·동작 줄이기를 확인했고 오류·경고와 문서 가로 넘침이 없었다. 바깥 본문의 AI와 안쪽 일반 장식을 조합한 실제 중첩 모달 세 종류에서도 표면과 native 덮개가 기본 상태를 유지했다. 대표 캡처를 직접 확인했으며 표면·그라데이션·그림자·장식 위치의 원본 추출 검사도 통과했다. React의 div·네이티브 표면은 각각 열어 머리글 위치와 Escape 차이를 별도로 확인했다.

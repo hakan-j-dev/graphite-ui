@@ -8,7 +8,7 @@ import { createServer } from "vite";
 import { svelte, vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 
 // 의미 구조와 상태·이름·콘텐츠를 고정 원본의 서버 결과와 직접 대조한다.
-test("Modal 계열의 서버 계약은 고정 Svelte 원본과 같다", async () => {
+test("Modal 계열의 서버 계약은 고정 Svelte 원본과 같다", async (t) => {
   const root = fileURLToPath(new URL("../../", import.meta.url));
   const temporary = await mkdtemp(join(tmpdir(), "careflow-modal-ssr-"));
   const server = await createServer({
@@ -304,6 +304,50 @@ test("Modal 계열의 서버 계약은 고정 Svelte 원본과 같다", async ()
         `ComposedModal ${JSON.stringify(options)}`,
       );
     }
+    await t.test(
+      "모바일 네 행동은 서버에서도 기존 DOM 순서와 종류를 유지한다",
+      () => {
+        const Fixture = fixtureFiles.modal.at(-1);
+        const html = render(Fixture, {
+          props: {
+            props: {
+              open: true,
+              danger: true,
+              primaryButtonText: "삭제",
+              secondaryButtons: [
+                { text: "나가기", kind: "ghost" },
+                {
+                  text: "다른 곳에 저장",
+                  kind: "danger-tertiary",
+                  disabled: true,
+                },
+                { text: "나중에" },
+              ],
+            },
+          },
+        }).body;
+        const actions = [
+          ...html.matchAll(/<button\b((?:[^>"']|"[^"]*"|'[^']*')*)>/g),
+        ]
+          .map(([, raw]) => raw)
+          .filter((raw) => /\bdata-modal-(secondary|primary)\b/.test(raw));
+        assert.deepEqual(
+          actions.map((raw) => raw.match(/\bdata-button-kind="([^"]+)"/)?.[1]),
+          ["ghost", "danger-tertiary", "secondary", "danger"],
+        );
+        const [cancel, disabledAction, otherAction, main] = actions;
+        assert.match(html, /col-span-4 mobile:col-start-1 mobile:col-span-4/);
+        assert.match(html, /mobile:grid-flow-row/);
+        assert.match(html, /mobile:\*:order-2/);
+        assert.match(cancel, /order-3/);
+        assert.match(cancel, /bg-button-secondary!/);
+        assert.match(disabledAction, /data-button-disabled="true"/);
+        assert.match(disabledAction, /text-text-disabled!/);
+        assert.match(otherAction, /text-link-primary!/);
+        assert.match(main, /order-1/);
+        assert.match(main, /text-button-danger-secondary!/);
+      },
+    );
   } finally {
     await server.close();
     await rm(temporary, { recursive: true, force: true });

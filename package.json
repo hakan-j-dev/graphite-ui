@@ -1,6 +1,6 @@
 {
   "name": "graphite-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "IBM Carbon Design System 기반 Svelte 5 UI 컴포넌트 라이브러리",
   "repository": {
     "type": "git",

@@ -134,10 +134,8 @@ export default async function checkProgressIndicator(page) {
         };
       });
       assert(
-        geometry.width >= 112 &&
-          geometry.width <= 128 &&
-          geometry.min === "112px",
-        "원본 고정 너비와 최소 너비",
+        geometry.width === 128 && geometry.min === "128px",
+        "웹 가로 단계 최소 너비 128px",
       );
       assert(
         geometry.labelMax === "88px" &&

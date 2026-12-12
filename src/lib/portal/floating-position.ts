@@ -20,6 +20,7 @@ export interface FloatingPositionOptions {
   useFixedPosition?: boolean;
   intrinsicWidth?: boolean;
   intrinsicAlign?: FloatingAlignment;
+  constrainToViewport?: boolean;
   rtl?: boolean;
   gapTop?: number;
   gapBottom?: number;
@@ -88,6 +89,7 @@ export function floatingPosition({
   lockedDirection,
   useFixedPosition = false,
   intrinsicWidth = false,
+  constrainToViewport = false,
   intrinsicAlign = "center",
   rtl = false,
   gapTop = 0,
@@ -174,6 +176,31 @@ export function floatingPosition({
           scrollXOffset;
     width = undefined;
     if (intrinsicAlign !== "center") caretNudgePx = rect.width / 2;
+    if (constrainToViewport) {
+      // 포털은 정렬에 따라 너비만큼 역이동한다. 이동한 뒤의 양쪽 경계를 제한한다.
+      const shift =
+        intrinsicAlign === "center"
+          ? floatingRect.width / 2
+          : (intrinsicAlign === "end") !== rtl
+            ? floatingRect.width
+            : 0;
+      const start = scrollXOffset + shift;
+      const end = start + Math.max(0, viewport.innerWidth - floatingRect.width);
+      left = Math.min(Math.max(left, start), end);
+    }
+  }
+  if (
+    constrainToViewport &&
+    intrinsicWidth &&
+    (actualDirection === "left" || actualDirection === "right")
+  ) {
+    // 양쪽 모두 좁으면 부모 메뉴와 일부 겹치더라도 하위 항목을 화면 안에 둔다.
+    const maxLeft =
+      scrollXOffset + Math.max(0, viewport.innerWidth - floatingRect.width);
+    const maxTop =
+      scrollYOffset + Math.max(0, viewport.innerHeight - floatingRect.height);
+    left = Math.min(Math.max(left, scrollXOffset), maxLeft);
+    top = Math.min(Math.max(top, scrollYOffset), maxTop);
   }
   return {
     top,

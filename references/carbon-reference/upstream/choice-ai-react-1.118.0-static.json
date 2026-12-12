@@ -4,7 +4,7 @@
   "gitHead": "44f90d8d6b24889af06cee1422ceb37f58e40bed",
   "stylesVersion": "1.118.0",
   "browser": "Chromium",
-  "fontContext": "CareFlow sans/body-01",
+  "fontContext": "Graphite UI sans/body-01 (Arial, sans-serif)",
   "cases": [
     {
       "theme": "white",
@@ -29,7 +29,7 @@
       "component": "checkbox",
       "mode": "inline-ai",
       "expected": {
-        "w": 67.546875,
+        "w": 68.234375,
         "h": 25.25,
         "font": "14px",
         "weight": "600",
@@ -137,7 +137,7 @@
       "component": "radio",
       "mode": "inline-ai",
       "expected": {
-        "w": 67.546875,
+        "w": 68.234375,
         "h": 25.984375,
         "font": "14px",
         "weight": "600",
@@ -245,7 +245,7 @@
       "component": "checkbox",
       "mode": "inline-ai",
       "expected": {
-        "w": 67.546875,
+        "w": 68.234375,
         "h": 25.25,
         "font": "14px",
         "weight": "600",
@@ -353,7 +353,7 @@
       "component": "radio",
       "mode": "inline-ai",
       "expected": {
-        "w": 67.546875,
+        "w": 68.234375,
         "h": 25.984375,
         "font": "14px",
         "weight": "600",

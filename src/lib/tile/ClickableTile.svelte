@@ -2,7 +2,7 @@
   import type { Component, Snippet } from "svelte";
   import type { HTMLAnchorAttributes, SVGAttributes } from "svelte/elements";
   import AiLabel from "carbon-icons-svelte/lib/AiLabel.svelte";
-  import ArrowRight from "carbon-icons-svelte/lib/ArrowRight.svelte";
+  import ArrowRight from "../icons/ArrowRight.svelte";
   import Error from "carbon-icons-svelte/lib/Error.svelte";
   import Link from "../link/Link.svelte";
   import TileDecorator from "./TileDecorator.svelte";

@@ -70,6 +70,18 @@
   const contentId = $derived(`${id ?? uniqueId}-content`);
   const initialDisabled = untrack(() => disabled);
   const effectiveDisabled = $derived(disabled);
+  let panel = $state<HTMLDivElement>();
+  // Enter의 기본 클릭이 새 버튼에 전달되지 않도록 다음 프레임에 초점을 복원한다.
+  $effect.pre(() => {
+    if (open || effectiveDisabled || !panel) return;
+    const doc = panel.ownerDocument;
+    if (!panel.contains(doc.activeElement)) return;
+    const frame = requestAnimationFrame(() => {
+      if (doc.activeElement === doc.body || panel?.contains(doc.activeElement))
+        ref?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  });
   let openedOnce = $state(untrack(() => open));
 
   untrack(() => {
@@ -177,6 +189,7 @@
     </div>
   </button>
   <div
+    bind:this={panel}
     class="cf-accordion-wrapper box-border pt-03 pb-06 [writing-mode:horizontal-tb]"
     hidden={!open}
     inert={!open}

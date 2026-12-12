@@ -93,6 +93,7 @@
   import {
     activeButtonTooltip,
     createTooltipHandoff,
+    dismissTooltipOnEscape,
     iconTooltipPortalGaps,
     tooltipFade,
   } from "../tooltip/tooltip.js";
@@ -157,6 +158,7 @@
   );
   const unavailable = $derived(disabled || loading);
   const ghost = $derived(kind === "ghost" || kind === "danger-ghost");
+  const textOnlyGhost = $derived(ghost && !iconOnly && !Icon && !iconChildren);
   const hasTooltipContent = $derived(iconOnly && !!iconDescription && !loading);
   const usePortal = $derived(
     !hasIconOnly &&
@@ -297,6 +299,9 @@
   $effect(() => {
     if (usePortal && ref) return observeModalClose(ref, dismiss);
   });
+  $effect(() => {
+    if (portalOpen || inlineOpen) return dismissTooltipOnEscape(dismiss);
+  });
   onDestroy(dismiss);
 </script>
 
@@ -323,7 +328,14 @@
     {:else}<span class="sr-only pointer-events-none">{iconDescription}</span
       >{/if}
   {/if}
-  {@render children?.({ props: buttonProps })}
+  {#if textOnlyGhost}
+    <!-- 로딩 중에도 라벨의 너비와 접근 가능한 이름을 유지한다. -->
+    <span class:opacity-0={loading}
+      >{@render children?.({ props: buttonProps })}</span
+    >
+  {:else}
+    {@render children?.({ props: buttonProps })}
+  {/if}
   {#if loading}
     <Loading
       small
@@ -333,9 +345,11 @@
         "shrink-0 [&.cf-loading]:inline-(--button-icon-size) [&.cf-loading]:block-(--button-icon-size) [&_.cf-loading__stroke]:stroke-current",
         iconOnly
           ? "static ms-0"
-          : ghost
-            ? "static ms-03"
-            : "absolute inset-e-05",
+          : textOnlyGhost
+            ? "absolute inset-s-1/2 inset-bs-1/2 -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2"
+            : ghost
+              ? "static ms-03"
+              : "absolute inset-e-05",
         iconOnly &&
           kind === "ghost" &&
           "[&_.cf-loading__stroke]:stroke-icon-primary in-[:disabled,[data-button-disabled=true]]:[&_.cf-loading__stroke]:stroke-icon-on-color-disabled",
@@ -343,9 +357,6 @@
     />
   {:else if iconChildren}{@render iconChildren(iconProps)}
   {:else if Icon}<Icon {...iconProps} />
-  {:else if ghost && !iconOnly}
-    <!-- 처리 중에도 기존 업무 화면의 Ghost 버튼 너비를 유지한다. -->
-    <span aria-hidden="true" class={[iconProps.class, "invisible"]}></span>
   {/if}
 {/snippet}
 
@@ -495,6 +506,11 @@
     anchor={ref}
     direction={tooltipPosition}
     open={portalOpen}
+    onmouseenter={() => {
+      handoff.cancel();
+      hovered = true;
+    }}
+    onmouseleave={leave}
     text={iconDescription}
     tooltipType="icon"
     intrinsicAlign={tooltipAlignment}

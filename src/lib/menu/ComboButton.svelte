@@ -76,6 +76,9 @@
     ...rest
   }: ComboButtonProps = $props();
   const generatedId = $props.id();
+  $effect.pre(() => {
+    if (disabled && open) open = false;
+  });
   const menuId = `${generatedId}-menu`;
   let triggerRef = $state<HTMLButtonElement | HTMLAnchorElement | null>(null);
   const motionStyle = `--menu-trigger-duration:${resolveDuration("fast-02")};--menu-trigger-easing:${motion("standard", "productive")}`;

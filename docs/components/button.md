@@ -17,11 +17,15 @@ Tooltip 화살표의 고정 px 치수는 컴포넌트 CSS 변수로 연결해 �
 
 공통 역할과 척도는 [기초 규칙](../foundations.md)을 따른다. 고정 Svelte Button의 공개 속성과 named slot, ButtonSet·ButtonSkeleton·ActionSet·BadgeIndicator를 같은 구현에 이식했다. 메뉴 버튼은 별도 공식 범주로 [전체 이식 목록](../component-parity.md)에서 관리한다. 원본의 기본값을 공용 Button에 적용하고 기존 화면의 표현형 글자는 사용처에서 명시한다.
 
+아이콘 전용 버튼의 기본 툴팁 위치는 고정 `carbon-components-svelte` 0.113.1의 `bottom`을 유지한다. `@carbon/react` 1.118.0의 일반 Button은 `top`, 전역 헤더 도구는 `bottom`이다. 위치를 비교할 때 같은 `tooltipPosition`을 지정한다.
+
 ## 언제 쓰나
 
 Ghost와 Danger Ghost도 같은 `size`의 다른 버튼과 높이가 같다. 가로폭은 원본 규격에 따라 아이콘 없는 일반 버튼보다 좁다. 일반 버튼의 오른쪽 여백은 `spacing-10`, Ghost의 양쪽 여백은 `spacing-05`이며 테두리 두께를 보정한다.
 
 글자가 있는 버튼의 라벨은 왼쪽, 함께 쓰는 아이콘은 오른쪽에 둔다. 아이콘만 있는 버튼은 버튼 영역의 가로와 세로 중앙에 아이콘을 배치한다.
+
+`@carbon/styles` 1.118.0의 `button/_mixins.scss`와 `_button.scss`에 따라 글자 옆 아이콘의 위 여백은 `xs`, `small`, `field`에서 0이고 더 큰 크기에서는 1px다. Ghost도 같은 규칙을 따른다. 일반 버튼의 포커스 그림자는 안쪽에 1px 포커스 색과 2px 배경색을 겹친다. 아이콘 전용 Ghost는 1px 포커스 색만 쓴다.
 
 이동용 조작은 `href`를 전달해 실제 링크로 렌더링한다. 앱 내부 경로는 호출자가 `$app/paths`의 `resolve()`로 만든다. 일반 문장 속 링크까지 버튼 모양으로 바꾸는 규칙은 아니다.
 
@@ -91,11 +95,11 @@ Svelte 5 변환에서 원본 default slot은 `children`, icon·badge slot은 `ic
 - Tab·Enter·Space와 폼 제출은 네이티브 요소가 맡는다. 링크에는 버튼 역할을 덧붙이지 않는다.
 - `loading`은 네이티브 disabled를 설정하지 않고 `aria-busy`·`aria-disabled`를 전달하며 클릭·키보드 실행과 링크 이동을 차단한다. 명시한 `disabled`는 네이티브 비활성이므로 기존 저장 화면에서는 처리 중 상태를 loading에만 전달한다.
 - 처리 중 표시는 원본 Loading의 라이브 영역을 사용한다. 아이콘 버튼의 읽기 이름은 유지한다. 성공·실패의 업무 판단과 후속 알림은 호출자가 맡는다.
-- 일반 아이콘 설명은 원본 Svelte의 인라인 설명, 공유 소유권과 선택적 PortalTooltip을 따른다. 포털은 Modal 닫힘과 컴포넌트 제거에서 정리한다. 명시한 `portalTooltip={false}`도 보존한다.
+- 일반 아이콘 설명은 원본 Svelte의 인라인 설명, 공유 소유권과 선택적 PortalTooltip을 따른다. 포털 설명 위로 포인터를 옮겨도 계속 표시한다. Escape로 설명을 먼저 닫고 모달이 닫히거나 컴포넌트가 제거될 때도 정리한다. 명시한 `portalTooltip={false}`도 보존한다.
 - 명시적인 `hasIconOnly`는 기존 React Button → IconButton → Tooltip 경로다. 포커스에서 즉시 표시하고 포인터 지연, Escape와 실행 시 닫기, 명시 방향·정렬을 유지한다.
 - 긴 글자는 줄을 바꾸고 버튼 높이가 늘어난다. 색상·모션은 고정 원본 토큰을 쓰며 동작 줄이기에서는 전환과 스피너 회전을 멈춘다.
 
-처리 중 너비 유지를 보존한다. 일반 버튼은 원본 내부 여백을 사용하고, 아이콘 없는 Ghost는 스피너 자리를 미리 확보한다. 이 부분과 배치 문맥은 패키지의 명시적 추가 기능이며 별도 Button 구현을 만들지 않는다.
+아이콘이 없는 Ghost도 평소에는 원본 여백을 쓴다. 처리 중에는 문구의 자리를 유지하고 그 위에 스피너를 표시해 버튼 너비를 유지한다.
 
 ## 검증
 

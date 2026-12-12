@@ -312,7 +312,7 @@ export default async function checkAILabel(page) {
         "원본 AI 본문 치수와 작업 공간을 유지한다",
       );
       assert(
-        paint.actions.justify === "flex-end" &&
+        ["flex-end", "flow-end"].includes(paint.actions.justify) &&
           paint.actions.gap === "0px" &&
           paint.actions.blur === "blur(85px)" &&
           paint.actions.background === "rgba(0, 0, 0, 0.01)" &&

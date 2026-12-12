@@ -6,7 +6,7 @@
 
 2026-10-28에 공식 [사용 지침](https://www.carbondesignsystem.com/building-blocks/core/components/breadcrumb/guidelines), [접근성](https://www.carbondesignsystem.com/building-blocks/core/components/breadcrumb/accessibility), [Svelte API](https://svelte.carbondesignsystem.com/components/Breadcrumb.md)를 확인했다. 동작은 고정 `carbon-components-svelte` 0.113.1의 세 컴포넌트와 타입 선언, 외형은 고정 `@carbon/styles` 1.118.0의 `scss/components/breadcrumb/_breadcrumb.scss`를 기준으로 한다. Svelte가 추가한 고정 방향·사용자 구분자·선행 아이콘 규칙은 같은 고정판의 `css/white.css`를 대조한다.
 
-현재 Core 지침은 한 줄을 유지하면서 넘치는 중간 항목을 OverflowMenu로 묶고, 표시한 현재 페이지는 링크로 만들지 않도록 권고한다. 고정 Svelte는 자동 세로·가로 전환과 가로 줄바꿈을 제공하며 `href`가 있는 현재 페이지도 링크로 유지한다. 이번 이식은 고정판의 공개 기능을 보존한다. 실제 화면에서 어떤 경로와 현재 위치를 표시하고 어디를 메뉴로 묶을지는 사용처가 결정하며, 공용 부품이 임의로 항목을 숨기지 않는다.
+현재 Core 지침은 한 줄을 유지하면서 넘치는 중간 항목을 OverflowMenu로 묶고, 표시한 현재 페이지는 링크로 만들지 않도록 권고한다. 고정 Svelte는 자동 세로·가로 전환과 가로 줄바꿈을 제공하며 `href`가 있는 현재 페이지도 링크로 유지한다. 2026-12-13에 확인한 웹 지침에 따라 현재 페이지는 `href`가 있어도 텍스트로 표시한다. 실제 화면에서 어떤 경로와 현재 위치를 표시하고 어디를 메뉴로 묶을지는 사용처가 결정하며, 공용 부품이 임의로 항목을 숨기지 않는다.
 
 `ui/Breadcrumb*.svelte`와 `breadcrumb-context.ts`는 Svelte 5 snippet, 공용 `Link`, 네이티브 요소와 Tailwind 유틸리티를 사용한다. 기존 Carbon 컴포넌트나 가공 CSS를 실행 의존성으로 가져오지 않는다. Skeleton 너비는 고정 Styles, 작은 선행 아이콘 크기는 고정 Svelte CSS에서 추출한다.
 
@@ -23,7 +23,7 @@
 
 문자열 `separator`는 CSS 의사 요소로, 컴포넌트는 `aria-hidden` 구분자 요소로 표시한다. 문자열은 CSS 문자열로 인코딩해 따옴표와 역슬래시도 보존한다. `noTrailingSlash`는 두 방식 모두 마지막 구분자에만 적용한다. Skeleton은 문자열 구분자를 표시하지만 원본처럼 컴포넌트 구분자는 렌더링하지 않는다.
 
-선행 아이콘은 `icon` 컴포넌트 또는 원본 `icon` 슬롯에 대응하는 `iconContent()` snippet으로 제공한다. `href`가 있으면 공용 Link 안에서 아이콘과 본문을 함께 렌더링한다. `href`가 없으면 아이콘 다음에 사용자 콘텐츠를 렌더링한다.
+선행 아이콘은 `icon` 컴포넌트 또는 원본 `icon` 슬롯에 대응하는 `iconContent()` snippet으로 제공한다. `href`가 있고 현재 페이지가 아니면 공용 Link 안에서 아이콘과 본문을 함께 렌더링한다. `href`가 없으면 아이콘 다음에 사용자 콘텐츠를 렌더링한다.
 
 ## 사용자 링크와 현재 위치
 
@@ -37,7 +37,7 @@
 </BreadcrumbItem>
 ```
 
-`isCurrentPage`는 기본적으로 `aria-current="page"`를 전달하고 현재 위치 외형을 적용한다. 명시적인 `aria-current`가 있으면 그 값이 우선한다. `aria-current="page"`만 지정해도 현재 위치 외형을 적용하며, 사용자 콘텐츠 안에 직접 지정한 현재 위치도 같은 규칙을 따른다. 현재 위치는 기본 텍스트 색과 커서를 사용하고 hover 밑줄을 제거한다. 링크가 남아 있으면 원본처럼 Tab과 Enter로 이동할 수 있다.
+`isCurrentPage`는 기본적으로 `aria-current="page"`를 전달하고 현재 위치 외형을 적용한다. 명시적인 `aria-current`가 있으면 그 값이 우선한다. `aria-current="page"`만 지정해도 현재 위치 외형을 적용하며, 사용자 콘텐츠 안에 직접 지정한 현재 위치도 같은 규칙을 따른다. 현재 위치는 기본 텍스트 색과 커서를 사용하고 hover 밑줄을 제거한다. 사용자 콘텐츠에서도 현재 위치는 링크로 만들지 않는다.
 
 탐색은 이름 있는 `nav`와 `ol`·`li` 구조를 유지한다. 링크는 네이티브 Tab·Shift+Tab·Enter를 사용하고 구분자는 포커스 대상이 아니다. Skeleton은 `aria-hidden`으로 탐색에서 제외하며, 원본 반복 모션과 동작 줄이기 설정을 따른다.
 

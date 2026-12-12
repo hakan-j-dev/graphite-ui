@@ -52,6 +52,28 @@ export default async function checkStructuredList(page) {
       const sortCell = page.getByTestId("sort-cell");
       const sort = sortCell.locator("button");
       await alpha.waitFor();
+      for (const target of [list, page.getByTestId("basic-list")]) {
+        assert(
+          await target.evaluate((node) => {
+            const outer = node.parentElement;
+            const previous = outer.style.inlineSize;
+            try {
+              return [499, 500].every((size) => {
+                outer.style.inlineSize = size + "px";
+                return (
+                  node.offsetWidth === 500 &&
+                  outer.scrollWidth === 500 &&
+                  getComputedStyle(outer).overflowX === "auto" &&
+                  outer.clientWidth <= size
+                );
+              });
+            } finally {
+              outer.style.inlineSize = previous;
+            }
+          }),
+          "기본·선택형 최소 500px와 내부 가로 스크롤",
+        );
+      }
       assert((await state()) === '"alpha"', "초기 선택 바인딩");
       assert(
         (await events()).length === 0,
@@ -132,12 +154,15 @@ export default async function checkStructuredList(page) {
       );
       await page.getByTestId("cell-beta").click();
       assert(
-        (await events()).length === 1,
-        "이미 선택한 radio는 중복 change 없음",
+        (await events()).length === 1 &&
+          (await state()) === "undefined" &&
+          !(await beta.isChecked()) &&
+          (await text("selection-cleared")) === "1",
+        "선택한 행을 다시 누르면 단일 선택 해제",
       );
       await page.getByTestId("cell-gamma").click({ force: true });
       assert(
-        (await gamma.isDisabled()) && (await state()) === '"beta"',
+        (await gamma.isDisabled()) && (await state()) === "undefined",
         "비활성 input의 label 선택 차단",
       );
       await button("입력 ref 포커스").click();
@@ -154,25 +179,29 @@ export default async function checkStructuredList(page) {
       const beforeEnter = (await events()).length;
       await page.keyboard.press("Enter");
       assert(
-        (await events()).length === beforeEnter,
-        "선택 radio Enter는 중복 선택 없음",
+        (await events()).length === beforeEnter &&
+          (await state()) === "undefined" &&
+          (await text("selection-cleared")) === "2",
+        "Enter로 단일 선택 해제",
       );
-      await page.keyboard.press("ArrowDown");
+      for (const [key, target] of [
+        ["Tab", beta],
+        ["Shift+Tab", alpha],
+        ["ArrowDown", beta],
+        ["ArrowDown", alpha],
+        ["ArrowUp", beta],
+      ]) {
+        await page.keyboard.press(key);
+        assert(
+          (await target.evaluate((node) => document.activeElement === node)) &&
+            (await state()) === "undefined",
+          "선택 변경 없이 활성 행으로 포커스 이동 " + key,
+        );
+      }
+      await page.keyboard.press("Space");
+      assert((await state()) === '"beta"', "이동 후 Space 선택");
       assert(
-        (await beta.evaluate((node) => document.activeElement === node)) &&
-          (await state()) === '"beta"',
-        "ArrowDown 네이티브 radio 이동",
-      );
-      await page.keyboard.press("ArrowDown");
-      assert(
-        (await alpha.evaluate((node) => document.activeElement === node)) &&
-          (await state()) === '"alpha"',
-        "비활성 행을 건너뛰고 순환",
-      );
-      await page.keyboard.press("ArrowUp");
-      assert((await state()) === '"beta"', "ArrowUp 역방향 선택");
-      assert(
-        (await text("native-events")).includes("keydown 5"),
+        (await text("native-events")).includes("keydown 9"),
         "네이티브 키보드 콜백",
       );
 
@@ -274,7 +303,9 @@ export default async function checkStructuredList(page) {
         "동적으로 추가한 checked 입력의 초기 선택",
       );
       await page.getByTestId("cell-delta").click();
-      assert((await state()) === '"delta"', "동적 행 선택");
+      assert((await state()) === "undefined", "동적 행 재클릭 선택 해제");
+      await page.getByTestId("cell-delta").click();
+      assert((await state()) === '"delta"', "동적 행 재선택");
       await button("행 추가 제거").click();
       assert(
         (await state()) === '"delta"' &&
@@ -310,11 +341,11 @@ export default async function checkStructuredList(page) {
 
       await button("좁은 간격 전환").click();
       assert(
-        (await css(alphaCell)).padding === "8px 8px 8px 16px",
+        (await css(alphaCell)).padding === "8px 16px",
         "condensed 첫 열 간격",
       );
       assert(
-        (await css(sort)).padding === "8px 8px 8px 16px",
+        (await css(sort)).padding === "8px 16px",
         "Svelte sortable condensed 간격",
       );
       await button("Flush 전환").click();

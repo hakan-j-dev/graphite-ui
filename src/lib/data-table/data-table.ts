@@ -1,5 +1,6 @@
 // Copyright IBM Corp. 2016, 2026. Apache-2.0.
 // 고정 Carbon Svelte의 표 계약과 CareFlow의 기존 머리글 별칭을 함께 제공합니다.
+import type { Snippet } from "svelte";
 export type DataTableRow<Id = unknown> = {
   id: Id;
   [key: string]: unknown;
@@ -22,6 +23,7 @@ export type DataTableHeader<Row extends { id: unknown } = DataTableRow> = {
   minWidth?: string;
   cellClass?: string;
   headerClass?: string;
+  actions?: Snippet;
 };
 export type DataTableCell<Row extends { id: unknown } = DataTableRow> = {
   key: DataTableHeader<Row>["key"];

@@ -34,7 +34,7 @@ function semantic(html) {
       .trim(),
   };
 }
-test("MenuItem과 OverflowMenuItem의 접근성·링크 속성은 고정 Svelte 원본과 일치한다", async () => {
+test("메뉴의 접근성·링크 속성을 대조하고 비활성 더보기의 이동을 차단한다", async () => {
   const root = fileURLToPath(new URL("../../", import.meta.url));
   const temporary = await mkdtemp(join(tmpdir(), "careflow-menu-"));
   const server = await createServer({
@@ -96,6 +96,18 @@ test("MenuItem과 OverflowMenuItem의 접근성·링크 속성은 고정 Svelte 
           );
           const { default: Fixture } = await server.ssrLoadModule(fixture);
           results.push(semantic(render(Fixture).body));
+        }
+        if (name === "OverflowMenuItem" && props.disabled && props.href) {
+          const link = results[0].elements.find((el) => el.tag === "a");
+          assert.equal(Object.fromEntries(link.attributes).href, props.href);
+          const disabled = results[1].elements.find((el) => el.tag === "a");
+          assert.equal(
+            Object.fromEntries(disabled.attributes)["aria-disabled"],
+            "true",
+          );
+          assert.equal(Object.fromEntries(disabled.attributes).href, undefined);
+          // 원본은 가운데 클릭으로 이동하므로 비활성인 경우에만 목적지를 제외한다.
+          link.attributes = link.attributes.filter(([key]) => key !== "href");
         }
         assert.deepEqual(
           results[1],

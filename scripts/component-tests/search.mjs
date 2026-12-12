@@ -236,8 +236,9 @@ export default async function checkSearch(page) {
       await checkbox("초기화 취소").check();
       await button("폼 초기화").click();
       assert(
-        (await input.inputValue()) === "",
-        "고정 원본 Svelte 5 양방향 바인딩의 취소한 reset 동작",
+        (await input.inputValue()) === "유지할 검색어" &&
+          (await state()).value === "유지할 검색어",
+        "취소한 reset은 입력과 바인딩을 모두 보존",
       );
       await checkbox("Skeleton").check();
       assert(
@@ -266,6 +267,18 @@ export default async function checkSearch(page) {
       );
       await expandable.press("Escape");
       assert(!(await state()).expanded, "빈 입력 Escape 접기");
+      const toggle = button("펼침 검색");
+      assert(
+        await toggle.evaluate((n) => n === document.activeElement),
+        "접힌 검색의 돋보기로 포커스 복귀",
+      );
+      const id = await expandable.getAttribute("id");
+      assert(
+        id &&
+          (await toggle.getAttribute("aria-controls")) === id &&
+          (await toggle.getAttribute("aria-expanded")) === "false",
+        "접힌 돋보기와 검색 입력 연결",
+      );
       assert(
         (await events()).some((e) => e.type === "expand") &&
           (await events()).some((e) => e.type === "collapse"),

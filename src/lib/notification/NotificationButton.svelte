@@ -32,6 +32,6 @@
       size={20}
       {title}
       data-notification-close-icon
-      class="fill-current"
+      class="size-icon-01 fill-current"
     />{/if}</button
 >

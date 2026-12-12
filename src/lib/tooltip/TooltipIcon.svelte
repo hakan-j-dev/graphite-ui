@@ -267,6 +267,13 @@
     anchor={ref}
     {direction}
     open={portalOpen}
+    onmouseenter={() => {
+      schedule.cancel();
+      hovered = true;
+    }}
+    onmouseleave={() => {
+      if (!clicked) schedule(leaveDelayMs, () => (hovered = false));
+    }}
     text={tooltipText}
     tooltipType="icon"
     {...gaps}

@@ -73,7 +73,12 @@
 {/snippet}
 
 <li {...rest} class={classes} data-current={current || undefined}>
-  {#if href}
+  {#if href && current}
+    <span aria-current={currentAttribute} class="inline-flex items-center">
+      {@render leadingIcon()}
+      {@render children?.({})}
+    </span>
+  {:else if href}
     <Link {href} size={context.size} aria-current={currentAttribute}>
       {@render leadingIcon()}
       {@render children?.({})}

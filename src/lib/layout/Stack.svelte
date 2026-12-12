@@ -1,24 +1,25 @@
 <script lang="ts" module>
   import type { Snippet } from "svelte";
   import type { SvelteHTMLElements } from "svelte/elements";
-  import type { SpacingScale } from "./box.js";
+  import type { LayoutEvents, SpacingScale } from "./box.js";
   export type StackScale = 0 | SpacingScale;
-  type StackBaseProps = Omit<SvelteHTMLElements["any"], "children"> & {
-    gap?: StackScale | string;
-    orientation?: "vertical" | "horizontal";
-    align?: "start" | "center" | "end" | "stretch" | "baseline";
-    justify?:
-      | "start"
-      | "center"
-      | "end"
-      | "space-between"
-      | "space-around"
-      | "space-evenly";
-    wrap?: "nowrap" | "wrap" | "wrap-reverse";
-    inline?: boolean;
-    tag?: keyof HTMLElementTagNameMap;
-    ref?: HTMLElement | null;
-  };
+  type StackBaseProps = LayoutEvents &
+    Omit<SvelteHTMLElements["any"], "children"> & {
+      gap?: StackScale | string;
+      orientation?: "vertical" | "horizontal";
+      align?: "start" | "center" | "end" | "stretch" | "baseline";
+      justify?:
+        | "start"
+        | "center"
+        | "end"
+        | "space-between"
+        | "space-around"
+        | "space-evenly";
+      wrap?: "nowrap" | "wrap" | "wrap-reverse";
+      inline?: boolean;
+      tag?: keyof HTMLElementTagNameMap;
+      ref?: HTMLElement | null;
+    };
   type StackSlot = { props: SvelteHTMLElements["any"] & { class: string } };
   export type StackProps = StackBaseProps & {
     as?: boolean;

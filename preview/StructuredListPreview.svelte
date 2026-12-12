@@ -52,6 +52,7 @@
       columnSortDescending: string;
     };
   } | null>(null);
+  let clearCount = $state(0);
   let changeDetails = $state<(string | string[])[]>([]);
   let nativeChanges = $state(0);
   let nativeKeydowns = $state(0);
@@ -203,6 +204,7 @@
         data-testid="controlled-list"
         title="선택 목록 속성"
         onclick={() => rootClicks++}
+        onclear={() => clearCount++}
         onchange={(event) => (changeDetails = [...changeDetails, event.detail])}
       >
         <StructuredListHead data-testid="controlled-head">
@@ -281,6 +283,7 @@
       </div>
     </form>
     <output data-testid="selection-state">{format(selected)}</output>
+    <output data-testid="selection-cleared">{clearCount}</output>
     <output data-testid="selection-events">{format(changeDetails)}</output>
     <output data-testid="native-events"
       >change {nativeChanges}, keydown {nativeKeydowns}, click {rootClicks},

@@ -34,7 +34,7 @@
   import { SvelteMap } from "svelte/reactivity";
   import { motion, resolveDuration } from "@carbon/motion";
   import ChevronDown from "carbon-icons-svelte/lib/ChevronDown.svelte";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
   import { animateHeight } from "../internal/animate-height.js";
   import type { CarbonSelectContext, SelectValue } from "./select-context.js";

@@ -337,7 +337,7 @@ test("InlineLoading의 렌더링과 생성 CSS는 인라인 끝 여백 me-03을 
   assert.doesNotMatch(css, /\.mie-03\b/);
 });
 
-test("Table의 compact, xs, md 펼침 셀은 논리 방향 패딩을 사용한다", async () => {
+test("Table의 compact, xs, md 펼침 셀은 Carbon v11의 고정 왼쪽 여백을 사용한다", async () => {
   for (const size of ["compact", "xs", "md"]) {
     const html = await renderComponent("data-table/Table", {
       size,
@@ -347,8 +347,8 @@ test("Table의 compact, xs, md 펼침 셀은 논리 방향 패딩을 사용한�
     const cell = "[&_td[data-table-expand-cell]]:";
     assertClasses(
       table,
-      [`${cell}ps-03`, `${cell}pe-0`],
       [`${cell}pl-03`, `${cell}pr-0`],
+      [`${cell}ps-03`, `${cell}pe-0`],
     );
   }
 });
@@ -883,28 +883,30 @@ test("Toggle은 aria-label을 switch에 연결하고 라벨 snippet이 있으면
   assert.doesNotMatch(withSnippet, /\saria-label="Toggle"/);
 });
 
-test("RadioTile의 v12 미선택 아이콘은 표시되고 접근성 트리에서는 제외된다", async () => {
-  for (const enabled of [false, true]) {
-    const html = await renderComponent("tile/RadioTile", {
-      value: "basic",
-      checked: false,
-      featureFlags: { "enable-v12-tile-radio-icons": enabled },
-    });
-    const { attrs } = element(
-      html,
-      ({ tag }) => tag === "input",
-      "라디오 입력",
-    );
-    assert.equal(attrs.type, "radio");
-    assert.equal(attrs.checked, undefined);
-    const icon = byClass(html, "cf-tile-checkmark");
-    assert.equal(icon.attrs["aria-hidden"], "true");
-    assertClasses(
-      icon,
-      [enabled ? "opacity-100" : "opacity-0"],
-      [enabled ? "opacity-0" : "opacity-100"],
-    );
-  }
+test("RadioTile의 미선택 아이콘 표시는 스타일 설정을 따르고 접근성 트리에서는 제외된다", async () => {
+  for (const enabled of [false, true])
+    for (const visible of [false, true]) {
+      const html = await renderComponent("tile/RadioTile", {
+        value: "basic",
+        checked: false,
+        featureFlags: { "enable-v12-tile-radio-icons": enabled },
+        styleFlags: { "enable-v12-tile-radio-icons": visible },
+      });
+      const { attrs } = element(
+        html,
+        ({ tag }) => tag === "input",
+        "라디오 입력",
+      );
+      assert.equal(attrs.type, "radio");
+      assert.equal(attrs.checked, undefined);
+      const icon = byClass(html, "cf-tile-checkmark");
+      assert.equal(icon.attrs["aria-hidden"], "true");
+      assertClasses(
+        icon,
+        [visible ? "opacity-100" : "opacity-0"],
+        [visible ? "opacity-0" : "opacity-100"],
+      );
+    }
 });
 
 test("DataTable은 레이어에 맞는 셀 테두리를 사용하고 접힌 확장 행을 숨긴다", async () => {
@@ -934,7 +936,8 @@ test("DataTable은 레이어에 맞는 셀 테두리를 사용하고 접힌 확�
       "확장 행",
     );
     assert.ok("data-child-row" in attrs);
-    assert.equal("hidden" in attrs, row === "closed");
+    assert.equal("inert" in attrs, row === "closed");
+    assert.equal(attrs["aria-hidden"], row === "closed" ? "true" : undefined);
   }
   const bodyCells = tags.filter(
     ({ tag, attrs }) => tag === "td" && "data-cell-index" in attrs,
@@ -942,16 +945,21 @@ test("DataTable은 레이어에 맞는 셀 테두리를 사용하고 접힌 확�
   assert.equal(bodyCells.length, 2);
   const detailCell = element(
     html,
-    ({ tag, attrs }) => tag === "td" && "colspan" in attrs,
+    ({ tag, attrs }) =>
+      tag === "td" && "colspan" in attrs && !attrs.class?.includes("border-0"),
     "펼친 행의 내용 셀",
   );
-  for (const cell of [...bodyCells, detailCell]) {
+  for (const cell of bodyCells)
     assertClasses(
       cell,
-      ["border-be-border-subtle"],
+      ["border-be-data-table-border"],
       ["border-be-border-subtle-01"],
     );
-  }
+  assertClasses(
+    detailCell,
+    ["border-be-border-subtle"],
+    ["border-be-data-table-border"],
+  );
   assert.match(html, /<span>주문 상세<\/span>/);
 });
 

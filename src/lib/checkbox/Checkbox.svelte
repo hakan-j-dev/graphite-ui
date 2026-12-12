@@ -2,7 +2,7 @@
   import { getContext, untrack, type Snippet } from "svelte";
   import ChoiceDecorator from "../internal/ChoiceDecorator.svelte";
   import type { HTMLAttributes, HTMLInputAttributes } from "svelte/elements";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
   import { animateHeight } from "../internal/animate-height.js";
   import { formReset } from "../internal/form-reset.js";
@@ -243,7 +243,7 @@
 <div
   {...rest}
   class={[
-    "cf-checkbox relative min-inline-0",
+    "cf-checkbox relative min-inline-0 flex items-start",
     !noMargin &&
       (context?.orientation === "horizontal"
         ? "me-05 last:me-0"

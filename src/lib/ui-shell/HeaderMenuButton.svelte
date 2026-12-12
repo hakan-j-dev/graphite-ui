@@ -1,7 +1,8 @@
 <script lang="ts">
   import type { Component } from "svelte";
   import type { HTMLButtonAttributes } from "svelte/elements";
-  import Menu from "carbon-icons-svelte/lib/Menu.svelte";
+  import HeaderIconTooltip from "./HeaderIconTooltip.svelte";
+  import Menu from "../icons/Menu.svelte";
   import Close from "carbon-icons-svelte/lib/Close.svelte";
 
   let {
@@ -29,7 +30,6 @@
   {...rest}
   bind:this={ref}
   type="button"
-  title={label}
   aria-label={label}
   aria-expanded={rest["aria-expanded"] ?? isActive}
   data-active={(highlightActive && isActive) || undefined}
@@ -43,3 +43,4 @@
 >
   <Icon size={20} aria-hidden={highlightActive || undefined} />
 </button>
+<HeaderIconTooltip anchor={ref} {label} align="start" />

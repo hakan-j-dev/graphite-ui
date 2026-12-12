@@ -1,13 +1,14 @@
 <script lang="ts" module>
-  export const translationIds = {
+  const ids = {
     columnSortAscending: "columnSortAscending",
     columnSortDescending: "columnSortDescending",
   } as const;
-  export type TableHeaderTranslationId =
-    (typeof translationIds)[keyof typeof translationIds];
+  export type TableHeaderTranslationId = (typeof ids)[keyof typeof ids];
+  export { ids as translationIds };
 </script>
 
 <script lang="ts">
+  export const translationIds = ids;
   import type { Snippet } from "svelte";
   import { motion, resolveDuration } from "@carbon/motion";
   import type { HTMLThAttributes } from "svelte/elements";
@@ -26,6 +27,7 @@
     translateWithId,
     id = generatedId,
     children,
+    actions,
     decorator,
     slug,
     class: className,
@@ -39,6 +41,7 @@
     active?: boolean;
     translateWithId?: (id: TableHeaderTranslationId) => string;
     children?: Snippet;
+    actions?: Snippet;
     decorator?: Snippet;
     slug?: Snippet;
   } = $props();
@@ -78,8 +81,29 @@
       "has-[.cf-table-ai-decorator>.cf-ai-label]:[background:var(--cds-data-table-ai-background)]",
     className,
   ]}
-  onclick={sortable ? undefined : onclick}
+  onclick={sortable
+    ? undefined
+    : (event) => {
+        if (
+          event.target instanceof Element &&
+          event.target.closest("[data-table-header-actions]")
+        )
+          return;
+        onclick?.(event);
+      }}
 >
+  {#if actions}
+    <div class="flex items-stretch block-full">
+      <div class="relative flex flex-1 items-center">{@render heading()}</div>
+      <div class="flex items-center" data-table-header-actions>
+        {@render actions()}
+      </div>
+    </div>
+  {:else}
+    {@render heading()}
+  {/if}
+</th>
+{#snippet heading()}
   {#if sortable}<button
       type="button"
       {onclick}
@@ -101,7 +125,7 @@
       {#if active && sortDirection !== "none"}<ArrowUp
           size={20}
           class={[
-            "inline-icon-02 min-inline-05 [transition:transform_var(--cds-data-table-sort-duration)_var(--cds-data-table-sort-easing)] motion-reduce:transition-none",
+            "inline-icon-02 min-inline-05 [transition:rotate_var(--cds-data-table-sort-duration)_var(--cds-data-table-sort-easing)] motion-reduce:transition-none",
             candidate ? "ms-auto me-03" : "mx-03",
             sortDirection === "descending" && "rotate-180",
           ]}
@@ -129,4 +153,4 @@
   {:else}<div class="cf-table-header-label [table[data-sortable]_&]:px-05">
       {@render children?.()}
     </div>{/if}
-</th>
+{/snippet}

@@ -27,6 +27,44 @@ export default async function checkMenu(page) {
     page.getByRole("menu", { name: "더보기 기능", exact: true });
   const focus = async (locator) =>
     locator.evaluate((node) => document.activeElement === node);
+  async function bounds(menu) {
+    return menu.evaluate(async (el) => {
+      const doc = el.ownerDocument;
+      await doc.fonts.ready;
+      await Promise.all(
+        doc
+          .getAnimations()
+          .filter((a) => a.effect.getTiming().iterations !== Infinity)
+          .map((a) => a.finished.catch(() => {})),
+      );
+      const { left, right, top, bottom } = el.getBoundingClientRect();
+      return {
+        left,
+        right,
+        top,
+        bottom,
+        visible:
+          el.contains(doc.elementFromPoint(right - 2, top + 4)) &&
+          el.contains(doc.elementFromPoint(left + 2, top + 4)),
+      };
+    });
+  }
+  // 원본의 화면 밖 하위 메뉴를 재현한다. Graphite에서는 양쪽 끝이 모두 보여야 한다.
+  await page.setViewportSize({ width: 390, height: 1200 });
+  await page.goto(
+    "http://127.0.0.1:5178/scripts/component-preview.html?component=original-menu",
+  );
+  await button("고정 원본 메뉴 열기").click();
+  await page
+    .getByRole("menuitem", { name: "원본 하위 메뉴", exact: true })
+    .press("ArrowRight");
+  const reference = await bounds(
+    page.getByRole("menu", { name: "원본 하위 메뉴", exact: true }),
+  );
+  assert(
+    reference.right > 390 && !reference.visible,
+    "고정 원본의 390px 하위 메뉴 잘림 재현",
+  );
   const results = [];
   for (const width of [390, 768, 1280])
     for (const theme of ["white", "g100"]) {
@@ -123,6 +161,11 @@ export default async function checkMenu(page) {
       await page.keyboard.press("ArrowRight");
       const sub = page.getByRole("menu", { name: "하위 메뉴", exact: true });
       await sub.waitFor();
+      const nested = await bounds(sub);
+      assert(
+        nested.left >= 0 && nested.right <= width && nested.visible,
+        "중첩 메뉴의 양쪽 끝이 화면에 보임",
+      );
       assert(
         await focus(
           sub.getByRole("menuitem", { name: "Sub Alpha", exact: true }),
@@ -189,6 +232,18 @@ export default async function checkMenu(page) {
         ),
         "더보기 첫 포커스",
       );
+      const disabledLink = overflow().getByRole("menuitem", {
+        name: "Blocked overflow",
+      });
+      const tabs = page.context().pages().length;
+      await disabledLink.click({ button: "middle", force: true });
+      assert(
+        (await disabledLink.getAttribute("href")) === null &&
+          (await disabledLink.isDisabled()) &&
+          page.context().pages().length === tabs &&
+          (await overflow().isVisible()),
+        "비활성 링크의 보조 클릭은 새 탭을 열거나 메뉴를 닫지 않음",
+      );
       const external = overflow().getByRole("menuitem", {
         name: "External link",
         exact: true,
@@ -214,6 +269,18 @@ export default async function checkMenu(page) {
           !(await overflowState()).overflowOpen,
         "더보기 Escape",
       );
+      await overflowTrigger().click();
+      await overflow()
+        .getByRole("menuitem", { name: "포커스 이동", exact: true })
+        .press("Enter");
+      await overflow().waitFor({ state: "hidden" });
+      await page.evaluate(
+        () =>
+          new Promise((r) =>
+            requestAnimationFrame(() => requestAnimationFrame(r)),
+          ),
+      );
+      assert(await focus(menuTrigger()), "메뉴 항목이 직접 옮긴 포커스 유지");
       await page.getByLabel("마지막 항목 첫 포커스", { exact: true }).check();
       await overflowTrigger().click();
       await overflow().waitFor();
@@ -298,6 +365,37 @@ export default async function checkMenu(page) {
       await item("하위 메뉴").focus();
       await page.keyboard.press("ArrowRight");
       await sub.waitFor();
+      const rtl = await bounds(sub);
+      assert(
+        rtl.left >= 0 && rtl.right <= width && rtl.visible,
+        "RTL 하위 메뉴의 양쪽 끝이 화면에 보임",
+      );
+      if (width === 1280) {
+        await page.setViewportSize({ width: 390, height: 800 });
+        await page.evaluate(
+          () =>
+            new Promise((r) =>
+              requestAnimationFrame(() => requestAnimationFrame(r)),
+            ),
+        );
+        const resized = await bounds(sub);
+        assert(
+          resized.left >= 0 && resized.right <= 390 && resized.visible,
+          "화면 너비 변경 뒤 하위 메뉴 위치",
+        );
+        await page.evaluate(() => globalThis.scrollBy(0, 48));
+        await page.evaluate(
+          () =>
+            new Promise((r) =>
+              requestAnimationFrame(() => requestAnimationFrame(r)),
+            ),
+        );
+        const scrolled = await bounds(sub);
+        assert(
+          scrolled.left >= 0 && scrolled.right <= 390 && scrolled.visible,
+          "스크롤 뒤 하위 메뉴 위치",
+        );
+      }
       await page.keyboard.press("ArrowLeft");
       await page.keyboard.press("Escape");
       await page.waitForFunction(
@@ -311,6 +409,34 @@ export default async function checkMenu(page) {
       );
       results.push({ width, theme });
     }
+  // 바깥 클릭으로 닫는 동작과 외부 속성이 변경되어 닫는 동작을 분리한다.
+  for (const [trigger, label, selection] of [
+    ["작업 메뉴", "실행", "button"],
+    ["Additional actions", "다른 이름으로 저장", "save-as"],
+    ["더보기 기능", "Alpha overflow", "alpha"],
+  ]) {
+    await page.goto(
+      "http://127.0.0.1:5178/scripts/component-preview.html?component=menu",
+    );
+    const control = button(trigger);
+    await control.click();
+    const command = page.getByRole("menuitem", { name: label, exact: true });
+    await command.waitFor();
+    await page.getByLabel("트리거 비활성", { exact: true }).evaluate((n) => {
+      n.checked = true;
+      n.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    assert(await control.isDisabled(), trigger + " 비활성 상태");
+    if (await command.isVisible()) await command.click();
+    const emitted =
+      selection === "alpha"
+        ? (await overflowState()).overflowEvents
+        : (await state()).events;
+    assert(
+      !emitted.includes(selection) && !(await command.isVisible()),
+      trigger + " 비활성 전환 시 열린 메뉴 닫기와 실행 차단",
+    );
+  }
   assert(!errors.length, `브라우저 오류·경고 ${errors.join(" | ")}`);
   return results;
 }

@@ -98,6 +98,29 @@ export default async function checkMultiSelect(page) {
   for (const width of [390, 768, 1280])
     for (const theme of ["white", "g100"]) {
       await load(false, width, theme);
+      for (const mode of ["disabled", "readonly"]) {
+        await field().click();
+        assert((await state()).open, "메뉴 전환 전 열림");
+        const flag = page.locator("#multi-" + mode);
+        await flag.evaluate((n) => {
+          n.checked = true;
+          n.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        const changed = await state();
+        assert(
+          changed.open === (mode === "readonly"),
+          mode + " 전환 직후 열림 상태",
+        );
+        if (await option("alpha").isVisible()) await option("alpha").click();
+        same(await selected(), [], mode + " 전환 뒤 선택 차단");
+        assert(
+          !(await state()).events.some((e) =>
+            ["select", "close"].includes(e.type),
+          ),
+          mode + " 전환 시 선택과 닫기 이벤트 없음",
+        );
+        await load(false, width, theme);
+      }
       let s = await state();
       assert(
         !s.events.some((event) => event.type === "select"),
@@ -327,7 +350,7 @@ export default async function checkMultiSelect(page) {
       await page
         .getByRole("dialog", { name: "기본 포털 문맥", exact: true })
         .getByRole("button", { name: "Close the modal", exact: true })
-        .click();
+        .press("Enter");
       await page.locator("#menu-multi-modal").waitFor({ state: "detached" });
       await button("dialog-show");
       const df = page.locator("#multi-dialog");

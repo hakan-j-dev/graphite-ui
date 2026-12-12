@@ -155,10 +155,7 @@ export default async function checkModal(page) {
         group.insertBefore(node, next);
       }
     });
-    const mobile = width < MOBILE_BREAKPOINT_PX;
-    const expectedWidth = mobile
-      ? geometry.footerWidth
-      : geometry.footerWidth / 2;
+    const expectedWidth = geometry.footerWidth / 2;
     assert(
       geometry.kind === "primary" &&
         near(geometry.x, geometry.footerWidth - expectedWidth) &&
@@ -172,16 +169,16 @@ export default async function checkModal(page) {
     const count = secondaryCount + 1;
     const detail = `행동 ${count}개의 배치 (${width}px) ${JSON.stringify(rows)}`;
     assert(rows.length === count, detail);
-    if (width >= MOBILE_BREAKPOINT_PX) {
+    if (count === 3 || width >= MOBILE_BREAKPOINT_PX) {
       const columnWidth = frame.width / 4;
       assert(
-        frame.height === FOOTER_ROW_PX &&
+        frame.height >= FOOTER_ROW_PX &&
           rows.every(
             (row, index) =>
               near(row.x, frame.x + (4 - count + index) * columnWidth) &&
               near(row.y, frame.y) &&
               near(row.width, columnWidth) &&
-              row.height === FOOTER_ROW_PX,
+              row.height === frame.height,
           ),
         detail,
       );
@@ -192,10 +189,7 @@ export default async function checkModal(page) {
     const actions = rows.slice(1, -1);
     const visualOrder = [main, ...actions, cancel];
     assert(
-      rows.map((row) => row.text).join() ===
-        (count === 3
-          ? "임시 저장,나중에,저장"
-          : "임시 저장,나중에,계속,저장") &&
+      rows.map((row) => row.text).join() === "임시 저장,나중에,계속,저장" &&
         cancel.kind === "ghost" &&
         main.kind === "primary" &&
         actions.every((row) => row.kind === "secondary") &&
@@ -231,7 +225,7 @@ export default async function checkModal(page) {
     assert(matches, `모바일 행동의 색상 토큰 ${JSON.stringify(expected)}`);
   }
   async function checkMobileFooterStates() {
-    const [cancel, action] = await secondary.all();
+    const [cancel, , action] = await secondary.all();
     assert(await active(primary), "모바일 스택의 주 행동 초기 포커스");
     await page.keyboard.press("Shift+Tab");
     assert(await active(action), "모바일 스택의 역방향 Tab은 DOM 순서를 따름");
@@ -311,6 +305,99 @@ export default async function checkModal(page) {
       "모바일의 아이콘 없는 긴 한글 행동은 여백이 대칭이고 행 전체가 늘어남",
     );
   }
+  // 고정 원본은 키 핸들러의 click과 브라우저의 암묵적 제출을 모두 호출한다.
+  // 실제 form 제출, submitter, 버튼 클릭과 컴포넌트 이벤트를 구분한다.
+  async function checkLinkedForm(original) {
+    const id = original ? "original" : "source";
+    const field = page.locator("#" + id + "-modal-name");
+    const primary = page.locator('button[form="' + id + '-modal-form"]');
+    const read = original
+      ? async () =>
+          JSON.parse(
+            await page.getByTestId("original-modal-state").textContent(),
+          )
+      : state;
+    const expected = original ? 2 : 1;
+    await field.evaluate((n) => (n.required = true));
+    await primary.evaluate((button) => {
+      button.dataset.clicks = "0";
+      button.dataset.submissions = "[]";
+      button.addEventListener(
+        "click",
+        () =>
+          (button.dataset.clicks = String(Number(button.dataset.clicks) + 1)),
+      );
+      button.form.addEventListener(
+        "submit",
+        (event) =>
+          (button.dataset.submissions = JSON.stringify([
+            ...JSON.parse(button.dataset.submissions),
+            event.submitter === button,
+          ])),
+      );
+    });
+    const snapshot = async () => ({
+      ...(await read()),
+      ...(await primary.evaluate((n) => ({
+        clicks: Number(n.dataset.clicks),
+        submissions: JSON.parse(n.dataset.submissions),
+      }))),
+    });
+    for (const scenario of [
+      "valid",
+      "invalid",
+      "composition",
+      "229",
+      "button",
+    ]) {
+      const valid = scenario !== "invalid";
+      const count =
+        scenario === "button"
+          ? 1
+          : ["composition", "229"].includes(scenario)
+            ? 0
+            : expected;
+      const first = await snapshot();
+      await field.fill(valid ? "변경한 원본 값" : "");
+      assert(
+        (await field.evaluate((n) => n.validity.valid)) === valid,
+        "필수 입력의 유효성 " + scenario,
+      );
+      if (scenario === "composition")
+        await field.dispatchEvent("keydown", {
+          key: "Enter",
+          isComposing: true,
+        });
+      else if (scenario === "229")
+        await field.dispatchEvent("keydown", { key: "Enter", keyCode: 229 });
+      else if (scenario === "button") await primary.click();
+      else await field.press("Enter");
+      const last = await snapshot();
+      const submits = last.submissions.slice(first.submissions.length);
+      const events = last.events
+        .slice(first.events.length)
+        .filter((e) => e === "submit" || e === "primary");
+      assert(
+        last.clicks - first.clicks === count,
+        id + " 기본 버튼 클릭 " + scenario,
+      );
+      assert(
+        events.join() === Array(count).fill("submit,primary").join(),
+        id + " 제출·버튼 이벤트 " + scenario,
+      );
+      assert(
+        submits.length === (valid ? count : 0) &&
+          last.formSubmits - first.formSubmits === submits.length &&
+          submits.every(Boolean),
+        id + " 실제 폼 제출과 submitter " + scenario,
+      );
+    }
+    await field.evaluate((n) => (n.required = false));
+  }
+  await page.goto(url.replace("component=modal", "component=original-modal"));
+  await setting("고정 원본 폼 연결").check();
+  await button("고정 원본 모달 열기").click();
+  await checkLinkedForm(true);
   const results = [];
   for (const width of [390, 768, 1280])
     for (const theme of ["white", "g100"]) {
@@ -351,9 +438,19 @@ export default async function checkModal(page) {
         "heading snippet",
       );
       assert(await active(primary), "일반 확인의 주 행동 초기 포커스");
+      const closeIcon = await closeButton.locator("svg").boundingBox();
+      assert(
+        closeIcon.width === 16 && closeIcon.height === 16,
+        "웹 닫기 아이콘 16px",
+      );
+      await checkFooterPair(width);
+      await checkSingleFooter(width);
       if (width < MOBILE_BREAKPOINT_PX) {
-        await checkFooterPair(width);
-        await checkSingleFooter(width);
+        const bounds = await surface.boundingBox();
+        assert(
+          near(bounds.y + bounds.height, 1100),
+          "짧은 모바일 모달은 하단 정렬",
+        );
         await checkMobileWrappedLabel();
       }
       assert(
@@ -429,7 +526,7 @@ export default async function checkModal(page) {
       await closeSource();
 
       await openSource();
-      await root.click({ position: { x: 5, y: 1090 } });
+      await root.click({ position: { x: 5, y: 5 } });
       await closed("source-modal");
       assert(
         (await state()).events.includes("close:outside-click:true:true"),
@@ -439,19 +536,18 @@ export default async function checkModal(page) {
       const bounds = await surface.boundingBox();
       await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + 30);
       await page.mouse.down();
-      await page.mouse.move(5, 1090);
+      await page.mouse.move(5, 5);
       await page.mouse.up();
       assert((await state()).open, "안에서 시작한 드래그는 닫지 않음");
       await closeSource();
       await setting("바깥 닫기 차단").check();
       await openSource();
-      await root.click({ position: { x: 5, y: 1090 } });
+      await root.click({ position: { x: 5, y: 5 } });
       assert((await state()).open, "바깥 닫기 차단");
       assert(
-        (await page.evaluate(() => document.activeElement?.tagName)) === "BODY",
-        "고정 원본의 배경 클릭 후 포커스 한계를 보존",
+        await active(primary),
+        "바깥 클릭을 막아도 포커스와 Escape는 모달 안에 유지",
       );
-      await primary.focus();
       await closeSource();
       await setting("바깥 닫기 차단").uncheck();
       await setting("수동형 모달").check();
@@ -469,26 +565,15 @@ export default async function checkModal(page) {
       await openSource();
       const name = surface.getByLabel("원본 이름", { exact: true });
       assert(await active(name), "폼의 첫 입력 초기 포커스");
-      await name.fill("변경한 원본 값");
-      await name.press("Enter");
-      assert(
-        (await state()).formSubmits === 2 &&
-          (await state()).events.filter((event) => event === "submit")
-            .length === 2,
-        "고정 원본의 formId Enter 직접 클릭·implicit submit 중복을 보존",
-      );
-      await name.dispatchEvent("keydown", { key: "Enter", isComposing: true });
-      await name.dispatchEvent("keydown", { key: "Enter", keyCode: 229 });
-      assert(
-        (await state()).events.filter((event) => event === "submit").length ===
-          2,
-        "IME 확정 Enter는 제출하지 않음",
-      );
+      await checkLinkedForm(false);
+      const beforeTextarea = (await state()).events.filter(
+        (e) => e === "submit",
+      ).length;
       await surface.getByLabel("원본 메모", { exact: true }).fill("두 줄");
       await surface.getByLabel("원본 메모", { exact: true }).press("Enter");
       assert(
         (await state()).events.filter((event) => event === "submit").length ===
-          2,
+          beforeTextarea,
         "textarea Enter는 모달 제출하지 않음",
       );
       const dropdown = surface.getByRole("combobox", {
@@ -566,7 +651,7 @@ export default async function checkModal(page) {
       await openSource();
       await checkMultipleFooter(width, 2);
       assert((await primary.locator("svg").count()) === 1, "주 행동 아이콘");
-      if (width < MOBILE_BREAKPOINT_PX) await checkMobileFooterStates();
+
       await button("임시 저장").click();
       assert(
         (await state()).events.at(-1) === "secondary:임시 저장:false" &&
@@ -575,10 +660,15 @@ export default async function checkModal(page) {
       );
       await closeSource();
       if (width < MOBILE_BREAKPOINT_PX) {
+        await setting("보조 행동 수").selectOption("3");
+        await openSource();
+        await checkMultipleFooter(width, 3);
+        await checkMobileFooterStates();
+        await closeSource();
         await setting("위험 모달").check();
         await openSource();
         assert(
-          await active(secondary.last()),
+          await active(secondary.nth(1)),
           "모바일 스택의 위험 모달은 기존 secondary 종류에 초기 포커스",
         );
         await checkButtonColors(primary, { color: "button-danger-secondary" });
@@ -595,10 +685,6 @@ export default async function checkModal(page) {
         await closeSource();
         await setting("주 행동 비활성").uncheck();
         await setting("위험 모달").uncheck();
-        await setting("보조 행동 수").selectOption("3");
-        await openSource();
-        await checkMultipleFooter(width, 3);
-        await closeSource();
       }
       await setting("보조 행동 수").selectOption("1");
       await setting("주 행동 아이콘").uncheck();
@@ -682,6 +768,14 @@ export default async function checkModal(page) {
         assert(
           Math.abs(rect.width - width * ratios[key]) < 1,
           `원본 반응형 너비 ${width}/${key}/${rect.width}`,
+        );
+        const maxHeight =
+          width < MOBILE_BREAKPOINT_PX
+            ? 1
+            : { xs: 0.48, sm: 0.72, md: 0.84, lg: 0.96 }[key];
+        assert(
+          near(rect.height, 1100 * maxHeight),
+          `긴 모달의 최대 높이 ${width}/${key}/${rect.height}`,
         );
         assert(
           rect.height <= 1101 &&
@@ -810,6 +904,29 @@ export default async function checkModal(page) {
     reducedMotion: "no-preference",
     forcedColors: "none",
   });
+  // 네이티브 dialog는 브라우저가 제공하는 배경과 cancel 이벤트도 확인한다.
+  for (const width of [390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto(url + "&native");
+    const launcher = button("공용 모달 열기");
+    await setting("바깥 닫기 차단").check();
+    await openSource();
+    const dialog = await surface.boundingBox();
+    assert(
+      await surface.evaluate((node) => node.matches("dialog:modal")),
+      "네이티브 모달 표시",
+    );
+    if (width === 390)
+      assert(near(dialog.y + dialog.height, 850), "네이티브 모바일 하단 정렬");
+    await page.mouse.click(5, 5);
+    assert(await active(primary), "네이티브 배경 클릭 뒤 포커스");
+    await closeSource();
+    assert(await active(launcher), "네이티브 모달을 닫으면 실행 버튼으로 복귀");
+    await setting("바깥 닫기 차단").uncheck();
+    await openSource();
+    await page.mouse.click(5, 5);
+    await closed("source-modal");
+  }
   const boundaries = [];
   for (const width of [671, 672, 1055, 1056, 1311, 1312]) {
     await page.setViewportSize({ width, height: 1000 });

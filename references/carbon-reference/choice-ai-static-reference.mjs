@@ -114,7 +114,7 @@ if (
           gitHead: "44f90d8d6b24889af06cee1422ceb37f58e40bed",
           stylesVersion: "1.118.0",
           browser: "Chromium",
-          fontContext: "CareFlow sans/body-01",
+          fontContext: "Graphite UI sans/body-01 (Arial, sans-serif)",
           cases,
         },
         null,

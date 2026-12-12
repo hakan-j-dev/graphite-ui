@@ -22,4 +22,4 @@ export type CarbonStructuredListWrapperContext<Value extends string = string> =
 
 export const structuredListContext = "carbon:StructuredListWrapper";
 export const structuredListBase =
-  "cf-structured-list m-0 table inline-full border-collapse border-spacing-0 overflow-x-auto border-0 bg-transparent p-0 align-baseline";
+  "cf-structured-list m-0 table inline-full min-inline-(--cds-structured-list-min-inline-size) border-collapse border-spacing-0 border-0 bg-transparent p-0 align-baseline";

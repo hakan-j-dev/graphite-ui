@@ -89,49 +89,28 @@ export default async function checkBreadcrumb(page) {
         "사용자 링크 포커스",
       );
       await page.keyboard.press("Tab");
+      const currentText = currentItem.locator('[aria-current="page"]');
       assert(
-        await currentItem
-          .getByRole("link")
-          .evaluate((node) => node === document.activeElement),
-        "원본의 현재 페이지 링크 Tab 이동",
-      );
-      assert(
-        (await currentItem.getByRole("link").getAttribute("aria-current")) ===
-          "page",
-        "현재 페이지 속성",
+        (await currentItem.getByRole("link").count()) === 0 &&
+          (await currentText.isVisible()) &&
+          (await currentItem.evaluate(
+            (node) => !node.contains(document.activeElement),
+          )),
+        "현재 페이지에 href를 전달해도 링크와 Tab 대상에서 제외",
       );
       const textColor = await page
         .locator("main")
         .evaluate((node) => getComputedStyle(node).color);
-      await page.waitForFunction(
-        (expected) =>
-          getComputedStyle(
-            document.querySelector('[data-testid="breadcrumb-current-item"] a'),
-          ).color === expected,
-        textColor,
-        { timeout: 1000 },
-      );
+      assert((await color(currentText)) === textColor, "현재 페이지 기본색");
+      await currentText.hover();
       assert(
-        (await color(currentItem.getByRole("link"))) === textColor,
-        "현재 페이지 기본색",
-      );
-      await currentItem.getByRole("link").hover();
-      assert(
-        (await color(currentItem.getByRole("link"))) === textColor,
-        "현재 페이지 hover 색 유지",
-      );
-      assert(
-        (await currentItem
-          .getByRole("link")
-          .evaluate((node) => getComputedStyle(node).textDecorationLine)) ===
-          "none",
-        "현재 페이지 hover 밑줄 없음",
-      );
-      assert(
-        (await currentItem
-          .getByRole("link")
-          .evaluate((node) => getComputedStyle(node).cursor)) === "auto",
-        "현재 위치 기본 커서",
+        (await color(currentText)) === textColor &&
+          (await currentText.evaluate(
+            (node) =>
+              getComputedStyle(node).textDecorationLine === "none" &&
+              getComputedStyle(node).cursor === "auto",
+          )),
+        "현재 페이지 hover 색·커서·밑줄 유지",
       );
       const childCurrent = page
         .getByTestId("breadcrumb-child-current")

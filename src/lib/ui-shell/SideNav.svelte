@@ -288,7 +288,7 @@
     "cf-carbon-side-nav box-border inset-y-0 inset-bs-size-lg will-change-[inline-size]",
     resizeEnabled
       ? "max-inline-screen [transition:none]"
-      : "max-inline-(--ui-shell-side-nav-width,16rem) [transition:inline-size_var(--side-nav-duration)_var(--side-nav-easing),transform_var(--side-nav-duration)_var(--side-nav-easing)]",
+      : "max-inline-(--ui-shell-side-nav-width,16rem) [transition:inline-size_var(--side-nav-duration)_var(--side-nav-easing),translate_var(--side-nav-duration)_var(--side-nav-easing)] motion-reduce:transition-none",
     resizeEnabled && expanded ? "overflow-visible" : "overflow-hidden",
     border && "border-e border-e-border-subtle",
     resizeEnabled

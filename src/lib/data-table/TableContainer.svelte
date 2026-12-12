@@ -38,7 +38,10 @@
 
 {#snippet heading()}
   {#if title}<h4 id={`${id}-title`} class="type-heading-03">{title}</h4>{/if}
-  {#if description}<p id={`${id}-description`} class="type-body-compact-01">
+  {#if description}<p
+      id={`${id}-description`}
+      class="type-body-compact-01 text-text-secondary md:max-inline-[50ch] lg:max-inline-[80ch]"
+    >
       {description}
     </p>{/if}
 {/snippet}

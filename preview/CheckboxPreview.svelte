@@ -100,21 +100,6 @@
       >체크박스 참조 포커스</button
     >
   </div>
-  <output data-testid="checkbox-state" class="type-code-01 break-all"
-    >{JSON.stringify({
-      checked,
-      indeterminate,
-      groupSelected,
-      standalone,
-      externalChecked,
-      events,
-      checks,
-      childChecks,
-      groupChanges,
-      submission,
-      refTag: inputRef?.tagName ?? null,
-    })}</output
-  >
   <section aria-label="독립 Checkbox 검증" class="flex flex-col gap-05">
     <h2 class="type-heading-02">독립 Checkbox</h2>
     <div data-form-spacing="compact" class="flex flex-wrap">
@@ -400,6 +385,22 @@
       onclick={() => (events = [...events, "skeleton-click"])}
     />
   </section>
+  <!-- 상태 로그는 blur 때 높이가 변한다. 조작 중인 체크박스가 밀리지 않도록 뒤에 둔다. -->
+  <output data-testid="checkbox-state" class="type-code-01 break-all"
+    >{JSON.stringify({
+      checked,
+      indeterminate,
+      groupSelected,
+      standalone,
+      externalChecked,
+      events,
+      checks,
+      childChecks,
+      groupChanges,
+      submission,
+      refTag: inputRef?.tagName ?? null,
+    })}</output
+  >
 </div>
 {#snippet customLabel()}<strong data-testid="checkbox-custom-label"
     >사용자 체크박스 라벨</strong

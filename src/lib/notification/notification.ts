@@ -6,11 +6,11 @@ import type {
   SVGAttributes,
 } from "svelte/elements";
 import type { CarbonIconProps } from "carbon-icons-svelte";
-import CheckmarkFilled from "carbon-icons-svelte/lib/CheckmarkFilled.svelte";
-import ErrorFilled from "carbon-icons-svelte/lib/ErrorFilled.svelte";
+import CheckmarkFilled from "../icons/CheckmarkFilled.svelte";
+import ErrorFilled from "../icons/ErrorFilled.svelte";
 import InformationFilled from "carbon-icons-svelte/lib/InformationFilled.svelte";
 import InformationSquareFilled from "carbon-icons-svelte/lib/InformationSquareFilled.svelte";
-import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+import WarningFilled from "../icons/WarningFilled.svelte";
 import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
 
 export type NotificationKind =

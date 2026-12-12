@@ -74,9 +74,9 @@
         context.closeModal();
       }}
       ><Close
-        size={20}
+        size={16}
         class={[
-          "cf-modal__close-icon inline-icon-02 block-icon-02",
+          "cf-modal__close-icon inline-icon-01 block-icon-01",
           context.closeDisabled ? "fill-icon-disabled" : "fill-icon-primary",
           closeIconClass,
         ]}

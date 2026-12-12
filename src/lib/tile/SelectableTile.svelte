@@ -2,7 +2,7 @@
   import { getContext, untrack, type Snippet } from "svelte";
   import { readable } from "svelte/store";
   import type { HTMLAttributes, HTMLInputAttributes } from "svelte/elements";
-  import CheckmarkFilled from "carbon-icons-svelte/lib/CheckmarkFilled.svelte";
+  import CheckmarkFilled from "../icons/CheckmarkFilled.svelte";
   import Checkbox from "carbon-icons-svelte/lib/Checkbox.svelte";
   import CheckboxCheckedFilled from "carbon-icons-svelte/lib/CheckboxCheckedFilled.svelte";
   import TileDecorator from "./TileDecorator.svelte";

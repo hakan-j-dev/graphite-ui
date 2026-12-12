@@ -28,6 +28,7 @@ export default async function checkForm(page) {
         position: css.position,
         top: css.top,
         left: css.left,
+        right: css.right,
         height: css.height,
       };
     });
@@ -83,7 +84,7 @@ export default async function checkForm(page) {
       assert(
         item.display === "flex" &&
           item.direction === "column" &&
-          item.align === "flex-start" &&
+          ["flex-start", "flow-start"].includes(item.align) &&
           item.flex === "1 1 auto",
         "FormItem 원본 배치",
       );
@@ -287,8 +288,8 @@ export default async function checkForm(page) {
   }
   await page.getByLabel("방향", { exact: true }).selectOption("rtl");
   assert(
-    (await style(page.getByTestId("fluid-label"))).left === "16px",
-    "Svelte Fluid label의 physical left 유지",
+    (await style(page.getByTestId("fluid-label"))).right === "16px",
+    "RTL의 Fluid 레이블은 오른쪽에서 16px",
   );
   await page.emulateMedia({ reducedMotion: "reduce", forcedColors: "active" });
   await page.locator("#form-name").focus();

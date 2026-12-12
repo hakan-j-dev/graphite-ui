@@ -29,6 +29,38 @@ export default async function checkNotification(page) {
         toast = page.getByTestId("toast-notification"),
         action = page.getByTestId("notification-action");
       await inline.waitFor();
+      for (const notice of [inline, toast]) {
+        await notice.evaluate((n) =>
+          Promise.all(n.getAnimations().map((a) => a.finished)),
+        );
+        const fits = await notice.evaluate((n) => {
+          const title = n.querySelector("strong,h3");
+          const text = document.createTextNode("긴 제목 " + "A".repeat(75));
+          title.append(text);
+          try {
+            const box = n.getBoundingClientRect();
+            const range = document.createRange();
+            range.selectNodeContents(title);
+            return (
+              [...range.getClientRects()].every(
+                (r) =>
+                  r.left >= box.left &&
+                  r.right <= box.right &&
+                  r.bottom <= box.bottom,
+              ) && n.scrollWidth <= n.clientWidth
+            );
+          } finally {
+            text.remove();
+          }
+        });
+        assert(
+          fits,
+          "긴 식별자를 포함한 알림 제목 줄바꿈 " +
+            width +
+            " " +
+            (await notice.getAttribute("data-testid")),
+        );
+      }
       assert(
         (await inline.getAttribute("role")) === "alert" &&
           (await toast.getAttribute("role")) === "alert",
@@ -243,6 +275,23 @@ export default async function checkNotification(page) {
       await button("이벤트 비우기").focus();
       await page.clock.runFor(1000);
       assert(!(await state()).timerOpen, "포커스 이탈 재개");
+      await button("타이머 시작").click();
+      await page.clock.runFor(1);
+      await timer.waitFor();
+      await timer.hover();
+      await page.getByTestId("timer-action").focus();
+      await page.clock.runFor(1200);
+      assert((await state()).timerOpen, "호버와 포커스 동시 일시 정지");
+      await button("이벤트 비우기").focus();
+      assert(
+        await timer.evaluate((n) => n.matches(":hover")),
+        "포인터가 알림 안에 유지됨",
+      );
+      await page.clock.runFor(1500);
+      assert((await state()).timerOpen, "포커스 이탈 후 호버 중 알림 유지");
+      await page.mouse.move(0, 0);
+      await page.clock.runFor(1100);
+      assert(!(await state()).timerOpen, "포인터와 포커스가 모두 나간 뒤 재개");
       await page
         .getByLabel("큐 위치", { exact: true })
         .selectOption("bottom-right");

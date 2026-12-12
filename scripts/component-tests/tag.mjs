@@ -83,6 +83,21 @@ export default async function checkTag(page) {
             .getAttribute("aria-disabled")) === "true",
         "비활성 링크",
       );
+      const disabledLink = page.getByTestId("disabled-link");
+      const bubbled = await disabledLink.evaluate((n) => {
+        let reached = false;
+        const listener = () => {
+          reached = true;
+        };
+        n.ownerDocument.addEventListener("click", listener);
+        n.click();
+        n.ownerDocument.removeEventListener("click", listener);
+        return reached;
+      });
+      assert(
+        !bubbled && !(await events()).some((e) => e.type === "disabled-link"),
+        "비활성 링크의 클릭과 전파 차단",
+      );
       assert(await page.getByTestId("slot-icon").isVisible(), "아이콘 snippet");
       const filter = page.getByTestId("filter-tag"),
         close = filter.getByRole("button");

@@ -19,6 +19,8 @@
     verticalAlignOffsetLeft = 0,
     verticalAlignOffsetRight = 0,
     intrinsicAlign = "center",
+    onmouseenter,
+    onmouseleave,
     children: content,
   }: {
     anchor?: HTMLElement | null;
@@ -34,6 +36,8 @@
     verticalAlignOffsetLeft?: number;
     verticalAlignOffsetRight?: number;
     intrinsicAlign?: FloatingAlignment;
+    onmouseenter?: () => void;
+    onmouseleave?: () => void;
     children?: Snippet;
   } = $props();
 </script>
@@ -58,13 +62,18 @@
     {@const vertical =
       actualDirection === "top" || actualDirection === "bottom"}
     <div
+      role="presentation"
+      {onmouseenter}
+      {onmouseleave}
       data-direction={actualDirection}
       data-tooltip-type={tooltipType}
       class={[
         "cf-tooltip-portal flex",
         tooltipType === "definition"
           ? "pointer-events-auto filter-(--cds-tooltip-definition-portal-shadow)"
-          : "pointer-events-none",
+          : onmouseenter
+            ? "pointer-events-auto"
+            : "pointer-events-none",
         actualDirection === "top"
           ? "flex-col-reverse"
           : actualDirection === "bottom"

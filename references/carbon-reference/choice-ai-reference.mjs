@@ -213,7 +213,7 @@ if (
     );
     await mkdir(assets, { recursive: true });
     const css = sass.compileString(
-      `@use "@carbon/styles/scss/themes"; @use "@carbon/styles/scss/theme" with ($theme: themes.$white); @use "@carbon/styles"; :root { @include theme.theme(); } :root[data-theme="g100"] { @include theme.theme(themes.$g100); } body { margin: 0; padding: 32px; } #root { width: 280px; font-family: var(--font-family-sans); font-size: 14px; line-height: 1.42857; }`,
+      `@use "@carbon/styles/scss/themes"; @use "@carbon/styles/scss/theme" with ($theme: themes.$white); @use "@carbon/styles"; :root { @include theme.theme(); } :root[data-theme="g100"] { @include theme.theme(themes.$g100); } body { margin: 0; padding: 32px; } #root { width: 280px; font-family: var(--font-family-sans, Arial, sans-serif); font-size: 14px; line-height: 1.42857; }`,
       {
         loadPaths: [fileURLToPath(new URL("./node_modules", import.meta.url))],
       },
@@ -232,7 +232,10 @@ if (
     });
     await writeFile(
       new URL("reference.css", assets),
-      '@import "/static/fonts/fonts.css";\n' + css,
+      css.replaceAll(
+        "~@ibm/plex/",
+        "/references/carbon-reference/node_modules/@ibm/plex/",
+      ),
     );
     const cacheKey = createHash("sha256")
       .update(await readFile(new URL("reference.js", assets)))

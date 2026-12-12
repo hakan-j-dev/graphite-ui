@@ -56,6 +56,12 @@
   const isIndented = $derived(isSelectable || isRadio);
   const hasSubmenu = $derived(labelText !== undefined && Boolean(children));
   let submenuOpen = $state(false);
+  // 포털 좌표의 좌우는 물리 방향이다. 원본 MenuItem은 글의 끝 방향으로 먼저 펼친다.
+  const submenuDirection = $derived(
+    submenuOpen && ref && getComputedStyle(ref).direction === "rtl"
+      ? "left"
+      : "right",
+  );
   let timer: ReturnType<typeof setTimeout> | undefined;
   const motionStyle = `--menu-item-duration:${resolveDuration("fast-01")};--menu-item-easing:${motion("standard", "productive")}`;
   $effect(() => {
@@ -194,7 +200,7 @@
     {#if hasSubmenu}<div
         class="flex shrink-0 [&_svg]:inline-05 [&_svg]:block-05"
       >
-        <CaretRight />
+        <CaretRight class="rtl:-scale-x-100" />
       </div>{:else if shortcutText || shortcutChildren}<div
         class="flex shrink-0"
       >
@@ -203,7 +209,8 @@
   </div>
   {#if hasSubmenu}<Menu
       anchor={ref}
-      direction="right"
+      direction={submenuDirection}
+      maxHeight="100dvh"
       intrinsicWidth
       intrinsicAlign="start"
       bind:open={submenuOpen}

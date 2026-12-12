@@ -3,11 +3,12 @@
 </script>
 
 <script lang="ts">
+  import { isCompositionKey } from "../internal/composition.js";
   import { getContext, onDestroy, tick, untrack } from "svelte";
   import { motion, resolveDuration } from "@carbon/motion";
-  import SearchIcon from "carbon-icons-svelte/lib/Search.svelte";
+  import SearchIcon from "../icons/Search.svelte";
   import Close from "carbon-icons-svelte/lib/Close.svelte";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
   import Loading from "../loading/Loading.svelte";
   import SearchSkeleton from "./SearchSkeleton.svelte";
@@ -95,6 +96,7 @@
   );
   const empty = $derived(value === "" || value == null);
   let previousExpanded = untrack(() => expanded);
+  let expandButton = $state<HTMLButtonElement | null>(null);
   let skipSelectOnFocus = false;
   let searchTimer: ReturnType<typeof setTimeout> | undefined;
   const motionStyle = `--search-duration: ${resolveDuration("fast-02")}; --search-expand-duration: ${resolveDuration("fast-01")}; --search-easing: ${motion("standard", "productive")}`;
@@ -180,7 +182,10 @@
   >
     {#if expandable && !expanded}
       <button
+        bind:this={expandButton}
         type="button"
+        aria-expanded={expanded}
+        aria-controls={fieldId}
         disabled={!!disabled}
         aria-label={labelText.trim() || placeholder || "Open search"}
         class="absolute inset-bs-0 inset-s-0 inline-(--search-height) block-(--search-height) border-0 rounded-00 bg-transparent p-0 cursor-pointer outline-none focus:outline-2 focus:outline-solid focus:outline-focus focus:-outline-offset-2 hover:bg-background-hover active:bg-background-selected disabled:cursor-not-allowed disabled:hover:bg-transparent"
@@ -207,8 +212,9 @@
     <!-- svelte-ignore a11y_autofocus -->
     <input
       bind:this={ref}
-      bind:value
+      {value}
       use:formReset={() => {
+        cancelSearch();
         if (ref) value = ref.value;
       }}
       type="search"
@@ -276,6 +282,7 @@
       }}
       onkeydown={(event) => {
         onkeydown?.(event);
+        if (event.defaultPrevented || isCompositionKey(event)) return;
         if (event.key === "Escape") {
           if (!readonly && !empty) {
             value = "";
@@ -285,6 +292,8 @@
           } else if (expandable && expanded) {
             expanded = false;
             event.preventDefault();
+            // Escape로 접은 경우에만 새로 마운트한 돋보기로 포커스를 돌린다.
+            void tick().then(() => expandButton?.focus());
           }
         } else if (event.key === "Enter") {
           event.preventDefault();

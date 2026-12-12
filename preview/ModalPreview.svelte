@@ -135,6 +135,7 @@
     })}</output
   >
   <Modal
+    nativeSurface={new URLSearchParams(window.location.search).has("native")}
     id="source-modal"
     bind:open
     bind:ref={rootRef}

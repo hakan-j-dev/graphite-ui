@@ -91,7 +91,7 @@
             : "",
       "[&_td[data-table-selection-cell]]:min-inline-08 [&_td[data-table-selection-cell]]:ps-05 [&_td[data-table-selection-cell]]:pe-02 [&_td[data-table-expand-cell]+td[data-table-selection-cell]]:px-(--cds-data-table-selection-adjacent-padding) [&_td[data-table-expand-cell]+td[data-table-selection-cell]+td]:ps-03 [&_td[data-table-expand-cell]]:inline-07",
       ["compact", "xs"].includes(size ?? "medium")
-        ? "[&_td[data-table-selection-cell]]:py-0 [&_td[data-table-expand-cell]]:inline-06 [&_td[data-table-expand-cell]]:py-0 [&_td[data-table-expand-cell]]:ps-03 [&_td[data-table-expand-cell]]:pe-0"
+        ? "[&_td[data-table-selection-cell]]:py-0 [&_td[data-table-expand-cell]]:inline-06 [&_td[data-table-expand-cell]]:py-0 [&_td[data-table-expand-cell]]:pl-03 [&_td[data-table-expand-cell]]:pr-0"
         : ["short", "sm", "md"].includes(size ?? "medium")
           ? "[&_td[data-table-selection-cell]]:py-(--cds-data-table-selection-padding-block)"
           : ["tall", "xl"].includes(size ?? "medium")
@@ -111,7 +111,7 @@
       ["short", "sm"].includes(size ?? "medium") &&
         "[&_td[data-table-expand-cell]]:py-0",
       size === "md" &&
-        "[&_td[data-table-expand-cell]]:inline-08 [&_td[data-table-expand-cell]]:py-02 [&_td[data-table-expand-cell]]:ps-03 [&_td[data-table-expand-cell]]:pe-0",
+        "[&_td[data-table-expand-cell]]:inline-08 [&_td[data-table-expand-cell]]:py-02 [&_td[data-table-expand-cell]]:pl-03 [&_td[data-table-expand-cell]]:pr-0",
       fixedLayout && "table-fixed",
       useStaticWidth ? "inline-auto" : "inline-full",
       zebra && "[&_tbody_tr:nth-child(even)]:bg-layer-accent",

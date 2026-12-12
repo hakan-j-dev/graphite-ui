@@ -1,14 +1,23 @@
 /*
 생성 파일. 직접 수정하지 않는다.
 출처: @carbon/type 11.70.0, @carbon/layout 11.62.0, @carbon/styles 1.118.0, carbon-components-svelte 0.113.1.
-고정·유동 글자 전체와 컴포넌트 SCSS의 글자 규격을 생성한다. 기본 sans 서체는 앱의 --font-sans를 따르고 명시한 컴포넌트 글꼴 계열은 원본을 유지한다. 원본에 없는 굵기는 상속한다.
+고정·유동 글자 전체와 컴포넌트 SCSS의 글자 규격을 생성한다. 기본 sans 서체는 IBM Plex Sans이며 앱의 --font-family-sans로 바꿀 수 있다. 명시한 컴포넌트 글꼴 계열은 원본을 유지한다. 도움말의 굵기와 큰 제목의 행간은 웹 Type sets를 따른다.
 생성: npm --prefix references/carbon-reference run export:tokens
 라이선스: references/carbon-reference/licenses/Apache-2.0.txt
 */
 
+@layer base {
+  :where(body) {
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
 @theme {
-  --font-mono: 'IBM Plex Mono', 'Menlo', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', Courier, monospace;
-  --font-serif: 'IBM Plex Serif', 'Georgia', Times, serif;
+  --font-mono: 'IBM Plex Mono', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', monospace;
+  --font-sans: var(--font-family-sans, 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', sans-serif);
+  --font-serif: 'IBM Plex Serif', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', serif;
 }
 
 :root {
@@ -96,7 +105,7 @@
   --cds-expressive-heading-01-font-size: 0.875rem;
   --cds-expressive-heading-01-font-weight: 600;
   --cds-expressive-heading-01-letter-spacing: 0.16px;
-  --cds-expressive-heading-01-line-height: 1.25;
+  --cds-expressive-heading-01-line-height: 1.42857;
   --cds-expressive-heading-02-font-family: var(--font-sans);
   --cds-expressive-heading-02-font-size: 1rem;
   --cds-expressive-heading-02-font-weight: 600;
@@ -214,12 +223,12 @@
   --cds-heading-06-font-size: 2.625rem;
   --cds-heading-06-font-weight: 300;
   --cds-heading-06-letter-spacing: 0;
-  --cds-heading-06-line-height: 1.199;
+  --cds-heading-06-line-height: 1.1904761904761905;
   --cds-heading-07-font-family: var(--font-sans);
   --cds-heading-07-font-size: 3.375rem;
   --cds-heading-07-font-weight: 300;
   --cds-heading-07-letter-spacing: 0;
-  --cds-heading-07-line-height: 1.199;
+  --cds-heading-07-line-height: 1.1851851851851851;
   --cds-heading-compact-01-font-family: var(--font-sans);
   --cds-heading-compact-01-font-size: 0.875rem;
   --cds-heading-compact-01-font-weight: 600;
@@ -232,10 +241,12 @@
   --cds-heading-compact-02-line-height: 1.375;
   --cds-helper-text-01-font-family: var(--font-sans);
   --cds-helper-text-01-font-size: 0.75rem;
+  --cds-helper-text-01-font-weight: 400;
   --cds-helper-text-01-letter-spacing: 0.32px;
   --cds-helper-text-01-line-height: 1.33333;
   --cds-helper-text-02-font-family: var(--font-sans);
   --cds-helper-text-02-font-size: 0.875rem;
+  --cds-helper-text-02-font-weight: 400;
   --cds-helper-text-02-letter-spacing: 0.16px;
   --cds-helper-text-02-line-height: 1.28572;
   --cds-label-01-font-family: var(--font-sans);
@@ -287,12 +298,12 @@
   --cds-productive-heading-06-font-size: 2.625rem;
   --cds-productive-heading-06-font-weight: 300;
   --cds-productive-heading-06-letter-spacing: 0;
-  --cds-productive-heading-06-line-height: 1.199;
+  --cds-productive-heading-06-line-height: 1.1904761904761905;
   --cds-productive-heading-07-font-family: var(--font-sans);
   --cds-productive-heading-07-font-size: 3.375rem;
   --cds-productive-heading-07-font-weight: 300;
   --cds-productive-heading-07-letter-spacing: 0;
-  --cds-productive-heading-07-line-height: 1.199;
+  --cds-productive-heading-07-line-height: 1.1851851851851851;
   --cds-quotation-01-font-family: var(--font-serif);
   --cds-quotation-01-font-size: calc(1.25rem + 0 * ((100vw - 20rem) / 22));
   --cds-quotation-01-font-weight: 400;
@@ -692,9 +703,11 @@
   --text-heading-compact-02--letter-spacing: var(--cds-heading-compact-02-letter-spacing);
   --text-heading-compact-02--line-height: var(--cds-heading-compact-02-line-height);
   --text-helper-text-01: var(--cds-helper-text-01-font-size);
+  --text-helper-text-01--font-weight: var(--cds-helper-text-01-font-weight);
   --text-helper-text-01--letter-spacing: var(--cds-helper-text-01-letter-spacing);
   --text-helper-text-01--line-height: var(--cds-helper-text-01-line-height);
   --text-helper-text-02: var(--cds-helper-text-02-font-size);
+  --text-helper-text-02--font-weight: var(--cds-helper-text-02-font-weight);
   --text-helper-text-02--letter-spacing: var(--cds-helper-text-02-letter-spacing);
   --text-helper-text-02--line-height: var(--cds-helper-text-02-line-height);
   --text-label-01: var(--cds-label-01-font-size);
@@ -1098,6 +1111,7 @@
 @utility type-helper-text-01 {
   font-family: var(--cds-helper-text-01-font-family);
   font-size: var(--cds-helper-text-01-font-size);
+  font-weight: var(--cds-helper-text-01-font-weight);
   letter-spacing: var(--cds-helper-text-01-letter-spacing);
   line-height: var(--cds-helper-text-01-line-height);
 }
@@ -1105,6 +1119,7 @@
 @utility type-helper-text-02 {
   font-family: var(--cds-helper-text-02-font-family);
   font-size: var(--cds-helper-text-02-font-size);
+  font-weight: var(--cds-helper-text-02-font-weight);
   letter-spacing: var(--cds-helper-text-02-letter-spacing);
   line-height: var(--cds-helper-text-02-line-height);
 }
@@ -1558,6 +1573,11 @@
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.125rem;
+}
+
+@utility type-ui-shell-panel {
+  font-family: var(--font-sans);
+  line-height: 1;
 }
 
 @utility type-ui-shell-text {

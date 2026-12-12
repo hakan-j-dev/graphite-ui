@@ -71,7 +71,10 @@ await esbuild.build({
 });
 await writeFile(
   new URL("reference.css", output),
-  '@import "/static/fonts/fonts.css";\n' + css,
+  css.replaceAll(
+    "~@ibm/plex/",
+    "/references/carbon-reference/node_modules/@ibm/plex/",
+  ),
 );
 const hash = createHash("sha256")
   .update(code)

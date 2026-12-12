@@ -80,7 +80,10 @@ body { @include type.type-style('body-01'); padding:spacing.$spacing-05; backgro
   ).css;
   await writeFile(
     new URL(`style-${mask}.css`, output),
-    '@import "/static/fonts/fonts.css";\n' + css,
+    css.replaceAll(
+      "~@ibm/plex/",
+      "/references/carbon-reference/node_modules/@ibm/plex/",
+    ),
   );
 }
 const code = `

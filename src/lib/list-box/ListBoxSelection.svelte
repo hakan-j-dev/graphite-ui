@@ -3,13 +3,15 @@
     ListBoxSelectionProps,
     ListBoxSelectionTranslationId,
   } from "./list-box.js";
-  export const translationIds = {
+  const ids = {
     clearAll: "clearAll",
     clearSelection: "clearSelection",
   } as const;
+  export { ids as translationIds };
 </script>
 
 <script lang="ts">
+  export const translationIds = ids;
   import { getContext } from "svelte";
   import ListBoxSelectionControl from "./ListBoxSelectionControl.svelte";
   import { motion, resolveDuration } from "@carbon/motion";

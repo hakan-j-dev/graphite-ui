@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Data table · Carbon 비교</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f4f4;
+        color: #161616;
+        font:
+          15px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        word-break: keep-all;
+      }
+      main {
+        max-width: 1600px;
+        margin: auto;
+        padding: clamp(16px, 3vw, 56px);
+      }
+      header {
+        background: #161616;
+        color: white;
+        padding: 13px 3vw;
+        letter-spacing: 0.03em;
+      }
+      h1 {
+        font-weight: 500;
+        font-size: clamp(27px, 3vw, 42px);
+        margin: 0 0 6px;
+      }
+      p {
+        margin: 0;
+        color: #525252;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      article {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+        background: white;
+        min-width: 0;
+      }
+      h2 {
+        font-size: 18px;
+        font-weight: 600;
+        padding: 16px;
+        margin: 0;
+      }
+      figure {
+        margin: 0;
+        padding: 0 16px;
+        min-height: 100px;
+        overflow: auto;
+      }
+      img {
+        display: block;
+        width: 100%;
+        max-width: var(--size);
+        margin: auto;
+      }
+      dl {
+        margin: 16px 0 0;
+      }
+      dl div {
+        padding: 10px 16px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border-top: 1px solid #e0e0e0;
+      }
+      dd {
+        margin: 0;
+        text-align: end;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+      .diff {
+        background: #fff1f1;
+        color: #a2191f;
+      }
+      nav {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: end;
+        margin: 24px 0 16px;
+      }
+      label {
+        display: grid;
+        font-size: 13px;
+        gap: 4px;
+      }
+      select {
+        appearance: auto;
+        background: #fff;
+        padding: 12px 40px 12px 12px;
+        color: #161616;
+        font-size: 15px;
+        border: none;
+        border-bottom: 1px solid #525252;
+      }
+      aside {
+        background: white;
+        border-inline-start: 4px solid #0f62fe;
+        margin: 16px 0;
+        padding: 14px 16px;
+      }
+      small {
+        color: #525252;
+        font-size: 13px;
+      }
+      @media (max-width: 960px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        article {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>Graphite UI &nbsp; / &nbsp; Carbon 비교</header>
+    <main>
+      <h1>데이터 표의 조작 영역</h1>
+      <p>
+        같은 세 행에 검색, 선택, 펼치기와 정렬을 적용했습니다. 측정값은 원래
+        화면의 CSS 픽셀 단위입니다.
+      </p>
+      <nav>
+        <label
+          >화면 너비<select id="width">
+            <option value="390">390px</option>
+            <option value="768">768px</option>
+            <option value="1280">1280px</option>
+          </select></label
+        >
+        <label
+          >표 상태<select id="state">
+            <option value="-areas">조작 영역 표시</option>
+            <option value="">기본</option>
+            <option value="-selected">한 행 선택</option>
+            <option value="-open">한 행 펼침</option>
+          </select></label
+        >
+      </nav>
+      <section aria-live="polite"></section>
+      <aside>
+        분홍색 영역은 버튼과 체크박스 라벨의 경계입니다. 펼침은 칸 왼쪽에서 2px
+        안쪽을, 선택은 라벨 중앙에서 오른쪽으로 12px 떨어진 곳을 클릭했습니다.
+        붉은 줄은 IBM React와 값이 다른 항목입니다.
+      </aside>
+      <small
+        >흰색 테마 · 왼쪽에서 오른쪽으로 읽기 · React와 Graphite는 lg, Svelte는
+        medium입니다. 그림은 창 너비에 맞춰 축소됩니다. 각 구현의 기본 폰트와
+        스타일을 유지했습니다.</small
+      >
+    </main>
+    <script>
+      const data = /* 결과 */ null;
+      const width = document.querySelector("#width"),
+        state = document.querySelector("#state"),
+        area = document.querySelector("section");
+      const names = {
+        react: "IBM React 1.118.0",
+        svelte: "Carbon Svelte 0.113.1",
+        graphite: "Graphite UI 개발본",
+      };
+      function draw() {
+        const rows = data.samples.filter(
+          (row) => row.width === Number(width.value),
+        );
+        const source = rows.find((row) => row.kind === "react");
+        area.style.setProperty("--size", width.value + "px");
+        const metrics = [
+          ["표 높이", (r) => r.tableHeight + "px"],
+          ["행 구분선", (r) => r.separator],
+          ["검색창 아래 선", (r) => r.searchBorder],
+          ["본문 행 높이", (r) => r.row + "px"],
+          ["펼침 버튼", (r) => r.expand.join(" × ") + "px"],
+          ["체크박스 라벨", (r) => r.check.join(" × ") + "px"],
+          [
+            "펼침 칸 가장자리",
+            (r) => (r.expandEdge === "true" ? "펼쳐짐" : "변화 없음"),
+          ],
+          ["체크박스 오른쪽", (r) => (r.checkEdge ? "선택됨" : "변화 없음")],
+          [
+            "작업 막대 / 취소 버튼",
+            (r) => r.batch.height + " / " + r.batch.buttonHeight + "px",
+          ],
+          [
+            "머리글 상단 3px의 클릭 대상",
+            (r) => (r.batch.coversHeader ? "취소 버튼" : "취소 버튼 외부"),
+          ],
+        ];
+        area.replaceChildren(
+          ...rows.map((row) => {
+            const card = document.createElement("article");
+            const heading = document.createElement("h2");
+            heading.textContent = names[row.kind];
+            const frame = document.createElement("figure"),
+              image = new Image();
+            image.src = data.images[width.value + "-" + row.kind + state.value];
+            image.alt =
+              names[row.kind] + " " + state.selectedOptions[0].textContent;
+            frame.append(image);
+            const list = document.createElement("dl");
+            for (const [name, value] of metrics) {
+              const line = document.createElement("div"),
+                label = document.createElement("dt"),
+                result = document.createElement("dd");
+              label.textContent = name;
+              result.textContent = value(row);
+              if (value(row) !== value(source)) line.className = "diff";
+              line.append(label, result);
+              list.append(line);
+            }
+            card.append(heading, frame, list);
+            return card;
+          }),
+        );
+      }
+      width.onchange = state.onchange = draw;
+      if (data) draw();
+    </script>
+  </body>
+</html>

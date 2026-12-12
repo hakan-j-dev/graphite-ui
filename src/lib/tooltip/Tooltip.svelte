@@ -39,7 +39,7 @@
 <script lang="ts">
   import { getContext, setContext, onDestroy, tick, untrack } from "svelte";
   import { writable } from "svelte/store";
-  import Information from "carbon-icons-svelte/lib/Information.svelte";
+  import Information from "../icons/Information.svelte";
   import FloatingPortal from "../portal/FloatingPortal.svelte";
   import { createDelayedSetter } from "./tooltip.js";
   import { observeModalClose } from "../portal/portal.js";

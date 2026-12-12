@@ -8,7 +8,7 @@
 
 고정 Svelte CSS도 대조했다. 현재 Styles의 라벨 `focus-visible` 테두리·호버색·전환과 고정 Svelte CSS에 남은 이전 버튼 포커스·색상·전환을 혼합하지 않는다. 고유 너비·높이·아이콘 및 보조 라벨 위치와 라벨 행간은 원본에서 추출한다. 반복 Skeleton은 기존 원본 모션 함수를 재사용한다.
 
-온라인 Svelte 문서에 추가된 `statusText`는 고정판에 없다. 같은 문서가 설명하는 좁은 영역의 `spaceEqually` 축소도 고정판과 다르다. 현재 구현은 고정 Styles의 단계 최소 너비를 유지한다. 원본에는 화면 전환점이나 자동 세로 전환이 없으므로 좁은 영역의 방향과 스크롤은 사용처가 결정한다.
+온라인 Svelte 문서에 추가된 `statusText`는 고정판에 없다. 같은 문서가 설명하는 좁은 영역의 `spaceEqually` 축소도 고정판과 다르다. 2026-12-13에 [웹 규격](https://www.carbondesignsystem.com/building-blocks/core/components/progress-indicator/specifications)을 확인했다. 가로 단계는 일반형과 균등 배분형 모두 최소 8rem(128px)을 확보한다. 고정 Styles 일반형의 최솟값은 7rem이다. 원본에는 화면 전환점이나 자동 세로 전환이 없으므로 좁은 영역의 방향과 스크롤은 사용처가 결정한다.
 
 `ui/ProgressIndicator.svelte`, `ProgressStep.svelte`, `ProgressIndicatorSkeleton.svelte`는 Svelte 5 props·바인딩·snippet과 네이티브 요소, Tailwind 유틸리티로 구현한다. 기존 Carbon 컴포넌트나 가공 CSS를 실행 의존성으로 가져오지 않는다. 타입·문맥·키보드와 공통 외형은 `progress-indicator-context.ts`에 둔다.
 
@@ -45,7 +45,7 @@
 
 미완료 단계를 포함한 모든 활성 단계에 Tab으로 접근할 수 있다. 가로에서는 화면 방향에 맞춰 좌우, 세로에서는 위아래 방향키가 활성 단계 사이를 순환한다. RTL 가로 배치에서는 왼쪽 화살표로 목록의 다음 단계로 이동한다. Home·End는 첫·마지막 활성 단계로 이동한다. Enter·Space는 클릭과 같은 선택 조건을 따른다. 방향키는 포커스만 옮기며, 모두 비활성인 경우에는 기존 포커스를 유지한다.
 
-기본 가로 단계는 고정 원본의 너비와 최소 너비를 갖고 긴 라벨을 말줄임한다. `spaceEqually`는 남은 너비를 나누며 원본 최소 너비를 유지한다. 세로에서는 이를 적용하지 않고 라벨·보조 문구를 문서 흐름에 배치한다. 라벨이 길어졌다는 이유로 툴팁을 자동 생성하지는 않는다. 필요한 설명과 라벨 콘텐츠는 사용처가 제공한다.
+기본 가로 단계는 웹 규격의 최소 너비를 갖고 긴 라벨을 말줄임한다. `spaceEqually`는 남은 너비를 나누며 같은 최소 너비를 유지한다. 세로에서는 이를 적용하지 않고 라벨·보조 문구를 문서 흐름에 배치한다. 라벨이 길어졌다는 이유로 툴팁을 자동 생성하지는 않는다. 필요한 설명과 라벨 콘텐츠는 사용처가 제공한다.
 
 Styles 원본의 호버는 `any-hover`, 키보드 표시는 버튼의 `focus-visible`에서 라벨에 적용한다. 이 라벨 테두리는 원본이 직접 지정한 실선이며 별도의 `focus-outline` mixin을 적용하지 않는다. 동작 줄이기에서는 라벨 전환과 Skeleton 반복을 중단한다. Skeleton은 원본처럼 비상호작용 요소를 가진 `ul`이며 루트의 네이티브 속성은 호출자가 전달할 수 있다.
 

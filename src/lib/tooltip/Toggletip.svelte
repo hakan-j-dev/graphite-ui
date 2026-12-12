@@ -50,7 +50,7 @@
 
 <script lang="ts">
   import { getContext, untrack } from "svelte";
-  import Information from "carbon-icons-svelte/lib/Information.svelte";
+  import Information from "../icons/Information.svelte";
   import Popover from "../popover/Popover.svelte";
   import FloatingPortal from "../portal/FloatingPortal.svelte";
   import {

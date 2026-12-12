@@ -58,7 +58,7 @@
   const effectiveSize = $derived(size ?? inheritedSize);
   const toolbarSize = writable<ToolbarSize>(untrack(() => effectiveSize)),
     overflowVisible = writable(false),
-    batchActionsActive = writable(false);
+    batchActionsActive = context?.batchActionsActive ?? writable(false);
   $effect(() => {
     toolbarSize.set(effectiveSize);
   });

@@ -1,13 +1,18 @@
 <script lang="ts">
-  import { getContext, tick } from "svelte";
+  import { getContext, onDestroy, tick } from "svelte";
   import { motion, resolveDuration } from "@carbon/motion";
   import EditOff from "carbon-icons-svelte/lib/EditOff.svelte";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
-  import View from "carbon-icons-svelte/lib/View.svelte";
-  import ViewOff from "carbon-icons-svelte/lib/ViewOff.svelte";
+  import View from "../icons/View.svelte";
+  import ViewOff from "../icons/ViewOff.svelte";
   import PortalTooltip from "../tooltip/PortalTooltip.svelte";
-  import { tooltipFade } from "../tooltip/tooltip.js";
+  import {
+    tooltipFade,
+    TOOLTIP_LEAVE_DELAY_MS,
+    createDelayedSetter,
+    dismissTooltipOnEscape,
+  } from "../tooltip/tooltip.js";
   import {
     textInputTooltipBodyClasses,
     textInputTooltipCaretClasses,
@@ -100,10 +105,28 @@
     passwordType === "text" ? hidePasswordLabel : showPasswordLabel,
   );
   let toggleRef = $state<HTMLButtonElement | null>(null);
-  let tooltipOpen = $state(false);
+  const delayTooltip = createDelayedSetter();
+  onDestroy(delayTooltip.cancel);
   let tooltipHovered = $state(false);
   let tooltipFocused = $state(false);
-  const inlineTooltipOpen = $derived(tooltipHovered || tooltipFocused);
+  const inlineTooltipOpen = $derived(
+    !disabled && (tooltipHovered || tooltipFocused),
+  );
+  function enterTooltip() {
+    delayTooltip.cancel();
+    tooltipHovered = true;
+  }
+  function leaveTooltip() {
+    delayTooltip(TOOLTIP_LEAVE_DELAY_MS, () => (tooltipHovered = false));
+  }
+  $effect(() => {
+    if (inlineTooltipOpen)
+      return dismissTooltipOnEscape(() => {
+        delayTooltip.cancel();
+        tooltipHovered = false;
+        tooltipFocused = false;
+      });
+  });
   const wrapperEvents = $derived({
     onclick,
     onmouseover,
@@ -388,7 +411,7 @@
           {...inputAttributes}
           bind:this={ref}
           {type}
-          bind:value
+          {value}
           use:formReset={resetValue}
           oninput={input}
           onchange={change}
@@ -419,20 +442,12 @@
           onclick={() => {
             passwordType = passwordType === "password" ? "text" : "password";
           }}
-          onmouseenter={() => {
-            tooltipOpen = true;
-            tooltipHovered = true;
-          }}
-          onmouseleave={() => {
-            tooltipOpen = false;
-            tooltipHovered = false;
-          }}
+          onmouseenter={enterTooltip}
+          onmouseleave={leaveTooltip}
           onfocus={() => {
-            tooltipOpen = true;
             tooltipFocused = true;
           }}
           onblur={() => {
-            tooltipOpen = false;
             tooltipFocused = false;
           }}
         >
@@ -474,7 +489,9 @@
   <PortalTooltip
     anchor={toggleRef}
     direction={tooltipPosition === "top" ? "top" : "bottom"}
-    open={tooltipOpen}
+    open={inlineTooltipOpen}
+    onmouseenter={enterTooltip}
+    onmouseleave={leaveTooltip}
     text={tooltipLabel}
   />
 {/if}

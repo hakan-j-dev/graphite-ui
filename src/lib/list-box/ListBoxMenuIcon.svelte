@@ -3,10 +3,12 @@
     ListBoxMenuIconProps,
     ListBoxMenuIconTranslationId,
   } from "./list-box.js";
-  export const translationIds = { close: "close", open: "open" } as const;
+  const ids = { close: "close", open: "open" } as const;
+  export { ids as translationIds };
 </script>
 
 <script lang="ts">
+  export const translationIds = ids;
   import { getContext } from "svelte";
   import ListBoxMenuIconSurface from "./ListBoxMenuIconSurface.svelte";
   import {

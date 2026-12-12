@@ -336,8 +336,11 @@ test("Modal 계열의 서버 계약은 고정 Svelte 원본과 같다", async (t
           ["ghost", "danger-tertiary", "secondary", "danger"],
         );
         const [cancel, disabledAction, otherAction, main] = actions;
-        assert.match(html, /col-span-4 mobile:col-start-1 mobile:col-span-4/);
-        assert.match(html, /mobile:grid-flow-row/);
+        assert.match(
+          html,
+          /cf-button-group[^"]* col-span-4 [^"]*mobile:grid-flow-row mobile:grid-cols-1 mobile:auto-rows-auto/,
+        );
+        assert.doesNotMatch(html, /mobile:col-start-|mobile:col-span-/);
         assert.match(html, /mobile:\*:order-2/);
         assert.match(cancel, /order-3/);
         assert.match(cancel, /bg-button-secondary!/);

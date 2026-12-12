@@ -15,7 +15,7 @@
 
 <script lang="ts">
   import { getContext, onDestroy, untrack } from "svelte";
-  import { tabsContext, tabsFocus, type TabsContext } from "./tabs.js";
+  import { tabsContext, type TabsContext } from "./tabs.js";
   const uniqueId = $props.id();
   let {
     id = `tab-panel-${uniqueId}`,
@@ -55,7 +55,7 @@
   {...rest}
   class={[
     "cf-tab-content p-05",
-    tabsFocus,
+    "focus:outline-2 focus:outline-solid focus:outline-focus focus:-outline-offset-2 [@media_screen_and_(prefers-contrast)]:focus:outline-dotted",
     flush && "px-0",
     context.contained && "bg-layer",
     context.vertical && "min-inline-0 md:flex-auto md:overflow-y-auto",

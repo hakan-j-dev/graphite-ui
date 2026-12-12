@@ -58,7 +58,19 @@
       current = event.currentTarget;
     if (!(current instanceof Node)) return;
     if (next instanceof Node && current.contains(next)) return;
-    if (current.contains(document.activeElement)) return;
+    // 두 상태가 겹치면 마지막 일시 정지 사유가 사라질 때만 타이머를 재개한다.
+    if (
+      (pauseOnFocus ?? pauseOnHover) &&
+      current.contains(document.activeElement)
+    )
+      return;
+    if (
+      event.type === "focusout" &&
+      pauseOnHover &&
+      current instanceof Element &&
+      current.matches(":hover")
+    )
+      return;
     dismiss.resume();
   }
   $effect(() => {
@@ -124,7 +136,9 @@
         <div
           class="flex flex-wrap min-inline-0 py-[calc(var(--cds-spacing-05)-1px)]"
         >
-          {#if title || titleChildren}<p class="type-heading-compact-01 me-02">
+          {#if title || titleChildren}<p
+              class="type-heading-compact-01 me-02 wrap-anywhere"
+            >
               <strong
                 >{#if titleChildren}{@render titleChildren()}{:else}{title}{/if}</strong
               >

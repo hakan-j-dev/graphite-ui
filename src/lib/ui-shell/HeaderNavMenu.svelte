@@ -64,11 +64,16 @@
     }
   }
   function toggleFromContainer(event: MouseEvent) {
-    if (!menuRef?.contains(event.target as Node)) event.preventDefault();
+    if (menuRef?.contains(event.target as Node)) {
+      expanded = false;
+      return;
+    }
+    event.preventDefault();
     expanded = !expanded;
   }
   function keyboardFromContainer(event: KeyboardEvent) {
-    if (event.key === "Enter") {
+    // 하위 링크의 Enter는 네이티브 click에서 한 번만 처리한다.
+    if (event.key === "Enter" && event.target === ref) {
       event.stopPropagation();
       expanded = !expanded;
     }
@@ -126,7 +131,7 @@
   class={[
     "cf-header-nav-menu relative in-data-carbon-side-nav:inline-full",
     isCurrentSubmenu &&
-      "after:absolute after:inset-0 after:inline-full after:border-be-(length:--cds-header-nav-current-indicator-size) after:border-be-border-interactive after:content-['']",
+      "after:pointer-events-none after:absolute after:inset-0 after:inline-full after:border-be-(length:--cds-header-nav-current-indicator-size) after:border-be-border-interactive after:content-['']",
   ]}
   onclick={toggleFromContainer}
   onkeydown={keyboardFromContainer}
@@ -142,7 +147,7 @@
     {...linkAttributes}
     class={[
       headerNavItemClasses,
-      "cf-header-nav-menu-title z-1 text-text-secondary data-open:bg-layer in-data-carbon-side-nav:data-open:bg-transparent",
+      "cf-header-nav-menu-title text-text-secondary data-open:z-8002 data-open:bg-layer data-open:text-text-primary data-open:[&>svg]:fill-icon-primary [@media(any-hover:hover)]:hover:[&>svg]:fill-icon-primary active:[&>svg]:fill-icon-primary in-data-carbon-side-nav:data-open:bg-transparent",
       className,
     ]}
     data-open={expanded || undefined}
@@ -171,7 +176,7 @@
     class={[
       "cf-header-nav-submenu list-none p-0 m-0 in-data-carbon-side-nav:py-0 in-data-carbon-side-nav:px-05 in-data-carbon-side-nav:type-heading-compact-01",
       expanded
-        ? "absolute z-8001 flex flex-col bg-layer inline-(--cds-header-nav-menu-width) inset-be-0 inset-s-0 translate-y-full shadow-(--cds-header-nav-menu-shadow) in-data-carbon-side-nav:bg-transparent in-data-carbon-side-nav:shadow-none in-data-carbon-side-nav:inline-full in-data-carbon-side-nav:inset-be-auto in-data-carbon-side-nav:translate-y-0 in-data-carbon-side-nav:border-0 in-data-carbon-side-nav:[outline:2px_solid_transparent] in-data-carbon-side-nav:-outline-offset-2 in-data-carbon-side-nav:min-block-size-sm"
+        ? "absolute z-8001 flex flex-col bg-layer inline-(--cds-header-nav-menu-width) inset-be-0 inset-s-0 transform-[translateY(100%)] [box-shadow:var(--cds-header-nav-menu-shadow)] in-data-carbon-side-nav:bg-transparent in-data-carbon-side-nav:[box-shadow:none] in-data-carbon-side-nav:inline-full in-data-carbon-side-nav:inset-be-auto in-data-carbon-side-nav:transform-none in-data-carbon-side-nav:border-0 in-data-carbon-side-nav:[outline:2px_solid_transparent] in-data-carbon-side-nav:-outline-offset-2 in-data-carbon-side-nav:min-block-size-sm"
         : "hidden",
     ]}
   >

@@ -2,6 +2,10 @@
 
 메뉴는 자주 쓰지 않는 행동이나 현재 대상에 관한 작업을 모아 둔다. 폼 값을 고르는 입력은 Dropdown, 복잡한 입력 묶음은 Popover를 사용한다. 오른쪽 클릭 메뉴는 [ContextMenu](context-menu.md)에 별도로 정리한다. 공통 규격과 검증은 [디자인 시스템](../README.md), 패널과 포커스 판단은 [패턴](../patterns.md)을 따른다.
 
+`Menu`와 `OverflowMenu`는 포털에서 위아래로 열릴 때 화면 양쪽 경계 안으로 메뉴 위치를 조정한다. 좁은 표의 오른쪽 끝에서도 별도 좌표 계산 없이 사용할 수 있다.
+
+비활성 `OverflowMenuItem` 링크는 `href`를 제거해 보조 클릭으로도 이동하지 않는다.
+
 ## 원본과 이식 범위
 
 2026-10-29에 Carbon 공식 [사용 안내](https://www.carbondesignsystem.com/building-blocks/core/components/menu/guidelines), [규격](https://www.carbondesignsystem.com/building-blocks/core/components/menu/specifications), [접근성](https://www.carbondesignsystem.com/building-blocks/core/components/menu/accessibility)을 직접 확인했다. 동작과 공개 계약은 설치된 `carbon-components-svelte` 0.113.1의 Menu·MenuItem·MenuItemGroup·MenuItemRadioGroup·MenuDivider·OverflowMenu·OverflowMenuItem·MenuButton·ComboButton 소스와 타입을 대조했다. 외형은 고정한 `@carbon/styles` 1.118.0의 menu·overflow-menu·menu-button·combo-button SCSS를 따른다.
@@ -56,18 +60,19 @@ Menu의 기본 크기는 `sm`이며 `xs`·`sm`·`md`·`lg`를 제공한다. 각 
 
 - Menu가 열리면 첫 활성 항목에 포커스를 보낸다. 항목이 없으면 메뉴 자체에 둔다. 위·아래 화살표와 Home·End, 첫 글자 검색을 제공하며 비활성 항목은 건너뛴다. 일반 Menu의 양 끝에서는 멈추고 OverflowMenu는 원본처럼 순환한다.
 - Menu에서 Escape를 누르면 메뉴를 닫고 anchor에 포커스를 돌린다. Tab·Shift+Tab은 현재 항목에서 브라우저의 순차 포커스 이동을 허용한 뒤 메뉴를 닫는다. 두 키는 기존 닫기 이벤트의 `escape-key` 값을 유지한다. 하위 메뉴는 Enter·Space·오른쪽 화살표로 열며 왼쪽 화살표는 현재 단계만 닫고 부모 항목에 포커스를 돌린다. 하위 항목 실행은 부모까지 닫는다.
-- OverflowMenu는 활성 상태인 `primaryFocus` 항목을 먼저 선택하고, 없으면 첫 활성 항목에 포커스를 둔다. Escape·Tab으로 닫으면 트리거로 돌아간다. `maxHeight`는 항목 목록의 스크롤 높이를 제한하며 트리거 연결부는 목록 바깥에 표시한다.
+- MenuButton·ComboButton·OverflowMenu는 열린 상태에서 호출자가 트리거를 비활성으로 바꾸면 메뉴도 닫는다. 비활성 상태에서는 이전 메뉴의 작업을 실행할 수 없다.
+- OverflowMenu는 활성 상태인 `primaryFocus` 항목을 먼저 선택하고, 없으면 첫 활성 항목에 포커스를 둔다. Escape·Tab으로 닫으면 트리거로 돌아간다. 키보드로 항목을 선택한 뒤에도 IBM React 1.118.0의 OverflowMenu처럼 트리거로 돌아간다. 고정 Svelte와 달리 표 필터를 적용한 뒤 다음 열로 계속 이동할 수 있다. 선택이나 닫기가 취소되거나 콜백이 다른 곳으로 포커스를 옮기면 그대로 둔다. `maxHeight`는 항목 목록의 스크롤 높이를 제한하며 트리거 연결부는 목록 바깥에 표시한다.
 - 포털 하위 메뉴를 바깥 클릭으로 오인하지 않는다. 바깥 클릭은 새로 선택한 대상의 포커스를 유지한다. 스크롤 메뉴의 항목 이동은 메뉴 내부만 스크롤해 문서가 뛰지 않게 한다.
 - 항목 텍스트는 말줄임과 title을 제공하며 disabled·danger·선택 상태는 역할과 토큰으로 알린다. 방향키의 RTL 동작도 고정 Svelte의 순서 계약을 유지한다.
 
 ## 고정 원본의 좁은 화면 한계
 
-`OriginalMenuPreview`는 설치된 Svelte 원본과 원본 CSS를 직접 불러와 위치를 대조한다. 390px 화면에서 긴 항목 때문에 부모 메뉴가 288px로 넓어지면 양쪽 모두 하위 메뉴를 수용할 공간이 부족할 수 있다. 원본은 더 넓은 쪽으로 방향을 선택하지만 이 경우의 위치를 화면 가장자리로 제한하지 않는다. 실제 원본에서 부모의 오른쪽이 304px, 하위 메뉴의 오른쪽이 512px가 되는 것을 확인했다. 현재 고정 스타일을 적용한 이식본도 같은 조건에서 하위 메뉴의 오른쪽이 464px가 된다. 두 구현의 하위 메뉴 최소 너비 차이도 이 결과에 반영돼 있다.
+`OriginalMenuPreview`는 설치된 Svelte 원본과 원본 CSS를 직접 불러와 위치를 대조한다. 390px 화면에서 긴 항목 때문에 부모 메뉴가 288px로 넓어지면 양쪽 모두 하위 메뉴를 수용할 공간이 부족할 수 있다. 원본은 더 넓은 쪽으로 방향을 선택하지만 이 경우의 위치를 화면 가장자리로 제한하지 않는다. 실제 원본에서 부모의 오른쪽이 304px, 하위 메뉴의 오른쪽이 512px가 되는 것을 확인했다. 수정 전 Graphite에서도 같은 조건에서 하위 메뉴의 오른쪽이 464px에 닿아 74px이 잘렸다. 두 구현의 하위 메뉴 최소 너비 차이도 이 결과에 반영돼 있다.
 
-이는 고정 원본의 위치 계산 한계이며 별도의 화면 전환점이나 위치 보정을 추가하지 않았다. 공개 API의 검증과 이 조건에서의 표시 한계를 구분한다.
+Graphite는 React 1.118.0의 MenuItem처럼 LTR에서 오른쪽, RTL에서 왼쪽을 우선한다. 긴 메뉴는 더 넓은 쪽으로 뒤집는다. 양쪽이 모두 좁으면 화면 경계 안에서 부모와 일부 겹치도록 표시한다. [FloatingPortal](portal.md)이 포털과 앵커의 실제 크기로 위치를 계산하고, 하위 메뉴는 화면 높이를 넘으면 내부에서 스크롤한다. 창 크기를 바꾸면 방향을 다시 판단한다.
 
 ## 검증
 
-`MenuPreview`와 `npm run test:browser -- menu`로 Chromium의 390·768·1280px와 white·g100에서 실제 조작을 확인했다. 일반 메뉴·아이콘 메뉴·더보기·콤보와 서비스 조합, 첫 포커스·순차 이동·문자 검색·Escape·Tab·하위 메뉴, 다중·단일 선택과 재열기, 항목·닫기 이벤트 취소와 ref를 확인했다. 최대 높이 메뉴의 내부 스크롤, 포털과 뒤집기, 트리거·항목 크기, 콤보 처리 중 메뉴 조작, 테마 선택과 재열기의 현재 값, 서비스 수정·삭제 콜백과 포커스 복귀, 내부 링크의 기본 이동 취소와 검증용 SvelteKit 이동 목적지도 검사했다. RTL에서의 조작과 현재 서비스 조합의 문서 가로 넘침을 확인했으며, 좁은 화면 하위 메뉴는 위의 원본 한계를 별도로 기록한다.
+`MenuPreview`와 `npm run test:browser -- menu`로 Chromium의 390·768·1280px와 white·g100에서 실제 조작을 확인했다. 일반 메뉴·아이콘 메뉴·더보기·콤보와 서비스 조합, 첫 포커스·순차 이동·문자 검색·Escape·Tab·하위 메뉴, 다중·단일 선택과 재열기, 항목·닫기 이벤트 취소와 ref를 확인했다. 최대 높이 메뉴의 내부 스크롤, 포털과 뒤집기, 트리거·항목 크기, 콤보 처리 중 메뉴 조작, 테마 선택과 재열기의 현재 값, 서비스 수정·삭제 콜백과 포커스 복귀, 내부 링크의 기본 이동 취소와 검증용 SvelteKit 이동 목적지도 검사했다. RTL에서의 조작과 현재 서비스 조합의 문서 가로 넘침을 확인했으며, 좁은 화면 하위 메뉴가 열려 있는 동안의 위치는 위에서 별도로 설명한다.
 
 `menu-ssr.test.mjs`는 MenuItem 7개와 OverflowMenuItem 8개의 상태에서 네이티브·접근성·링크 속성과 문구를 설치된 원본의 서버 HTML과 대조한다. 스타일 클래스와 Svelte hydration 표식은 비교 대상에서 제외한다. 밝은 화면과 어두운 화면의 실제 메뉴 캡처도 확인했다. 독립 화면의 이동은 검증용 navigation fixture에 기록하며 실제 서버 이동·로그아웃·삭제 요청은 실행하지 않는다. 물리 기기와 화면 낭독기 검증은 포함하지 않는다. 전체 저장소 검사는 통합 작업에서 별도로 실행한다.

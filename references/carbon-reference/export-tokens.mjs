@@ -80,6 +80,66 @@ const defaultOutput = new URL("./carbon-tokens.json", import.meta.url);
 const stylesOutput = new URL("../../src/styles/", import.meta.url);
 const themeNames = ["white", "g10", "g90", "g100"];
 
+// 고정 행간과 명시적 글꼴은 JS 표와 SCSS가 다를 수 있어 IBM의 빌드 결과에서 읽는다.
+function browserTypography(type, css) {
+  const values = new Map();
+  for (const [, key, value] of css.matchAll(
+    /--cds-([\w-]+-(?:line-height|font-family)):\s*([^;]+);/g,
+  )) {
+    if (!values.has(key)) values.set(key, new Set());
+    values.get(key).add(value.trim());
+  }
+  const read = (key) => {
+    const options = values.get(key);
+    if (options?.size !== 1)
+      throw new Error(`원본 글자 토큰 확인 필요: ${key}`);
+    return options.values().next().value;
+  };
+  const fixed = {};
+  const fluid = {};
+  const families = {};
+  for (const [name, original] of Object.entries(type.styles)) {
+    if (!original.fontSize || !original.lineHeight)
+      throw new Error(`원본 글자 스타일을 확인할 수 없습니다: ${name}`);
+    const token = name.replace(/([a-z])([A-Z0-9])/g, "$1-$2").toLowerCase();
+    const style = { ...original };
+    if (!style.breakpoints) {
+      style.lineHeight = Number(read(token + "-line-height"));
+      if (!(style.lineHeight > 0 && Number.isFinite(style.lineHeight)))
+        throw new Error(`원본 행간 확인 필요: ${name}`);
+    }
+    const family = ["mono", "serif"].find(
+      (key) => style.fontFamily === type.fontFamilies[key],
+    );
+    if (family) {
+      style.fontFamily = read(token + "-font-family");
+      if (families[family] && families[family] !== style.fontFamily)
+        throw new Error(`글꼴 역할 간 원본이 다릅니다: ${family}`);
+      families[family] = style.fontFamily;
+    }
+    (style.breakpoints ? fluid : fixed)[name] = style;
+  }
+  // 앱의 글꼴과 행간을 보존하고 본문의 글자 렌더링 속성만 추출한다.
+  const rendering = {};
+  for (const [, body] of css.matchAll(/^body\s*\{([^{}]*)\}/gm)) {
+    for (const [, property, value] of body.matchAll(
+      /(-moz-osx-font-smoothing|-webkit-font-smoothing|text-rendering):\s*([^;]+);/g,
+    )) {
+      if (rendering[property] && rendering[property] !== value.trim())
+        throw new Error(`원본 본문 렌더링 값이 다릅니다: ${property}`);
+      rendering[property] = value.trim();
+    }
+  }
+  if (Object.keys(rendering).length !== 3)
+    throw new Error("원본 본문 렌더링 규칙 확인 필요");
+  return {
+    fixed,
+    fluid,
+    fontFamilies: { ...type.fontFamilies, ...families },
+    rendering,
+  };
+}
+
 // 객체 키만 정렬하고 원본 값과 배열 순서는 유지한다.
 export function sortKeys(value) {
   if (Array.isArray(value)) return value.map(sortKeys);
@@ -263,6 +323,7 @@ export function extractComponentUtilities(visuallyHiddenSource, popoverSource) {
     ],
     properties: {
       ...geometry,
+      "--cds-popover-caret-gap": geometry["--cds-definition-tooltip-offset"],
       "--cds-popover-drop-shadow": `drop-shadow(${shadow.trim().replaceAll(/\$spacing-(\d+)/g, "var(--cds-spacing-$1)")})`,
     },
     utilities: { "carbon-visually-hidden": values },
@@ -1107,13 +1168,23 @@ export async function createSnapshot() {
       return [name, { colorScheme, colors, buttons, components }];
     }),
   );
-  const fixed = {};
-  const fluid = {};
-  for (const [name, style] of Object.entries(type.styles)) {
-    if (!style.fontSize || !style.lineHeight)
-      throw new Error(`원본 글자 스타일을 확인할 수 없습니다: ${name}`);
-    (style.breakpoints ? fluid : fixed)[name] = style;
-  }
+  const browserSource = "@carbon/styles/css/styles.css";
+  const browserCss = await readFile(
+    new URL(`node_modules/${browserSource}`, referenceRoot),
+    "utf8",
+  );
+  const typography = browserTypography(type, browserCss);
+  // 패널의 일반 본문만 IBM 본문 초기 행간을 적용한다. 앱 본문 행간은 유지한다.
+  const panelLineHeight = browserCss.match(
+    /^body\s*\{[^{}]*?line-height:\s*([^;]+);/m,
+  )?.[1];
+  if (!panelLineHeight)
+    throw new Error("원본 패널 본문의 기본 행간을 확인할 수 없습니다.");
+  components.sources.push(browserSource);
+  components.values.uiShellPanel = {
+    fontFamily: "var(--font-sans)",
+    lineHeight: panelLineHeight,
+  };
   const motionSource = await readFile(
     new URL("node_modules/@carbon/styles/scss/_motion.scss", referenceRoot),
     "utf8",
@@ -1156,10 +1227,9 @@ export async function createSnapshot() {
       source: "@carbon/type",
       classification:
         "원본 styles 전체를 breakpoints 유무로 분리합니다. 이전 명칭도 포함하며 유동 글자를 현장용 큰 글씨 규격으로 선택한 것은 아닙니다.",
-      fixed,
-      fluid,
+      browserSource,
+      ...typography,
       components,
-      fontFamilies: type.fontFamilies,
       fontWeights: type.fontWeights,
     },
     layout: {

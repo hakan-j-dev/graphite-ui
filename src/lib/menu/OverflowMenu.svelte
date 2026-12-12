@@ -69,6 +69,9 @@
   const batchItems = batchTabsUpdates(items);
   const typeahead = createMenuTypeahead();
   let position = $state({ top: 0, left: 0, width: 0 });
+  $effect.pre(() => {
+    if (disabled && open) open = false;
+  });
   const menuId = $derived(`menu-${id}`);
   const ariaLabel = $derived(rest["aria-label"] ?? "menu");
   const maxHeightStyle = $derived(
@@ -96,7 +99,12 @@
     onclose?.(event);
     if (!event.defaultPrevented) {
       open = false;
-      if (detail.trigger === "escape-key")
+      // 취소되지 않은 키보드 선택 뒤에도 항목에 포커스가 남아 있을 때만 복귀한다.
+      if (
+        detail.trigger === "escape-key" ||
+        (detail.trigger === "item-select" &&
+          menuRef?.querySelector(":focus-visible"))
+      )
         buttonRef?.focus({ preventScroll: true });
     }
   }
@@ -420,6 +428,7 @@
 {/snippet}
 {#if open}
   {#if effectivePortal}<FloatingPortal
+      constrainToViewport
       anchor={buttonRef}
       {direction}
       {open}

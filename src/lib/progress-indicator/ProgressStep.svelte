@@ -6,7 +6,7 @@
   import CheckmarkOutline from "carbon-icons-svelte/lib/CheckmarkOutline.svelte";
   import CircleDash from "carbon-icons-svelte/lib/CircleDash.svelte";
   import Incomplete from "carbon-icons-svelte/lib/Incomplete.svelte";
-  import Warning from "carbon-icons-svelte/lib/Warning.svelte";
+  import Warning from "../icons/Warning.svelte";
   import {
     progressIndicatorContext,
     progressStepClass,

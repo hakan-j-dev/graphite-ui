@@ -2,11 +2,8 @@
 @import "./colors.css";
 @import "./type.css";
 
-@theme inline {
-  --font-sans: var(--font-family-sans, Arial, sans-serif);
-}
 @utility type-sans {
-  font-family: var(--font-family-sans, Arial, sans-serif);
+  font-family: var(--font-sans);
 }
 /* 화면 구간의 별칭은 Carbon md와 lg 경계에만 연결합니다. */
 @custom-variant mobile (@media (width < 672px));

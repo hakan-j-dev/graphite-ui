@@ -6,6 +6,8 @@
 
 2026-10-28에 [공식 사용 지침](https://www.carbondesignsystem.com/building-blocks/core/components/structured-list/guidelines), [접근성](https://www.carbondesignsystem.com/building-blocks/core/components/structured-list/accessibility), [Svelte 문서](https://svelte.carbondesignsystem.com/components/StructuredList.md)를 직접 확인했다. 구현 계약은 고정 `carbon-components-svelte` 0.113.1의 `src/StructuredList/` 7개 소스와 타입, 문맥·아이콘·ID 의존성을 대조했다. 외형은 `@carbon/styles` 1.118.0의 `structured-list`, `mixins`, 포커스와 Skeleton 원본을 기준으로 한다. Svelte 배포 CSS에만 있는 입력 래퍼, 행의 `focus-within`, 선택 아이콘 관계 선택자와 정렬 버튼 분기도 함께 옮겼다.
 
+2026-12-13에 [웹 규격](https://www.carbondesignsystem.com/building-blocks/core/components/structured-list/specifications)을 대조했다. 기본형과 선택형의 최소 너비는 31.25rem(500px)이다. 더 좁은 영역에서는 목록 안에서 가로로 스크롤한다. 일반 셀과 정렬 버튼의 좌우 여백은 16px이며 flush에서는 시작 여백을 없앤다.
+
 구현은 `src/lib/structured-list/`다. 패키지 실행 컴포넌트나 배포 CSS를 불러오지 않는다. 셀의 전용 최대 너비는 원본 추출 속성으로 연결하며 간격과 상태는 Tailwind 조합으로 표현한다. 선택 행의 호버는 원본 `any-hover` 범위를 유지하고, 포커스의 대비 선호는 `more`·`less`·`custom`을 모두 포함한다.
 
 최신 Svelte 문서의 wrapper `name`, Skeleton `condensed`·`flush`는 고정판에 없는 API다. 공식 지침의 왼쪽 radio 아이콘 feature flag도 고정 Svelte의 공개 API에 없다. 이 범위는 [전체 이식](../component-parity.md)의 버전 차이 대조에 남기며, 이번 고정판 구현에 포함됐다고 기록하지 않는다. 공식 지침은 선택형의 다중 선택과 flush 조합을 권장하지 않지만, 고정 Svelte가 제공하는 공개 API 자체는 축소하지 않는다.
@@ -24,10 +26,10 @@
 
 각 파일은 해당 공개 Props 타입을 내보낸다. `StructuredList`는 원본 이름의 `carbon:StructuredListWrapper` 문맥과 `CarbonStructuredListWrapperContext` 타입을 유지한다. 공개 store와 `update`, 읽기 전용 모드·아이콘 store, 입력 그룹 이름을 함께 제공한다.
 
-- 단일 선택의 입력은 자동 생성한 같은 이름을 사용해 네이티브 방향키 이동을 유지한다. 다중 선택은 checkbox이며 기본 이름은 비어 있다. 폼 제출에 사용할 이름은 고정판 원본처럼 각 Input에 지정한다.
+- 단일 선택의 입력은 같은 자동 생성 이름으로 묶는다. 다중 선택은 checkbox이며 기본 이름은 비어 있다. 폼 제출에 사용할 이름은 고정판 원본처럼 각 Input에 지정한다.
 - `selected`는 단일 모드에서 문자열, 다중 모드에서 배열이다. 단일에서 다중으로 바뀌면 현재 값을 배열로 감싸고, 다중에서 단일로 바뀌면 첫 항목을 선택한다. 빈 단일 값은 빈 배열로 변환한다. 외부 값과 모드 전환은 선택 이벤트를 발생시키지 않고 사용자 선택은 `CustomEvent.detail`로 알린다.
 - 자식 Input의 초기 `checked`는 문맥에 등록한다. 행의 `value`는 선택 배경을 위한 값이며 실제 선택 조작과 접근성 상태는 네이티브 input이 맡는다. 행을 삭제해도 호출자의 `selected`를 임의로 지우지 않는다.
-- 선택 행은 label과 input을 연결해 행 클릭을 지원한다. Space와 방향키는 브라우저가 처리하고 Enter는 원본처럼 input 클릭으로 연결한다. Row의 폐기된 인스턴스 `tabindex` export는 유지하지만 행에 탭 정지를 추가하지 않는다. 입력의 탭 순서는 Input의 `tabindex`로 정한다.
+- 선택 행은 label과 input을 연결해 행 클릭을 지원한다. 2026-12-13 웹 지침 대조에 따라 단일 선택에서 선택한 행을 다시 클릭하면 `selected`가 `undefined`가 된다. 기존 `onchange`에는 선택값만 전달하고 해제는 `onclear`로 알린다. Tab·Shift+Tab과 위아래 화살표는 선택을 유지하고 포커스만 옮긴다. Space·Enter로 선택한다. 선택한 행에서 Enter를 다시 누르면 마우스 클릭과 같이 해제한다. Row의 폐기된 인스턴스 `tabindex` export는 유지하지만 행에 탭 정지를 추가하지 않는다. 입력의 탭 순서는 Input의 `tabindex`로 정한다.
 - 정렬은 `none → ascending → descending → none`이며 `sortAlways`는 마지막 단계를 `ascending`으로 돌린다. 비활성 정렬 열을 누르면 `ascending`부터 시작한다. `onsort`는 다음 방향만 알리며 배열 정렬과 활성 열 변경은 호출부가 반영한다. 선택형이 아닐 때 머리글에 `aria-sort`를 표시한다. 정렬 버튼의 `onclick`도 원본의 이벤트 순서대로 호출한다.
 
 ### 원본 폼 초기화의 한계

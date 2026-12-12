@@ -2,6 +2,7 @@ import type { Writable } from "svelte/store";
 import type { DataTableRow, DataTableSize } from "./data-table.js";
 export type DataTableContext = {
   batchSelectedIds: Writable<readonly unknown[]>;
+  batchActionsActive?: Writable<boolean>;
   tableRows: Writable<readonly DataTableRow[]>;
   tableSize: Writable<DataTableSize | undefined>;
   resetSelectedRowIds: () => void;

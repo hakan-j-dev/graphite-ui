@@ -308,6 +308,16 @@ export default async function checkButton(page) {
     "Modal 안의 명시적 인라인 설명",
   );
   await item("modal").focus();
+  const modalTip = page
+    .locator(".cf-tooltip-portal-content")
+    .filter({ hasText: "모달 버튼" });
+  await modalTip.waitFor();
+  await page.keyboard.press("Escape");
+  await modalTip.waitFor({ state: "hidden" });
+  assert(
+    await page.getByRole("dialog").isVisible(),
+    "첫 Escape는 버튼 설명만 닫음",
+  );
   await page.keyboard.press("Escape");
   await page.getByRole("dialog").waitFor({ state: "hidden" });
   assert(

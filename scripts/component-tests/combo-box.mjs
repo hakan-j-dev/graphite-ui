@@ -42,6 +42,27 @@ export default async function checkComboBox(page) {
         (await state()).ref === "INPUT" && !(await state()).open,
         "입력 ref와 초기 열림",
       );
+      // 메뉴 바깥을 클릭하지 않고 부모가 값을 바꾸는 상황을 재현한다.
+      for (const mode of ["disabled", "readonly"]) {
+        await field.click();
+        assert((await state()).open, "메뉴 전환 전 열림");
+        const flag = page.locator("#combo-" + mode);
+        await flag.evaluate((n) => {
+          n.checked = true;
+          n.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        const item = page.getByRole("option", { name: "Alpha", exact: true });
+        if (await item.isVisible()) await item.click();
+        const result = await state();
+        assert(
+          result[mode] &&
+            !result.open &&
+            result.selectedId === undefined &&
+            !(await selectionEvents()).length,
+          mode + " 전환 시 선택 없이 닫기",
+        );
+        await flag.uncheck();
+      }
       await field.focus();
       await field.press("ArrowDown");
       assert(

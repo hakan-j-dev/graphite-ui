@@ -25,9 +25,9 @@
 </script>
 
 <script lang="ts">
-  import CheckmarkFilled from "carbon-icons-svelte/lib/CheckmarkFilled.svelte";
+  import CheckmarkFilled from "../icons/CheckmarkFilled.svelte";
   import Close from "carbon-icons-svelte/lib/Close.svelte";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import Loading from "../loading/Loading.svelte";
 
   let {

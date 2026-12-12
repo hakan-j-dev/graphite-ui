@@ -4,6 +4,7 @@
     DAY_MILLISECONDS = 86_400_000,
     FIRST_DAY = 1,
     SINGLE_SELECTED_DATE = 1;
+  import { isCompositionKey } from "../internal/composition.js";
   import { deepEqual } from "./deep-equal.js";
   import { calendarClasses } from "./date-picker-styles.js";
 
@@ -787,6 +788,45 @@
   function handleCalendarKeydown(event) {
     if (event.key === "Escape") handleCalendarEscape(event);
     else if (event.key === "Enter") keepFocusAfterEnter(event);
+    else if (
+      !event.defaultPrevented &&
+      !isCompositionKey(event) &&
+      !interactionBlocked &&
+      !event.altKey &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.shiftKey &&
+      event.target?.classList.contains("flatpickr-day")
+    ) {
+      const steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+      const step = steps[event.key];
+      if (typeof step === "number") focusAdjacentMonthDay(event, step);
+    }
+  }
+  function focusAdjacentMonthDay(event, step) {
+    const target = new SvelteDate(event.target.dateObj);
+    target.setDate(target.getDate() + step);
+    const findDay = () =>
+      [...calendar.calendarContainer.querySelectorAll(".flatpickr-day")].find(
+        (node) =>
+          node.dateObj?.getTime() === target.getTime() && isFocusableDay(node),
+      );
+    // 격자 밖으로 넘어갈 때 flatpickr는 앞뒤 달의 보조 칸까지 포함해 첫째·마지막 칸을 고른다.
+    if (
+      findDay() ||
+      !calendar.isEnabled(target) ||
+      isOutsideRangeWindow(target, calendar)
+    )
+      return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    calendar.jumpToDate(target, true);
+    const day = findDay();
+    if (day) {
+      day.focus();
+      if ($range)
+        day.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+    }
   }
   function keepFocusAfterEnter(event) {
     const instance = calendar;
@@ -1074,6 +1114,8 @@
   }
   function handleRootEscape(event) {
     if (
+      !event.defaultPrevented &&
+      !isCompositionKey(event) &&
       event.key === "Escape" &&
       calendar?.isOpen &&
       datePickerRef?.contains(event.target)

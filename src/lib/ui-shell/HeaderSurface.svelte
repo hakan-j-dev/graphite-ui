@@ -17,7 +17,8 @@
   {...rest}
   bind:this={ref}
   class={[
-    "cf-ui-header type-sans fixed z-8000 inset-s-0 inset-e-0 inset-bs-0 flex items-center box-border block-size-lg [border-block-end:1px_solid_var(--cds-border-subtle)] bg-background",
+    "cf-ui-header type-sans fixed z-8000 inset-s-0 inset-e-0 inset-bs-0 flex items-center box-border block-size-lg [border-block-end:1px_solid_var(--cds-border-subtle)] bg-background text-text-primary",
+    "mobile:has-[.cf-header-search[data-active]]:[&>:is([data-header-name],.cf-ui-header-menu-button)]:hidden",
     className,
   ]}
 >

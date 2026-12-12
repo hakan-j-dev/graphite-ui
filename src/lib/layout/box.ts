@@ -1,7 +1,7 @@
 // Copyright IBM Corp. 2016, 2026. Apache-2.0.
 // 숫자 여백은 원본 CSS 생성 순서에 따라 큰 전체 값이 작은 축 값을 덮는 관계를 유지한다.
 import type { Snippet } from "svelte";
-import type { SvelteHTMLElements } from "svelte/elements";
+import type { HTMLAttributes, SvelteHTMLElements } from "svelte/elements";
 
 export type SpacingScale =
   1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
@@ -72,7 +72,21 @@ type BoxOptions = {
   marginBottom?: SpacingValue;
   marginLeft?: SpacingValue;
 };
+// 태그별 속성은 기존처럼 전달하고 원본이 전달하는 이벤트에는 DOM 타입을 제공한다.
+export type LayoutEvents = Pick<
+  HTMLAttributes<HTMLElement>,
+  | "onclick"
+  | "onmouseover"
+  | "onmouseenter"
+  | "onmouseleave"
+  | "onscroll"
+  | "onkeydown"
+  | "onkeyup"
+  | "onfocusin"
+  | "onfocusout"
+>;
 export type BoxProps = Omit<SvelteHTMLElements["any"], keyof BoxOptions> &
+  LayoutEvents &
   BoxOptions;
 
 type NativeElement =

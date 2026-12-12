@@ -17,7 +17,7 @@
   {...attributes}
   data-table-ai-column={hasAILabelHeader || undefined}
   class={[
-    "border-bs border-be border-bs-layer border-be-border-subtle-01 px-05 align-middle",
+    "border-bs border-be border-bs-layer border-be-data-table-border px-05 align-middle",
     hasAILabelHeader && "[background:var(--cds-data-table-ai-background)]",
     className,
   ]}>{@render children?.()}</td

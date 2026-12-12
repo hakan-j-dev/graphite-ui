@@ -209,7 +209,34 @@ export default async function checkPagination(page) {
         "활성 쪽도 네이티브 Space로 change",
       );
       const overflow = instance().locator("select").first();
-      if (await overflow.count()) {
+      await overflow.waitFor();
+      {
+        const previous = (await state()).page;
+        for (const key of ["ArrowDown", "ArrowUp", "Space"]) {
+          // headless의 네이티브 선택 창은 :open이 비동기로 바뀐다. 방향키로 실제 showPicker 호출이 성공했는지 기록한다.
+          if (key !== "Space")
+            await overflow.evaluate((node) => {
+              delete node.dataset.opened;
+              const show = node.showPicker.bind(node);
+              node.showPicker = () => {
+                delete node.showPicker;
+                show();
+                node.dataset.opened = "true";
+              };
+            });
+          await overflow.press(key);
+          if (key !== "Space")
+            assert(
+              (await overflow.getAttribute("data-opened")) === "true",
+              key + "로 생략 목록 열기",
+            );
+          await page.keyboard.press("Escape");
+          assert(
+            (await overflow.evaluate((n) => document.activeElement === n)) &&
+              (await state()).page === previous,
+            key + "와 Escape 뒤 페이지와 포커스 유지",
+          );
+        }
         const option = await overflow
           .locator("option[data-page]")
           .first()
@@ -262,6 +289,18 @@ export default async function checkPagination(page) {
           () => document.documentElement.scrollWidth <= window.innerWidth,
         ),
         "문서 가로 넘침 없음",
+      );
+      await open({ kind: "nav", page: 20, total: 20 }, false, width, theme);
+      const jump = instance().locator("select").first();
+      await jump.focus();
+      await page.keyboard.press("3");
+      await page.keyboard.press("Enter");
+      assert(
+        (await state()).page === 3 &&
+          (await instance()
+            .locator('button[aria-current="page"]')
+            .getAttribute("data-page")) === "3",
+        "생략 목록에서 숫자 키로 3쪽 선택",
       );
       results.push({ width, theme });
     }

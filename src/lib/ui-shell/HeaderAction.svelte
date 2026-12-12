@@ -31,6 +31,8 @@
   import Switcher from "carbon-icons-svelte/lib/Switcher.svelte";
   import Close from "carbon-icons-svelte/lib/Close.svelte";
   import { resolveDuration } from "@carbon/motion";
+  import { isCompositionKey } from "../internal/composition.js";
+  import { dismissTooltipOnEscape } from "../tooltip/tooltip.js";
   import HeaderPanelSurface from "./HeaderPanelSurface.svelte";
   import {
     textInputTooltipBodyClasses,
@@ -67,6 +69,16 @@
   let focused = $state(false),
     hovered = $state(false);
   const hasIconOnly = $derived(!!iconDescription && !(text || textChildren));
+  const tooltipVisible = $derived(
+    hasIconOnly && !isOpen && (focused || hovered),
+  );
+  $effect(() => {
+    if (tooltipVisible)
+      return dismissTooltipOnEscape(() => {
+        focused = false;
+        hovered = false;
+      });
+  });
   const attributes = $derived<HTMLButtonAttributes>({
     type: "button",
     "aria-haspopup": "true",
@@ -93,7 +105,13 @@
       close("outside-click");
   }
   function keyboard(event: KeyboardEvent) {
-    if (!isOpen || event.key !== "Escape") return;
+    if (
+      !isOpen ||
+      event.key !== "Escape" ||
+      event.defaultPrevented ||
+      isCompositionKey(event)
+    )
+      return;
     close("escape-key");
     ref?.focus();
   }
@@ -118,10 +136,10 @@
   bind:this={ref}
   data-header-action-active={isOpen || undefined}
   class={[
-    "cf-header-action group/header-action type-ui-shell-action relative inline-flex box-border items-center justify-center border border-transparent block-size-lg m-0 text-inherit cursor-pointer outline-none [transition:background-color_var(--header-action-duration),border-color_var(--header-action-duration)] [@media(any-hover:hover)]:hover:bg-background-hover focus:border-focus active:bg-background-active motion-reduce:transition-none *:first:mt-0 [&>svg]:shrink-0 [&>svg]:fill-icon-primary",
+    "cf-header-action group/header-action type-ui-shell-action relative inline-flex shrink-0 box-border items-center justify-center border border-transparent block-size-lg m-0 text-text-primary cursor-pointer outline-none [transition:background-color_var(--header-action-duration)] [@media(any-hover:hover)]:hover:bg-background-hover [&.cf-header-action:focus]:border-focus focus:border-2 active:bg-background-active motion-reduce:transition-none *:first:mt-0 [&>svg]:shrink-0 [&>svg]:fill-icon-primary",
     text || textChildren
-      ? "inline-auto px-05 pt-0 pb-01"
-      : "inline-size-lg p-0 mobile:min-inline-size-lg",
+      ? "inline-auto px-05 pt-0 pb-01 focus:px-[calc(var(--cds-spacing-05)-1px)]"
+      : "inline-size-lg px-0 pt-0 pb-01 mobile:min-inline-size-lg",
     isOpen
       ? "bg-layer border-x-border-subtle border-be-transparent"
       : "bg-transparent",
@@ -161,10 +179,10 @@
       class={textInputTooltipBodyClasses(
         "bottom",
         tooltipAlignment,
-        focused || hovered,
+        tooltipVisible,
       )}>{iconDescription}</span
     >
-    {#if focused || hovered}<span
+    {#if tooltipVisible}<span
         aria-hidden="true"
         class={textInputTooltipCaretClasses("bottom")}
       ></span>{/if}
@@ -177,11 +195,12 @@
       size={20}
     />{/if}
   {#if textChildren}{@render textChildren()}{:else if text}<span
-      class="type-body-compact-01 ms-04">{text}</span
+      class="type-body-compact-01 ms-04 truncate">{text}</span
     >{/if}
 </button>
 <HeaderPanelSurface
   mounted={isOpen}
+  animateWidth={false}
   expanded={true}
   {transition}
   bind:ref={panel}

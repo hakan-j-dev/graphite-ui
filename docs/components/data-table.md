@@ -2,6 +2,15 @@
 
 여러 열의 데이터를 비교하고 정렬·검색·선택·확장과 일괄 행동을 제공할 때 쓴다. 표는 본문의 주된 영역에 충분한 폭으로 두고 표 안의 표나 좁은 컨테이너는 피한다. 스프레드시트의 대체가 필요하거나 셀 자체보다 복잡한 상호작용이 중심이면 다른 구성을 검토한다.
 
+## 열 필터와 행 작업
+
+[열 필터 예시](../../preview/TableActionsPreview.svelte)와 [원본 측정 결과](../data-table-audit.md)를 함께 참고한다. 다음 두 기능은 선택 사항이다.
+
+- 열마다 `headers`의 해당 항목에 `actions` 스니펫을 지정한다. 직접 구성하는 경우 `TableHeader`의 `actions`를 쓴다. 버튼은 정렬 버튼 옆에 놓인다. 정렬 버튼 안에 들어가는 `cellHeader`에는 다른 버튼을 넣지 않는다. 필터 값, 대상 행, 페이지와 선택 초기화 시점은 호출자가 정한다.
+- 행 끝에 작업을 넣으려면 `rowActions` 스니펫과 열 이름 `rowActionsLabel`을 지정한다. 스니펫은 `row`, `rowIndex`, `rowSelected`, `disabled`를 받는다. 일괄 작업 중에는 이 영역이 비활성화된다. 버튼 표시에도 `disabled`를 반영한다.
+
+`TableHeader`의 번역 키 `translationIds`는 모듈과 인스턴스에서 모두 읽을 수 있다.
+
 ## 원본과 이식 범위
 
 2026-10-29에 Carbon 공식 [사용 안내](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines)와 [접근성](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/accessibility)을 확인했다. [규격](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/specifications)과 고정 `carbon-components-svelte` 0.113.1의 본체·타입·유틸리티, `@carbon/styles` 1.118.0의 기본·정렬·확장·행동·Skeleton SCSS를 기준으로 공용 표와 하위 부품을 구현한다. 원본 저작권과 Apache-2.0 라이선스는 코드에 표시한다.
@@ -23,6 +32,7 @@ AI 표시와 설명 조합은 고정 `@carbon/react` 1.118.0의 Table 부품과 
 ### 정렬·검색·페이지·가상화
 
 - 열별·전체 정렬 함수, `bind:sortKey`, `bind:sortDirection`, `sortAlways`와 취소 가능한 `onsort`를 제공한다. 순서는 `none → ascending → descending → none`이며 `sortAlways`는 해제 단계를 생략한다. `onsort`에서 `preventDefault()`하면 내부 정렬 상태를 갱신하지 않는다.
+- 정렬 버튼의 기본 접근 가능한 이름과 title은 실제 다음 동작을 안내한다. 내림차순 다음에 정렬을 해제하면 IBM React 1.118.0처럼 해제를 안내한다. 열별 설정이나 표 전체의 `sortAlways`가 해제 단계를 건너뛰면 오름차순으로 안내한다. 고정 Svelte는 두 경우 모두 오름차순을 안내했다. `tableHeaderTranslateWithId`를 지정하면 기존 두 번역 키로 오름차순·내림차순을 안내한다. 해제 문구는 `tableHeaderClearSortLabel`로 지정한다. 단독 `TableHeader`는 정렬 순서를 정하지 않는다.
 - `filterRows`와 ToolbarSearch는 기본·사용자 검색과 `remove`·`hide` 전략을 제공한다. 기본 검색은 현재 표시하는 비어 있지 않은 열의 문자열·숫자와 중첩 키를 검사한다. `hide`는 행을 마운트한 채 숨기며 페이지 또는 가상화를 켜면 원본처럼 `remove`로 처리한다.
 - `page`와 `pageSize`로 페이지 범위를 정한다. 가상화는 페이지를 적용하지 않고 일정 행 높이를 전제로 한다. 펼친 행과 가상화의 조합은 원본도 지원하지 않는다. 가상 목록의 `onscrollend`는 원본의 끝 32px 범위 진입과 재진입·목록 증가 조건으로 발생한다.
 - `refreshRow(id)`와 `refreshCells()`는 반응 상태 밖의 원본 객체를 직접 바꾼 경우에도 그린 셀을 갱신한다. 공개 `carbon:DataTable` 문맥의 `tableRows`는 쓰기 가능한 store이며 `set`·`update`한 목록을 표시에 반영한다. `filterRows`는 원본 `rows` 속성을 기준으로 검색하고 그 결과를 store에 반영한다.

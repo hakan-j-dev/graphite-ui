@@ -27,6 +27,7 @@
     name = "",
     tabindex = "0",
     ref = $bindable<HTMLInputElement | null>(null),
+    onclick,
     onchange,
     onkeydown,
     class: className,
@@ -78,16 +79,54 @@
       "cf-structured-list-input sr-only inline-block [visibility:inherit]",
       className,
     ]}
+    onclick={(event) => {
+      onclick?.(event);
+      if (!event.defaultPrevented && context && !$multiple && isChecked)
+        selectedValue.set(undefined);
+    }}
     onchange={(event) => {
       update(value);
       onchange?.(event);
     }}
     onkeydown={(event) => {
-      if (event.key === "Enter") {
+      onkeydown?.(event);
+      if (event.defaultPrevented) return;
+      if (context && !$multiple && isChecked && event.key === " ") {
+        event.preventDefault();
+      } else if (event.key === "Enter") {
         event.preventDefault();
         ref?.click();
+      } else if (
+        context &&
+        !$multiple &&
+        !event.altKey &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        ["Tab", "ArrowDown", "ArrowUp"].includes(event.key)
+      ) {
+        // 단일 선택 라디오의 기본 이동과 달리 포커스만 옮긴다.
+        const input = event.currentTarget;
+        const list = input.closest(".cf-structured-list");
+        if (!list) return;
+        const inputs = Array.from(
+          list.querySelectorAll<HTMLInputElement>(
+            ".cf-structured-list-input:enabled",
+          ),
+        ).filter(
+          (node) =>
+            node.tabIndex >= 0 &&
+            node.getClientRects().length &&
+            node.closest(".cf-structured-list") === list,
+        );
+        const index = inputs.indexOf(input);
+        if (index < 0) return;
+        const backward =
+          event.key === "ArrowUp" || (event.key === "Tab" && event.shiftKey);
+        const next = index + (backward ? -1 : 1);
+        if (event.key === "Tab" && !inputs[next]) return;
+        event.preventDefault();
+        inputs[(next + inputs.length) % inputs.length].focus();
       }
-      onkeydown?.(event);
     }}
   />
 </span>

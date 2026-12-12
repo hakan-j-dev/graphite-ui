@@ -35,7 +35,7 @@
   class={[
     "cf-popover-contents",
     native &&
-      "relative inline-max max-inline-(--cds-popover-svelte-max-width) rounded-02 shadow-(--cds-popover-svelte-shadow) forced-colors:outline forced-colors:outline-1 forced-colors:outline-transparent",
+      "relative inline-max max-inline-(--cds-popover-max-inline-size) rounded-02 shadow-(--cds-popover-svelte-shadow) forced-colors:outline forced-colors:outline-1 forced-colors:outline-transparent",
     surface,
     className,
   ]}

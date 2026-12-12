@@ -158,7 +158,21 @@ export default async function checkLink(page) {
         ),
         "비활성 클릭 콜백 차단",
       );
-      assert((await style()).fontSize === "14px", "비활성 원본 기본 글자 크기");
+      // IBM v11 Link는 disabled에서도 선택한 크기를 유지한다. 고정 Svelte는 md로 되돌린다.
+      for (const [size, font, icon] of [
+        ["sm", "12px", "16px"],
+        ["md", "14px", "16px"],
+        ["lg", "16px", "20px"],
+      ]) {
+        await page.getByLabel("링크 크기").selectOption(size);
+        assert((await style()).fontSize === font, size + " 비활성 글자 크기");
+        assert(
+          (await link
+            .locator(".cf-link-icon svg")
+            .evaluate((n) => getComputedStyle(n).width)) === icon,
+          size + " 비활성 아이콘 크기",
+        );
+      }
       await page
         .getByRole("button", { name: "비활성 전환", exact: true })
         .click();

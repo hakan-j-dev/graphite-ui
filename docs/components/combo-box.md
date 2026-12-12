@@ -37,6 +37,8 @@ ComboBox는 목록을 검색하며 하나를 고르는 입력이다. 정해진 �
 
 메뉴는 공용 ListBox 메뉴와 FloatingPortal을 사용한다. 모달 문맥에서는 명시적으로 끄지 않은 포털을 자동으로 켠다. 기존 Dropdown의 네이티브 manual popover와 동일한 구현으로 교체하지 않으며, 두 계약은 같은 실제 목록·항목·아이콘 본체를 사용한다.
 
+열린 상태에서 `disabled` 또는 `readonly`로 바뀌면 목록을 닫고 항목 선택을 차단한다. 이전 항목의 클릭으로 선택값이 바뀌지 않는다. 외부 상태 변경을 사용자 선택이나 취소 이벤트로 알리지 않는다.
+
 ## AI 장식
 
 `slug`가 `decorator`보다 우선한다. 직접 AI 장식은 mini 크기를 사용하고 호출자의 `kind`, `disabled`, `revertActive`, 설명과 이벤트를 보존한다. 일반 요소·문자열·빈 snippet에는 AI 상태를 만들지 않는다. ComboBox 원본의 일반 장식 중립 span도 유지한다.

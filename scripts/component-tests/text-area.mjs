@@ -83,6 +83,18 @@ export default async function checkTextArea(page) {
       await button("null 지정").click();
       assert((await area.inputValue()) === "", "null은 빈 textarea로 표시");
       await area.fill("초기화될 내용");
+      await area.evaluate((n) => {
+        n.form.addEventListener("reset", (event) => event.preventDefault(), {
+          once: true,
+        });
+        n.form.reset();
+      });
+      assert(
+        (await area.inputValue()) === "초기화될 내용" &&
+          (await page.getByTestId("controlled-value").textContent()) ===
+            '"초기화될 내용"',
+        "취소한 reset은 값과 바인딩을 유지",
+      );
       await button("폼 초기화").click();
       await page.waitForTimeout(20);
       assert((await area.inputValue()) === "", "네이티브 폼 초기화");

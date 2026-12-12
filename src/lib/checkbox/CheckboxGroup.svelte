@@ -10,7 +10,7 @@
   import { writable } from "svelte/store";
   import ChoiceDecorator from "../internal/ChoiceDecorator.svelte";
   import type { HTMLAttributes } from "svelte/elements";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
   import { animateHeight } from "../internal/animate-height.js";
   import {

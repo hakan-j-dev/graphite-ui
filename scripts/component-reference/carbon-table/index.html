@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko" data-theme="white">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>표 조작 비교</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      main {
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main></main>
+    <script type="module">
+      const target = document.querySelector("main");
+      const kind = new URLSearchParams(location.search).get("kind");
+      if (kind === "react") {
+        const script = document.createElement("script");
+        script.src =
+          "/output/playwright/carbon-table/react.js?build=" + Date.now();
+        document.body.append(script);
+      } else {
+        const { mount } = await import("svelte");
+        const component =
+          kind === "svelte"
+            ? await import("./Original.svelte")
+            : await import("./Graphite.svelte");
+        mount(component.default, { target });
+      }
+    </script>
+  </body>
+</html>

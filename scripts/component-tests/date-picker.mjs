@@ -19,6 +19,47 @@ export default async function checkDatePicker(page) {
       .filter({ hasText: new RegExp(`^${number}$`) });
   const mode = page.getByLabel("달력 종류", { exact: true });
   const checked = [];
+  // 합성 키 이벤트로 일반 입력과 flatpickr의 표시용 대체 입력을 모두 점검한다.
+  async function checkComposition() {
+    const field = root.locator("input:visible").first();
+    const value = (await state()).value;
+    await field.click();
+    await calendar().waitFor();
+    for (const [key, keyCode] of [
+      ["Enter", 13],
+      ["Escape", 27],
+      ["ArrowDown", 40],
+      ["Escape", 229],
+    ]) {
+      const allowed = await field.evaluate(
+        (n, [key, keyCode]) =>
+          n.dispatchEvent(
+            new KeyboardEvent("keydown", {
+              key,
+              keyCode,
+              which: keyCode,
+              isComposing: keyCode !== 229,
+              cancelable: true,
+              bubbles: true,
+            }),
+          ),
+        [key, keyCode],
+      );
+      await page.evaluate(
+        () => new Promise((resolve) => requestAnimationFrame(resolve)),
+      );
+      const current = await state();
+      assert(
+        allowed &&
+          current.open &&
+          current.value === value &&
+          (await field.evaluate((n) => document.activeElement === n)),
+        "한글 조합 중 입력 유지 " + key + " " + keyCode,
+      );
+    }
+    await page.keyboard.press("Escape");
+    assert(!(await state()).open, "조합 후 Escape로 달력 닫기");
+  }
   async function chooseMode(next) {
     await mode.selectOption(next);
     await page.waitForFunction((expected) => {
@@ -69,6 +110,26 @@ export default async function checkDatePicker(page) {
         (await state()).value === "2026-10-16",
         "방향키와 Enter 날짜 선택",
       );
+      await input().click();
+      await day(31).click();
+      await input().focus();
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("ArrowRight");
+      await page.keyboard.press("Enter");
+      assert(
+        (await state()).value === "2026-11-01",
+        "10월 말에서 11월 첫날로 키보드 이동",
+      );
+      await input().focus();
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("ArrowLeft");
+      await page.keyboard.press("Enter");
+      assert(
+        (await state()).value === "2026-10-31",
+        "11월 첫날에서 10월 말로 복귀",
+      );
+      await input().click();
+      await day(16).click();
       await input().click();
       await page.keyboard.press("Escape");
       assert(!(await state()).open, "Escape 닫기");
@@ -139,6 +200,7 @@ export default async function checkDatePicker(page) {
       await page.getByLabel("비활성", { exact: true }).check();
       assert(await input().isDisabled(), "비활성 입력");
       await page.getByLabel("비활성", { exact: true }).uncheck();
+      await checkComposition();
       await page.getByLabel("표시 형식", { exact: true }).check();
       await page.waitForFunction(
         () => document.querySelector('input[name="date"]').type === "hidden",
@@ -153,6 +215,7 @@ export default async function checkDatePicker(page) {
           .evaluate((n) => new FormData(n).get("date"))) === "2026-10-22",
         "제출 형식 보존",
       );
+      await checkComposition();
       await page
         .getByRole("button", { name: "폼 초기화", exact: true })
         .click();

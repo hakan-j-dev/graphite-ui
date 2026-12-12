@@ -117,9 +117,11 @@ export default async function checkTextInput(page) {
       await button("네이티브 초기화").click();
       await page.waitForTimeout(20);
       assert(
-        (await state()).value === "" &&
-          (await state()).password === "External password",
-        "원본 Svelte 5의 reset 취소 차이: 양방향 입력은 초기화되고 비밀번호는 보존",
+        (await state()).value === "외부 변경" &&
+          (await text.inputValue()) === "외부 변경" &&
+          (await state()).password === "External password" &&
+          (await password.inputValue()) === "External password",
+        "취소한 reset은 일반 입력과 비밀번호 모두 유지",
       );
       await button("초기화 취소 전환").click();
       await button("네이티브 초기화").click();
@@ -172,7 +174,12 @@ export default async function checkTextInput(page) {
         "오류 우선순위",
       );
       await text.focus();
-      await page.waitForTimeout(100);
+      // 실제 포커스 전환이 끝난 뒤 오류 색과 비교한다.
+      await text.evaluate(async (node) => {
+        await Promise.all(
+          node.getAnimations().map((animation) => animation.finished),
+        );
+      });
       assert(
         await text.evaluate((node) => {
           const sample = document.createElement("span");
@@ -428,6 +435,11 @@ export default async function checkTextInput(page) {
     (await dialog.locator(".cf-tooltip-portal:visible").count()) === 1,
     "Tooltip은 실제 dialog 안에 포털",
   );
+  await page.keyboard.press("Escape");
+  await dialog
+    .locator(".cf-tooltip-portal:visible")
+    .waitFor({ state: "hidden" });
+  assert(await dialog.isVisible(), "첫 Escape는 비밀번호 설명만 닫음");
   await page.keyboard.press("Escape");
   await dialog.waitFor({ state: "hidden" });
   await page.waitForTimeout(30);

@@ -355,10 +355,12 @@ test("런타임 CSS는 네 테마, 원본 Layer, 유동 글자 전환점과 Grid
     generated["type.css"],
     /--cds-fluid-heading-05-font-size: calc\(2rem \+ 0.25 \* \(\(100vw - 20rem\) \/ 22\)\)/,
   );
-  assert.doesNotMatch(
-    generated["type.css"],
-    /--cds-helper-text-02-font-weight/,
-  );
+  for (const id of ["01", "02"])
+    assert.ok(
+      generated["type.css"].includes(
+        `--cds-helper-text-${id}-font-weight: 400;`,
+      ),
+    );
   const points = [
     ...generated["type.css"].matchAll(/@media \(min-width: ([\d.]+)rem\)/g),
   ].map((match) => Number(match[1]));
@@ -399,4 +401,43 @@ test("해석할 수 없는 Layer 원본 구조는 추측하지 않는다", () =>
     () => extractLayerSets("$-default-layer-sets: ( layer: (unexpected),\n);"),
     /Layer 토큰 집합 형식/,
   );
+});
+
+test("고정 행간은 웹 규격을 적용하고 비교용 IBM 배포 CSS 수치와 구분한다", async () => {
+  const snapshot = await createSnapshot();
+  const { fixed, fluid, browserSource, fontFamilies } = snapshot.typography;
+  const source = await readFile(
+    new URL(`node_modules/${browserSource}`, referenceRoot),
+    "utf8",
+  );
+  const css = generateRuntimeCss(snapshot)["type.css"];
+  const type = require("@carbon/type");
+  const token = (key) =>
+    source.match(new RegExp(`--cds-${key}:\\s*([^;]+);`))[1].trim();
+  const changed = [];
+  for (const [name, style] of Object.entries(fixed)) {
+    const key =
+      name.replace(/[A-Z]|[0-9]+/g, (part) => "-" + part.toLowerCase()) +
+      "-line-height";
+    assert.equal(style.lineHeight, Number(token(key)), name);
+    if (style.lineHeight !== type.styles[name].lineHeight) changed.push(name);
+    const expected =
+      {
+        heading06: 50 / 42,
+        productiveHeading06: 50 / 42,
+        heading07: 64 / 54,
+        productiveHeading07: 64 / 54,
+      }[name] ?? token(key);
+    assert.ok(css.includes(`--cds-${key}: ${expected};`), name);
+  }
+  assert.deepEqual(changed, [
+    "expressiveHeading01",
+    "heading07",
+    "productiveHeading07",
+  ]);
+  assert.equal(fontFamilies.mono, token("code-01-font-family"));
+  assert.equal(fontFamilies.serif, token("quotation-01-font-family"));
+  assert.equal(fluid.fluidQuotation01.fontFamily, fontFamilies.serif);
+  assert.equal(fontFamilies.sans, type.fontFamilies.sans);
+  assert.match(css, /--cds-body-01-font-family: var\(--font-sans\);/);
 });

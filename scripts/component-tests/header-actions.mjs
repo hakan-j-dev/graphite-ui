@@ -38,7 +38,7 @@ export default async function checkHeaderActions(page) {
         assert(
           style.width === 48 &&
             style.height === 48 &&
-            style.padding === "0px" &&
+            style.padding === (control === link ? "0px 0px 2px" : "0px") &&
             style.border === "1px",
           `헤더 도구 고정 규격 ${JSON.stringify(style)}`,
         );
@@ -136,15 +136,13 @@ export default async function checkHeaderActions(page) {
       );
       assert(
         await global.evaluate((node) => {
-          const probe = document.createElement("i");
-          probe.style.color = "var(--cds-button-disabled)";
-          node.append(probe);
-          const color = getComputedStyle(probe).color;
-          probe.remove();
           const style = getComputedStyle(node);
-          return style.backgroundColor === color && style.borderColor === color;
+          return (
+            style.backgroundColor === "rgba(0, 0, 0, 0)" &&
+            style.borderColor === "rgba(0, 0, 0, 0)"
+          );
         }),
-        "원본 기본 Button disabled 외형 유지",
+        "원본 Ghost 전역 도구의 disabled 배경과 경계",
       );
       const before = await events();
       await global.evaluate((node) => node.click());

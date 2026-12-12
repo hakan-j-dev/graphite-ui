@@ -43,6 +43,17 @@ export default async function checkTimePicker(page) {
           (await state()).events.includes("change:change"),
         "네이티브 입력 이벤트",
       );
+      await input.evaluate((n) => {
+        n.form.addEventListener("reset", (event) => event.preventDefault(), {
+          once: true,
+        });
+        n.form.reset();
+      });
+      assert(
+        (await state()).value === "11:45" &&
+          (await input.inputValue()) === "11:45",
+        "취소한 reset은 값과 바인딩을 유지",
+      );
       const resetValue = await input.evaluate((node) => node.defaultValue);
       await page
         .getByRole("button", { name: "폼 초기화", exact: true })

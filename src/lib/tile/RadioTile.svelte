@@ -2,7 +2,7 @@
   import { getContext, untrack, type Snippet } from "svelte";
   import { readable } from "svelte/store";
   import type { HTMLAttributes, HTMLInputAttributes } from "svelte/elements";
-  import CheckmarkFilled from "carbon-icons-svelte/lib/CheckmarkFilled.svelte";
+  import CheckmarkFilled from "../icons/CheckmarkFilled.svelte";
   import RadioButton from "carbon-icons-svelte/lib/RadioButton.svelte";
   import RadioButtonChecked from "carbon-icons-svelte/lib/RadioButtonChecked.svelte";
   import TileDecorator from "./TileDecorator.svelte";
@@ -154,7 +154,9 @@
       aria-hidden="true"
       class={[
         tileCheckmark,
-        currentChecked || radioIcons ? "opacity-100" : "opacity-0",
+        currentChecked || styleFlags?.["enable-v12-tile-radio-icons"]
+          ? "opacity-100"
+          : "opacity-0",
         decorated && "z-1",
       ]}
       >{#if radioIcons}

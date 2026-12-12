@@ -11,9 +11,11 @@
 - `type`의 12색, `size`의 `sm`·`default`·`lg`, `filter`, `disabled`, `interactive`, `href`, `skeleton`, `inline`, `title`, `maxWidth`, `icon`, `id`와 바인딩 가능한 `ref`를 제공한다. 크기는 개별 지정 → TagSet 지정 → `default` 순이다.
 - 분기는 Skeleton → 필터 → 링크 → 버튼 → 일반 Tag 순이다. `children` snippet은 필터 슬롯의 `{ props: { class: "bx--tag__label" } }`도 받으며 기본 내용이 없으면 필터는 `type`을 표시한다. `iconChildren` snippet은 원본의 이름 있는 아이콘 슬롯이며 `icon` 컴포넌트보다 우선한다. 원본처럼 필터 분기에는 장식 아이콘을 추가하지 않는다.
 - 네이티브 속성은 실제 요소에 전달한다. 일반 Tag는 원본처럼 click을 전달하지 않는다. 필터의 본문 click과 `onclose`는 구분한다. ×는 전파를 막고 `CustomEvent<null>`을 전달하며 실제 제거는 호출자가 결정한다. 링크·버튼과 Skeleton은 원본에 있는 마우스 이벤트를 전달한다.
-- 비활성 링크는 `href`를 제거하고 `role="link"`, `aria-disabled`를 유지한다. 새 창 링크에는 기본 `rel`을 제공하며 명시한 `rel`이 우선한다. URL은 호출자가 완성해 전달한다. 인터랙티브형은 네이티브 버튼이다.
+- 비활성 링크는 `href`를 제거하고 `role="link"`, `aria-disabled`를 유지한다. 고정 Svelte는 클릭 콜백을 그대로 전달한다. Graphite는 [Link](link.md)처럼 비활성 링크를 클릭해도 해당 태그와 상위 행의 동작이 실행되지 않도록 기본 동작·콜백·전파를 차단한다. 새 창 링크에는 기본 `rel`을 제공하며 명시한 `rel`이 우선한다. URL은 호출자가 완성해 전달한다. 인터랙티브형은 네이티브 버튼이다.
 - `maxWidth`에서는 실제 라벨을 측정한다. v11의 기본 최대 너비도 같은 측정을 수행해 잘린 문구를 확인할 수 있게 한다. 잘린 일반·필터 라벨은 포털 `TooltipDefinition`을 사용하고, 링크·버튼은 중첩 버튼을 피하도록 네이티브 `title`을 사용한다. 기본 최대 너비 측정은 Svelte API와 v11 스타일을 연결하는 보정이다.
 - `TagSkeleton`은 세 크기와 네이티브 속성·마우스 이벤트를 제공한다. 공용 Skeleton 키프레임, 동작 줄이기와 Safari 보정을 유지한다. 필터 ×의 내부 포커스, 고대비 역상 포커스와 outline 색상의 경계 안쪽 hover도 원본을 따른다.
+
+React 1.118.0의 Tag는 `size="sm"`일 때 추가 아이콘을 생략한다. Graphite는 고정 Svelte의 계약을 유지해 이 크기에도 호출자가 지정한 아이콘을 표시한다.
 
 ## AI 표시와 설명
 

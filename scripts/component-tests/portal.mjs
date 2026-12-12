@@ -146,6 +146,20 @@ export default async function checkPortal(page) {
 
       await button("Popover 트리거").click();
       await popup.waitFor({ state: "visible" });
+      await page.keyboard.press("Tab");
+      assert(
+        await page
+          .getByTestId("popover-content-button")
+          .evaluate((n) => document.activeElement === n),
+        "Tab으로 팝오버 내부 행동에 진입",
+      );
+      await page.keyboard.press("Shift+Tab");
+      assert(
+        await button("Popover 트리거").evaluate(
+          (n) => document.activeElement === n,
+        ),
+        "Shift+Tab으로 트리거 복귀",
+      );
       await page.getByTestId("popover-content-button").click();
       assert((await state()).popoverOpen, "inside click preserves popover");
       await button("툴팁 다음 조작").click();
@@ -155,6 +169,28 @@ export default async function checkPortal(page) {
         "outside event without automatic close",
       );
       await checkbox("Escape 닫기").check();
+      const popoverInput = page.getByRole("textbox", { name: "아이콘 설명" });
+      await popoverInput.focus();
+      for (const flags of [
+        { isComposing: true },
+        { keyCode: 229 },
+        { consumed: true },
+      ]) {
+        const allowed = await popoverInput.evaluate((el, flags) => {
+          const event = new KeyboardEvent("keydown", {
+            key: "Escape",
+            bubbles: true,
+            cancelable: true,
+            ...flags,
+          });
+          if (flags.consumed) event.preventDefault();
+          return el.dispatchEvent(event);
+        }, flags);
+        assert(
+          allowed === !flags.consumed && (await state()).popoverOpen,
+          "조합 중이거나 이미 처리된 Escape는 Popover 유지",
+        );
+      }
       await page.keyboard.press("Escape");
       assert(
         !(await state()).popoverOpen &&
@@ -188,6 +224,12 @@ export default async function checkPortal(page) {
               getComputedStyle(node).backgroundColor !== "rgba(0, 0, 0, 0)",
           ),
         "popover themed surface exists",
+      );
+      assert(
+        await popup
+          .locator(".cf-popover-contents")
+          .evaluate((node) => getComputedStyle(node).maxInlineSize === "352px"),
+        "웹 팝오버 최대 폭 352px",
       );
       await checkbox("Popover relative").check();
       assert(
@@ -492,12 +534,12 @@ export default async function checkPortal(page) {
       const side = align.split("-")[0];
       assert(
         side === "top"
-          ? near(box.y + box.height + 8, anchor.y)
+          ? near(box.y + box.height + 10, anchor.y)
           : side === "bottom"
-            ? near(box.y, anchor.y + anchor.height + 8)
+            ? near(box.y, anchor.y + anchor.height + 10)
             : side === "left"
-              ? near(box.x + box.width + 8, anchor.x)
-              : near(box.x, anchor.x + anchor.width + 8),
+              ? near(box.x + box.width + 10, anchor.x)
+              : near(box.x, anchor.x + anchor.width + 10),
         `Popover physical position ${direction}/${align}`,
       );
       await button("Popover 트리거").click();

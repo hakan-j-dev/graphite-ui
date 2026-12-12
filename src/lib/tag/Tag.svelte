@@ -159,6 +159,10 @@
     disabled && "cursor-not-allowed",
     className,
   ]);
+  function blockDisabledLink(event: MouseEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
   function handleClose() {
     onclose?.(new CustomEvent("close", { detail: null }));
     tagSet?.notifyClose(groupItemId);
@@ -243,7 +247,7 @@
     class={classes}
     style={`${motionStyle};${style ?? ""}`}
     style:max-width={maxWidth}
-    {onclick}
+    onclick={disabled ? blockDisabledLink : onclick}
     {onmouseover}
     {onmouseenter}
     {onmouseleave}

@@ -157,18 +157,18 @@
     aria-hidden={!open}
     hidden={!open}
     class={[
-      "cf-tooltip__content type-sans absolute z-8001 [--tooltip-caret-offset:12px] m-0 px-05 border-0 rounded-02 inline-max [max-inline-size:18rem] wrap-break-word text-(--tooltip-color) [background:var(--tooltip-background)] before:absolute before:content-['']",
+      "cf-tooltip__content type-sans absolute z-8001 [--tooltip-caret-offset:12px] m-0 px-05 border-0 rounded-02 inline-max [max-inline-size:18rem] wrap-break-word text-(--tooltip-color) [background:var(--tooltip-background)] before:absolute before:will-change-transform before:bg-(--tooltip-background) before:content-['']",
       variant === "default"
         ? "type-body-01 py-05 [--tooltip-gap:var(--cds-tooltip-default-offset)] [--tooltip-caret-size:var(--cds-tooltip-default-caret-size)] after:absolute after:block after:content-['']"
-        : "type-body-compact-01 py-01 [--tooltip-gap:var(--cds-spacing-03)] [--tooltip-caret-size:4px]",
+        : "type-body-compact-01 py-01 [--tooltip-gap:var(--cds-spacing-03)] [--tooltip-caret-size:var(--cds-spacing-02)]",
       dropShadow && "filter-(--cds-popover-drop-shadow)",
       position === "top"
-        ? "inset-be-[calc(100%+var(--tooltip-gap))] before:-inset-be-(--tooltip-caret-size) before:[border-inline:var(--tooltip-caret-size)_solid_transparent] before:[border-block-start:var(--tooltip-caret-size)_solid_var(--tooltip-background)]"
+        ? "inset-be-[calc(100%+var(--tooltip-gap))] before:-inset-be-(--tooltip-caret-size) before:inline-[calc(2*var(--tooltip-caret-size))] before:block-(--tooltip-caret-size) before:[clip-path:polygon(0%_0%,50%_100%,100%_0%)]"
         : position === "bottom"
-          ? "inset-bs-[calc(100%+var(--tooltip-gap))] before:-inset-bs-(--tooltip-caret-size) before:[border-inline:var(--tooltip-caret-size)_solid_transparent] before:[border-block-end:var(--tooltip-caret-size)_solid_var(--tooltip-background)]"
+          ? "inset-bs-[calc(100%+var(--tooltip-gap))] before:-inset-bs-(--tooltip-caret-size) before:inline-[calc(2*var(--tooltip-caret-size))] before:block-(--tooltip-caret-size) before:[clip-path:polygon(0%_100%,50%_0%,100%_100%)]"
           : position === "left"
-            ? "inset-e-[calc(100%+var(--tooltip-gap))] before:-inset-e-(--tooltip-caret-size) before:[border-block:var(--tooltip-caret-size)_solid_transparent] before:[border-inline-start:var(--tooltip-caret-size)_solid_var(--tooltip-background)]"
-            : "inset-s-[calc(100%+var(--tooltip-gap))] before:-inset-s-(--tooltip-caret-size) before:[border-block:var(--tooltip-caret-size)_solid_transparent] before:[border-inline-end:var(--tooltip-caret-size)_solid_var(--tooltip-background)]",
+            ? "inset-e-[calc(100%+var(--tooltip-gap))] before:-inset-e-(--tooltip-caret-size) before:inline-(--tooltip-caret-size) before:block-[calc(2*var(--tooltip-caret-size))] before:[clip-path:polygon(0%_0%,100%_50%,0%_100%)] rtl:before:-scale-x-100"
+            : "inset-s-[calc(100%+var(--tooltip-gap))] before:-inset-s-(--tooltip-caret-size) before:inline-(--tooltip-caret-size) before:block-[calc(2*var(--tooltip-caret-size))] before:[clip-path:polygon(0%_50%,100%_0%,100%_100%)] rtl:before:-scale-x-100",
       (position === "left" || position === "right") &&
         (alignment === "start"
           ? "inset-bs-[calc(50%-var(--cds-spacing-05))] before:inset-bs-(--tooltip-caret-offset)"

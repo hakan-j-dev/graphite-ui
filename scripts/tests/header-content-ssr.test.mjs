@@ -10,6 +10,8 @@ import { svelte, vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 // 헤더·본문의 초기 상태와 네이티브 의미 구조를 고정 Svelte 원본과 대조한다.
 function semantic(html) {
   const styledHtml = html;
+  // 제품 이름을 한 줄로 자르는 표현 전용 래퍼만 제외하고 같은 링크 의미를 확인한다.
+  html = html.replace('<span class="truncate">', "");
   html = html.replace(/class="[^"]*"/g, "");
   html = html.replace(/<svg\b[^]*?<\/svg>/g, "");
   return {
@@ -193,6 +195,13 @@ test("Header와 Content의 서버 계약은 고정 Svelte 원본과 같다", asy
           );
           const { default: Fixture } = await server.ssrLoadModule(file);
           results.push(semantic(render(Fixture).body));
+        }
+        // 버튼 이름은 aria-label로 유지하고 중복된 브라우저 title은 포털 설명으로 대체한다.
+        if (variant.persistentHamburgerMenu) {
+          const button = results[0].elements.find((el) => el.tag === "button");
+          const attrs = Object.fromEntries(button.attrs);
+          assert.equal(attrs.title, attrs["aria-label"]);
+          button.attrs = button.attrs.filter(([name]) => name !== "title");
         }
         assert.deepEqual(
           results[1],

@@ -102,3 +102,40 @@ AI 장식의 글자·그라데이션·표면과 배치 보정도 고정 원본�
 ## 스크롤바
 
 `scrollbar-explicit`은 네이티브 스크롤바의 치수와 색을 Carbon spacing·border·icon 토큰에 연결한다. `--cf-scrollbar-track`으로 트랙의 역할을 선택할 수 있다. `overflow-*-auto` 또는 `overflow-*-scroll`의 선택과 스크롤 영역의 업무 의미는 소비자가 정한다. 해당 스타일을 지원하지 않는 환경은 브라우저 기본 스크롤바를 유지한다.
+
+## 기초 규격의 독립 대조
+
+[실행 코드](../scripts/component-reference/foundations/check.mjs)는 소비 앱이나 실행 중인 미리보기 서버에 연결하지 않는다. IBM의 실제 SCSS와 배포한 Graphite CSS를 서로 다른 Chromium 문서에서 비교한다. [고정 참고 환경](../references/carbon-reference/README.md)과 패키지 의존성을 설치한 뒤 저장소 루트에서 실행한다. 기존 Carbon 비교 환경이 준비돼 있으면 첫 명령을 생략한다.
+
+```sh
+npm install --prefix output/playwright/carbon-table --no-save --ignore-scripts --no-fund --no-audit @carbon/react@1.118.0 @carbon/icons-react@11.91.0 react@19.2.0 react-dom@19.2.0 esbuild@0.25.12 sass@1.109.0
+npm --prefix references/carbon-reference run check:tokens
+node scripts/component-reference/foundations/generate-icons.mjs --check
+npm run build
+node scripts/component-reference/foundations/check.mjs
+```
+
+2026-12-13 측정 결과는 `output/playwright/foundations/`의 `summary.json`과 조건별 원자료에 남겼다. `differences.json`에는 기본 글꼴과 본문 초기화의 차이도 포함한다.
+
+| 검사 대상 | 확인 범위와 결과                                                                                                                                                                                                                  | 구분할 조건                                                                                                                                   |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| 색상      | white·g10·g90·g100 × 각 3개 레이어 × 공통 32개와 레이어별 15개 역할. 두 소비 경로의 계산된 글자색·배경색·경계색·아이콘 채움색 1,128개 일치                                                                                        | 실제 CSS 속성에 토큰을 사용했다. 모든 컴포넌트 상태에서 합성한 색상은 별도 검사한다.                                                          |
+| 글자      | `theme.css`로 생성한 58종과 `styles.css`에 실린 41종을 각 15개 폭에서 비교했다. 390·768·1280px와 42·66·82·99rem의 직전·경계·직후에서 크기·굵기·행간·자간이 일치했다. 공통 sans 지정 시 글꼴 계열과 한글·영문 표본 폭도 일치했다.  | 사전 빌드에는 유동 글자 11종과 heading 04~07, legal 01~02의 개별 클래스가 없다. 기본값과 공통 조건을 분리한다.                                |
+| 모션      | 원본 11.55.0과 패키지 11.54.0의 시간 6개·곡선 6개, 패널 토큰, 메뉴 진입·퇴장과 알림의 펼침·접힘을 확인했다. 일반·동작 줄이기에서 시간과 완료 상태가 일치했다.                                                                     | Svelte 보간 함수는 브라우저의 베지어 곡선에서 6개 지점을 확인했다. 중간 방향 전환과 개별 부품의 모션은 별도 검사한다.                         |
+| 아이콘    | Svelte 공개 이름 2,781개의 JS·타입 경로를 확인했다. IBM과 파일명이 같은 2,636종에서 크기별 도형이 있는 70종과 기준용 Add·Close·Switcher를 16·20·24·32px로 비교했다. 292개 조합의 SVG를 기본 배율로 그렸을 때 픽셀 차이는 0개였다. | 도형 속성이나 좌표계가 달라도 픽셀이 같은 38개 조합은 유지했다. 나머지 아이콘, 개별 부품의 색상·위치·클리핑, 다른 브라우저·배율은 미확인이다. |
+
+### 글꼴과 행간
+
+[IBM type SCSS](../references/carbon-reference/node_modules/@carbon/type/scss/_styles.scss)와 [배포 CSS](../references/carbon-reference/node_modules/@carbon/styles/css/styles.css)는 `@carbon/type` 11.70.0의 JS와 고정 행간 3개가 달랐다. `expressive-heading-01`은 JS에서 17.5px, 실제 CSS에서 20px였다. `heading-07`과 `productive-heading-07`은 JS에서 64.746px, 실제 CSS에서 64.26px였다. [생성기](../references/carbon-reference/export-tokens.mjs)는 고정 행간을 배포 CSS에서 읽는다. 2026-12-13에 확인한 [웹 Type sets](https://www.carbondesignsystem.com/building-blocks/foundations/typography/type-sets)에 따라 [CSS 생성기](../references/carbon-reference/runtime-css.mjs)는 `heading-06`과 `heading-07` 및 같은 역할의 `productive` 별칭에 각각 50/42, 64/54를 적용한다. 배포 CSS는 기본 배율에서 각각 50.358px, 64.26px이다. 웹 문서가 지정한 `helper-text-01`과 `helper-text-02`는 부모 굵기와 관계없이 Regular(400)로 생성한다. 고정 JS 원본에는 두 역할의 굵기가 없다. 유동 보간은 기존 JS를 사용한다. [테스트](../references/carbon-reference/tests/reference.test.mjs)는 행간과 대체 글꼴이 다른 원본을 구분한다.
+
+[원본 글꼴 목록](../references/carbon-reference/node_modules/@carbon/type/scss/_font-family.scss)은 IBM Plex Mono·Serif 다음 순서에 `system-ui`를 둔다. JS는 Menlo·Georgia를 둬서 코드와 인용 6종의 표본 폭이 달랐다. 이제 두 계열은 원본 CSS에서 읽는다. 기존 소비자의 `--font-family-sans` 설정은 유지한다.
+
+기본 sans는 IBM Plex Sans를 첫 후보로 지정하고 앱에서 `--font-family-sans`를 바꿀 수 있다. 이전 측정에서는 Graphite의 첫 후보가 Arial이었다. 역할을 지정하지 않은 본문은 기본 16px에서 행간이 각각 16px, 24px다. `body-01`은 두 구현 모두 행간 20px다. 기본값의 차이는 그대로 기록한다. 공통 조건은 양쪽에 `system-ui, sans-serif`를 지정했다. 이 측정은 원본 SCSS의 reset·theme·layer·글자 규칙을 사용한다. IBM의 원격 웹폰트를 불러오지 않는다. 같은 CSS를 선언해도 한쪽에만 실제 웹폰트가 로드되면 글자 폭이 다를 수 있다. 특정 소비자 글꼴의 설치나 실제 표시를 보증하지 않는다. `text-rendering`과 `-webkit-font-smoothing`은 계산값을 비교했다. Firefox 전용 속성은 미확인이다. Svelte 0.113.1의 흰색 CSS에 같은 이름으로 존재하는 34개 글자 역할은 별도 참고 자료로 `svelte.json`에 기록했다.
+
+### 아이콘 원본과 갱신
+
+[아이콘 생성기](../scripts/component-reference/foundations/generate-icons.mjs)는 Apache-2.0인 `@carbon/icons-react` 11.91.0의 `lib/<이름>.js`에서 [측정한 크기](../scripts/component-reference/foundations/icon-sizes.json)의 도형만 추출한다. [라이선스](../LICENSE)와 IBM 저작권 표기를 유지한다. 생성물은 `src/lib/icons/`에 둔다. 원본을 변경할 때 `--check` 없이 생성기를 실행하고 빌드와 비교를 반복한다. 소비자에게 React 의존성을 추가하지 않는다.
+
+- `original-icons.json`은 `carbon-icons-svelte` 13.16.0과 IBM을 비교한다. 픽셀이 다른 44종 55개 조합은 16px 40개, 20px 9개, 24px 6개다. 16배 확대 시 45개는 한쪽이 완전히 차고 다른 쪽이 완전히 빈 픽셀이 있었다. 10개는 가장자리에서만 차이를 관찰했다. 그 차이의 원인이 안티앨리어싱뿐인지는 미확인이다.
+- `icons.json`은 같은 조건으로 Graphite 공개 경로를 검사한다. 교체한 55개 조합은 SVG 좌표계·도형·속성까지 일치했다. 내부에서 쓰는 정렬·경고·알림·검색 아이콘도 해당 크기만 연결했다. 예를 들어 구조화 목록의 ArrowUp은 16px, 데이터 테이블은 20px로 서로 다르다.
+- [공통 SVG](../src/lib/icons/CarbonGlyph.svelte)는 크기와 제목 바인딩, 접근성, SVG 속성을 유지한다. 사용자 지정 `viewBox`와 나머지 크기는 기존 Svelte에 맡긴다. 공개 경로는 `graphite-ui/icons/<이름>.js`다. 작업본 복사본에서 `npm pack --ignore-scripts`로 비교했다. 새 Svelte·선언 파일 90개와 관련 import를 기존 방식으로 돌린 대조군은 760,369바이트였다. 같은 시점의 전체 패키지는 777,740바이트로 압축 17,371바이트, 압축 해제 후 60,067바이트 늘었다. `package-size.json`은 이 시점의 기록이다. 소비 앱의 전송량은 미측정이다.

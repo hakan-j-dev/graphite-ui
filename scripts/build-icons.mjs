@@ -7,11 +7,15 @@ const source = dirname(
 );
 const output = fileURLToPath(new URL("../dist/icons/", import.meta.url));
 await mkdir(output, { recursive: true });
-// 아이콘 원본은 의존 패키지에 두고 소비자는 이 패키지의 공개 경로로 연결한다.
+// 패키지 안에 이식한 도형은 내부 컴포넌트와 공개 경로에서 함께 사용한다.
+const local = new Set(await readdir(output));
+const reexport = (path) => `export { default } from "${path}";\n`;
 for (const file of await readdir(source)) {
   if (!file.endsWith(".svelte")) continue;
   const name = file.slice(0, -7);
-  const code = `export { default } from "carbon-icons-svelte/lib/${file}";\n`;
-  await writeFile(join(output, `${name}.js`), code);
-  await writeFile(join(output, `${name}.d.ts`), code);
+  const original = `carbon-icons-svelte/lib/${file}`;
+  const runtime = local.has(file) ? `./${file}` : original;
+  await writeFile(join(output, `${name}.js`), reexport(runtime));
+  // 공개 타입은 이식한 아이콘도 원래 CarbonIconProps와 바인딩 계약을 유지한다.
+  await writeFile(join(output, `${name}.d.ts`), reexport(original));
 }

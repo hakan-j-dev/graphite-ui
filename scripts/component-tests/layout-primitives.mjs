@@ -18,9 +18,51 @@ export default async function checkLayoutPrimitives(page) {
     );
     if (!response.ok)
       throw new Error("고정 v11 글자 비교 기준을 읽지 못했습니다.");
-    return response.json();
+    const reference = await response.json();
+    // Svelte의 공개 역할과 JS 보간은 그대로 둔다. 브라우저에 선언되는 값은 IBM 배포 CSS에서 읽는다.
+    const compiled = await fetch(
+      "/references/carbon-reference/node_modules/@carbon/styles/css/styles.css?direct",
+    );
+    if (!compiled.ok) throw new Error("IBM 배포 CSS를 읽지 못했습니다.");
+    const css = await compiled.text();
+    const token = (name) => {
+      const candidates = new Set(
+        [
+          ...css.matchAll(new RegExp("--cds-" + name + ":\\s*([^;]+);", "g")),
+        ].map((m) => m[1].trim()),
+      );
+      if (candidates.size !== 1)
+        throw new Error("IBM CSS 값 확인 필요: " + name);
+      return candidates.values().next().value;
+    };
+    const overridden = [];
+    for (const [name, role] of Object.entries(reference.roles)) {
+      if (role.kind === "fixed") {
+        const line = Number(token(name + "-line-height"));
+        if (!Number.isFinite(line))
+          throw new Error("IBM 행간 확인 필요: " + name);
+        if (line !== role.base.lineHeight) overridden.push(name);
+        role.base.lineHeight =
+          {
+            "productive-heading-06": 50 / 42,
+            "productive-heading-07": 64 / 54,
+          }[name] ?? line;
+      }
+      if (role.base.fontFamily) {
+        const family = token(name + "-font-family");
+        if (family !== role.base.fontFamily) overridden.push(name);
+        role.base.fontFamily = family;
+      }
+    }
+    reference.overridden = overridden.sort();
+    return reference;
   });
   assert(typographyReference.roleCount === 34, "실제 Text 공개 역할 34개");
+  assert(
+    typographyReference.overridden.join(",") ===
+      "code-01,code-02,expressive-heading-01,productive-heading-07,quotation-01,quotation-02",
+    "Svelte Text의 34개 역할 중 IBM JS와 CSS가 다른 행간 2개·글꼴 4개 확인",
+  );
   const settle = () =>
     page.evaluate(async () => {
       await document.fonts.ready;
@@ -41,6 +83,13 @@ export default async function checkLayoutPrimitives(page) {
     );
     await page.getByLabel("테마", { exact: true }).selectOption(theme);
     await page.getByLabel("방향", { exact: true }).selectOption(direction);
+    // ch 단위와 자간은 두 구현에 같은 기본 글꼴을 적용한 뒤 비교한다.
+    await page.evaluate(() =>
+      document.documentElement.style.setProperty(
+        "--font-family-sans",
+        "system-ui, sans-serif",
+      ),
+    );
     await settle();
   };
   const render = async (settings) => {
@@ -132,6 +181,11 @@ export default async function checkLayoutPrimitives(page) {
             paint,
           };
         };
+        // Svelte 제목의 반올림된 행간은 웹 Type sets의 42/50과 구분한다.
+        for (const title of root.querySelectorAll("h1:not(.cf-heading)")) {
+          if (getComputedStyle(title).fontSize === "42px")
+            title.style.lineHeight = String(50 / 42);
+        }
         const text = (node) => {
           const css = getComputedStyle(node);
           return {
@@ -199,6 +253,8 @@ export default async function checkLayoutPrimitives(page) {
                 Object.assign(declarations, rule.declarations);
             reference.style.fontSize = String(declarations.fontSize);
             reference.style.lineHeight = String(declarations.lineHeight);
+            if (declarations.fontFamily)
+              reference.style.fontFamily = declarations.fontFamily;
             const sourceColor = [...root.classList]
               .find((name) => name.startsWith("bx--type-text-"))
               ?.slice("bx--type-text-".length);

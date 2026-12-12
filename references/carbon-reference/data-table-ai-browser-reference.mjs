@@ -35,7 +35,10 @@ for (const theme of ["white", "g100"]) {
   ).css;
   await writeFile(
     resolve(output, `${theme}-${build}.css`),
-    '@import "/static/fonts/fonts.css";\n' + css,
+    css.replaceAll(
+      "~@ibm/plex/",
+      "/references/carbon-reference/node_modules/@ibm/plex/",
+    ),
   );
 }
 const code = `

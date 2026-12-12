@@ -84,8 +84,11 @@
       rel="external"
       data-testid="rel-tag">사용자 rel</Tag
     >
-    <Tag href="#tag-destination" disabled data-testid="disabled-link"
-      >비활성 링크</Tag
+    <Tag
+      href="#tag-destination"
+      disabled
+      data-testid="disabled-link"
+      onclick={() => record("disabled-link")}>비활성 링크</Tag
     >
     <Tag icon={Star} data-testid="icon-tag">컴포넌트 아이콘</Tag>
     <Tag data-testid="slot-tag"

@@ -10,7 +10,7 @@
   import { motion, resolveDuration } from "@carbon/motion";
   import { getContext, setContext, tick, untrack } from "svelte";
   import { writable, readonly as readOnly } from "svelte/store";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
   import { formReset } from "../internal/form-reset.js";
   import {
@@ -170,7 +170,7 @@
           <input
             bind:this={ref}
             use:formReset={reset}
-            bind:value
+            {value}
             type="text"
             data-invalid={(!isFluid && showInvalid) || undefined}
             aria-invalid={showInvalid || undefined}
@@ -184,6 +184,10 @@
             {disabled}
             {readonly}
             {...rest}
+            oninput={(event) => {
+              value = event.currentTarget.value;
+              rest.oninput?.(event);
+            }}
             onfocus={(event) => {
               onfocus?.(event);
               if (selectTextOnFocus && !disabled)

@@ -2,7 +2,7 @@
   import { untrack, type Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import { motion, resolveDuration } from "@carbon/motion";
-  import CheckmarkFilled from "carbon-icons-svelte/lib/CheckmarkFilled.svelte";
+  import CheckmarkFilled from "../icons/CheckmarkFilled.svelte";
   import ErrorFilled from "carbon-icons-svelte/lib/ErrorFilled.svelte";
   import { progressBarAnimation } from "./progress-bar-animation.js";
 

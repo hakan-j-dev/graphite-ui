@@ -141,7 +141,11 @@ export default async function checkSelect(page) {
         "오류에서 경고 메시지 숨김",
       );
       await field.focus();
-      await page.waitForTimeout(100);
+      await field.evaluate(async (node) => {
+        await Promise.all(
+          node.getAnimations().map((animation) => animation.finished),
+        );
+      });
       assert(
         await field.evaluate((node) => {
           const color = document.createElement("span");

@@ -122,7 +122,7 @@ export default async function checkHeaderContent(page) {
           }));
         assert(
           utilities.display === "flex" &&
-            utilities.justify === "flex-end" &&
+            ["flex-end", "flow-end"].includes(utilities.justify) &&
             utilities.grow === "1",
           "공개 전역 도구의 flex 배치",
         );

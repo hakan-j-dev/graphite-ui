@@ -152,9 +152,20 @@ test("Notification의 서버 의미 구조와 공개 상태는 원본과 일치�
             tag: m[1],
             attrs: attrs(m[0]),
           }));
+        const expected = collect(render(Original, { props }).body);
+        // IBM v11에서는 이 세 아이콘에 32px 축소본과 다른 20px 전용 도형이 있다.
+        if (
+          name === "NotificationIcon" &&
+          ["error", "success", "warning"].includes(props.kind ?? "error")
+        ) {
+          const icon = expected.find((n) => n.tag === "svg");
+          assert.equal(icon.attrs.viewbox, "0 0 32 32");
+          assert.equal(icon.attrs.width, "20");
+          icon.attrs.viewbox = "0 0 20 20";
+        }
         assert.deepEqual(
           collect(render(Ported, { props }).body),
-          collect(render(Original, { props }).body),
+          expected,
           JSON.stringify({ name, ...props }),
         );
       }

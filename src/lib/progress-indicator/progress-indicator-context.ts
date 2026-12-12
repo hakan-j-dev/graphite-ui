@@ -41,10 +41,8 @@ export function progressStepClass(vertical: boolean, spaceEqually: boolean) {
     vertical
       ? "content-start inline-[initial] min-inline-[initial] min-block-(--cds-progress-indicator-vertical-step-min-height)"
       : [
-          "inline-(--cds-progress-indicator-step-width)",
-          spaceEqually
-            ? "grow min-inline-(--cds-progress-indicator-step-width)"
-            : "min-inline-(--cds-progress-indicator-step-min-width)",
+          "inline-(--cds-progress-indicator-step-width) min-inline-(--cds-progress-indicator-step-width)",
+          spaceEqually && "grow",
         ],
   ];
 }

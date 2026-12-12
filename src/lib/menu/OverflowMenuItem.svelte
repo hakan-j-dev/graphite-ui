@@ -54,9 +54,9 @@
   );
   const title = $derived(requireTitle && !children ? text : undefined);
   const linkAttributes = $derived({
-    href,
-    target: target || undefined,
-    rel: linkRel,
+    href: disabled ? undefined : href,
+    target: disabled ? undefined : target || undefined,
+    rel: disabled ? undefined : linkRel,
     "aria-disabled": disabled || undefined,
     title,
   });

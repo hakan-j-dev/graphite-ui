@@ -64,7 +64,7 @@ export function buttonClasses({
   const ghost = kind === "ghost" || kind === "danger-ghost";
   const outlined = kind === "tertiary" || kind === "danger-tertiary";
   return [
-    "cf-button type-sans relative inline-flex shrink-0 box-border m-0 border border-solid rounded-00 min-inline-0 min-block-(--button-height) text-start no-underline align-top cursor-pointer outline-none [transition:background_var(--button-transition-duration)_var(--button-transition-easing),box-shadow_var(--button-transition-duration)_var(--button-transition-easing),border-color_var(--button-transition-duration)_var(--button-transition-easing),outline_var(--button-transition-duration)_var(--button-transition-easing)] focus:border-(--cds-button-focus-color,var(--cds-focus)) focus:shadow-[inset_0_0_0_1px_var(--cds-button-focus-color,var(--cds-focus)),inset_0_0_0_3px_var(--cds-background)] [:disabled,[data-button-disabled=true]]:cursor-not-allowed [:disabled,[data-button-disabled=true]]:shadow-none motion-reduce:transition-none forced-colors:focus:outline-2 forced-colors:focus:outline-[Highlight] forced-colors:focus:outline-solid [&::-moz-focus-inner]:border-0 [&::-moz-focus-inner]:p-0 [&_path[data-icon-path=inner-path]]:fill-none",
+    "cf-button type-sans relative inline-flex shrink-0 box-border m-0 border border-solid rounded-00 min-inline-0 min-block-(--button-height) text-start no-underline align-top cursor-pointer outline-none [transition:background_var(--button-transition-duration)_var(--button-transition-easing),box-shadow_var(--button-transition-duration)_var(--button-transition-easing),border-color_var(--button-transition-duration)_var(--button-transition-easing),outline_var(--button-transition-duration)_var(--button-transition-easing)] focus:border-(--cds-button-focus-color,var(--cds-focus)) focus:shadow-[inset_0_0_0_1px_var(--cds-button-focus-color,var(--cds-focus)),inset_0_0_0_2px_var(--cds-background)] [:disabled,[data-button-disabled=true]]:cursor-not-allowed [:disabled,[data-button-disabled=true]]:shadow-none motion-reduce:transition-none forced-colors:focus:outline-2 forced-colors:focus:outline-[Highlight] forced-colors:focus:outline-solid [&::-moz-focus-inner]:border-0 [&::-moz-focus-inner]:p-0 [&_path[data-icon-path=inner-path]]:fill-none",
     buttonSizeClasses[size],
     expressive
       ? "type-body-compact-02 [--button-icon-size:var(--cds-icon-size-02)] [--button-line-height:calc(var(--cds-body-compact-02-line-height)*1em)]"
@@ -116,8 +116,8 @@ export function buttonIconClasses(
       ? "static self-center"
       : "absolute inset-e-05 inset-bs-[min(calc((var(--button-height)-var(--cds-icon-size-01))/2-1px),var(--button-padding-block-max))]",
     ghost && !iconOnly ? "ms-03" : "ms-0",
-    !iconOnly && !ghost && !["xs", "small", "field"].includes(size) && "mt-px",
-    kind === "ghost"
+    !iconOnly && !["xs", "small", "field"].includes(size) && "mt-px",
+    kind === "ghost" && iconOnly
       ? "fill-icon-primary in-[:disabled,[data-button-disabled=true]]:fill-icon-on-color-disabled"
       : "fill-current",
   ];

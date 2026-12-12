@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Graphite UI · Carbon 41종 대조</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.5 Arial,
+          sans-serif;
+        background: #f4f4f4;
+        color: #161616;
+      }
+      header {
+        background: #161616;
+        color: white;
+        padding: 14px 4vw;
+        font-weight: 600;
+      }
+      main {
+        max-width: 1550px;
+        margin: auto;
+        padding: 36px 4vw;
+      }
+      h1 {
+        font-size: clamp(24px, 3vw, 36px);
+        font-weight: 400;
+        margin: 0;
+      }
+      p {
+        margin: 8px 0 24px;
+        max-width: 72ch;
+        color: #525252;
+      }
+      nav,
+      label {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: end;
+      }
+      label {
+        display: grid;
+        font-size: 12px;
+        color: #525252;
+      }
+      nav {
+        gap: 12px;
+        margin: 0 0 24px;
+      }
+      button,
+      select {
+        font: inherit;
+        font-size: 14px;
+        border: 0;
+        border-bottom: 1px solid #8d8d8d;
+        min-height: 42px;
+        background: white;
+        padding: 0 16px;
+        cursor: pointer;
+      }
+      button {
+        background: #0f62fe;
+        color: white;
+        border: 0;
+      }
+      button:hover {
+        background: #0043ce;
+      }
+      :focus-visible {
+        outline: 2px solid #0f62fe;
+        outline-offset: 2px;
+      }
+      h2 {
+        font-size: 17px;
+        font-weight: 600;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 14px;
+        margin: 0;
+        padding: 12px 16px;
+        background: #e0e0e0;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px;
+        background: #e0e0e0;
+      }
+      article {
+        background: white;
+        min-width: 0;
+      }
+      .frame {
+        overflow: hidden;
+        margin: auto;
+        background: white;
+        max-width: 100%;
+      }
+      img {
+        width: 100%;
+        display: block;
+        transform-origin: top;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 18px;
+        table-layout: fixed;
+        font-variant-numeric: tabular-nums;
+        background: white;
+      }
+      th,
+      td {
+        padding: 10px 16px;
+        text-align: left;
+        border-bottom: 1px solid #e0e0e0;
+        overflow-wrap: anywhere;
+      }
+      th {
+        background: #e0e0e0;
+      }
+      aside {
+        margin-top: 16px;
+        border-inline-start: 3px solid #0f62fe;
+        padding: 12px 16px;
+        background: white;
+      }
+      small {
+        display: block;
+        margin: 20px 0;
+        color: #525252;
+      }
+      @media (max-width: 680px) {
+        section {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        th,
+        td {
+          padding: 8px;
+        }
+        nav {
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>Graphite UI &nbsp; / &nbsp; Carbon Core</header>
+    <main>
+      <h1>컴포넌트 41종 비교</h1>
+      <p>
+        같은 내용과 화면 너비로 렌더링한 결과입니다. 이미지 아래의 표는 실제
+        브라우저에서 측정한 값입니다.
+      </p>
+      <nav>
+        <label>컴포넌트<select id="name"></select></label>
+        <label
+          >화면 너비<select id="width">
+            <option>390</option>
+            <option selected>768</option>
+            <option>1280</option>
+          </select></label
+        >
+        <button id="prev">이전</button><button id="next">다음</button>
+      </nav>
+      <h2 aria-live="polite"></h2>
+      <section></section>
+      <table>
+        <thead>
+          <tr>
+            <th>측정 항목</th>
+            <th>IBM React</th>
+            <th>Graphite UI</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <aside>
+        흰색 테마의 대표 상태를 비교합니다. 표의 수치는 CSS 픽셀 단위입니다.
+        텍스트의 줄바꿈, 글꼴과 아이콘의 세부 모양은 그림에서 확인할 수
+        있습니다.
+      </aside>
+      <small
+        >Carbon React 및 Styles 1.118.0 · Graphite UI 개발본 · Svelte 0.113.1의
+        기본값을 기준으로 크기를 대응했습니다. 애니메이션은 캡처 시
+        정지했습니다.</small
+      >
+    </main>
+    <script>
+      const data = /* 결과 */ null;
+      const $ = (q) => document.querySelector(q);
+      const names = $("#name"),
+        width = $("#width");
+      const labels = {
+        width: "너비",
+        height: "높이",
+        font: "글자 크기",
+        color: "글자색",
+        fill: "아이콘 색",
+        bg: "배경색",
+        gap: "라벨 아래 간격",
+        labelWidth: "라벨 너비",
+        iconHeight: "아이콘 높이",
+        offset: "버튼과의 간격",
+        buttonHeight: "닫기 버튼 높이",
+        buttonWidth: "닫기 버튼 너비",
+        row: "본문 행 높이",
+        header: "제목 행 높이",
+        tableHeight: "표 높이",
+        separator: "행 구분선",
+        searchBorder: "검색창 아래 선",
+        expand: "펼침 버튼",
+        check: "선택 라벨",
+        sort: "정렬 버튼",
+        toolbar: "도구 막대 높이",
+      };
+      for (const { name } of data.names)
+        names.add(new Option(name, name.toLowerCase().replaceAll(" ", "-")));
+      names.value = "data-table";
+      function render() {
+        const key = names.value,
+          w = Number(width.value);
+        $("h2").textContent =
+          names.selectedIndex +
+          1 +
+          " / " +
+          names.length +
+          "　" +
+          names.selectedOptions[0].text +
+          " · " +
+          w +
+          "px";
+        const section = $("section");
+        section.replaceChildren();
+        const cases = ["react", "graphite"].map((kind) => {
+          const record = data.results.find(
+            (row) => row.kind === kind && row.width === w,
+          );
+          const imageKey =
+            w +
+            "-" +
+            kind +
+            (key === "modal"
+              ? "-modal"
+              : key === "data-table"
+                ? "-areas"
+                : "-core");
+          const [top, h] = record.frames[key] ?? [0, null];
+          const article = document.createElement("article");
+          const heading = document.createElement("h3");
+          heading.textContent = kind === "react" ? "IBM React" : "Graphite UI";
+          const frame = document.createElement("div");
+          frame.className = "frame";
+          frame.style.width = w + "px";
+          const image = new Image();
+          image.alt = heading.textContent + " " + key;
+          image.src = data.images[imageKey];
+          if (h) {
+            frame.style.aspectRatio = w + "/" + h;
+            image.style.marginTop = -((100 * top) / w) + "%";
+          }
+          frame.append(image);
+          article.append(heading, frame);
+          section.append(article);
+          return key === "data-table"
+            ? data.table.find((row) => row.kind === kind && row.width === w)
+            : record.cases.find((row) => row.name === key);
+        });
+        const body = $("tbody");
+        body.replaceChildren();
+        for (const [name, label] of Object.entries(labels)) {
+          if (
+            cases[0][name] === undefined ||
+            (key === "data-table" && name === "width")
+          )
+            continue;
+          const row = body.insertRow();
+          row.insertCell().textContent = label;
+          for (const entry of cases) {
+            const value = entry[name];
+            row.insertCell().textContent = Array.isArray(value)
+              ? value.join(" × ")
+              : value;
+          }
+        }
+      }
+      for (const field of [names, width]) field.onchange = render;
+      for (const [id, offset] of [
+        ["#prev", -1],
+        ["#next", 1],
+      ])
+        $(id).onclick = () => {
+          names.selectedIndex =
+            (names.selectedIndex + offset + names.length) % names.length;
+          render();
+        };
+      render();
+    </script>
+  </body>
+</html>

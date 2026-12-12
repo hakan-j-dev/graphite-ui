@@ -81,7 +81,7 @@
         size={16}
         aria-label={expandIconDescription}
         class={[
-          "fill-layer-selected-inverse [transition:transform_var(--table-expand-duration)_var(--table-expand-easing)] motion-reduce:transition-none",
+          "fill-layer-selected-inverse [transition:rotate_var(--table-expand-duration)_var(--table-expand-easing)] motion-reduce:transition-none",
           isExpanded ? "rotate-270" : "rotate-90",
         ]}
       />

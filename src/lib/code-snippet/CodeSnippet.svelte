@@ -388,7 +388,7 @@
       aria-multiline={type === "multi" ? "true" : undefined}
       aria-label={ariaLabel ?? codeLabel}
       class={[
-        "cf-code-container relative inline-full min-inline-0 pointer-events-auto",
+        "cf-code-container relative min-inline-0 pointer-events-auto",
         type === "single"
           ? [
               "flex items-center block-full overflow-x-auto ps-05",
@@ -396,7 +396,7 @@
               codeSnippetHorizontalMask,
             ]
           : [
-              "order-1 min-block-full max-block-full overflow-y-auto [transition:max-height_var(--code-snippet-duration)_var(--code-snippet-easing)] motion-reduce:transition-none focus-within:outline-2 focus-within:outline-solid focus-within:outline-focus focus-within:outline-offset-0 [@media_screen_and_(prefers-contrast)]:focus-within:outline-dotted",
+              "order-1 inline-full min-block-full max-block-full overflow-y-auto [transition:max-height_var(--code-snippet-duration)_var(--code-snippet-easing)] motion-reduce:transition-none focus-within:outline-2 focus-within:outline-solid focus-within:outline-focus focus-within:outline-offset-0 [@media_screen_and_(prefers-contrast)]:focus-within:outline-dotted",
               expanded && "pb-05",
               codeSnippetMultiMask,
               topFade

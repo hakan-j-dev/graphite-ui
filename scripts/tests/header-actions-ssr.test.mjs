@@ -168,13 +168,44 @@ test("헤더 행동·패널 링크·그룹·구분자의 서버 계약은 고정
               "</Item>",
           );
           const { default: Fixture } = await server.ssrLoadModule(file);
-          results.push(semantic(render(Fixture).body));
+          const html = render(Fixture).body;
+          const actual = semantic(html);
+          if (
+            name === "HeaderGlobalAction" &&
+            "iconDescription" in props &&
+            !original
+          ) {
+            // v11 HeaderGlobalAction은 설명이 있는 IconButton이다. 기존 Svelte와 같은 버튼·읽기 이름을 유지하고, 독립 툴팁은 새 구조까지 확인한다.
+            const tooltipId = html.match(/aria-labelledby="([^"]+)"/)?.[1];
+            assert.ok(tooltipId);
+            assert.ok(
+              actual.elements.some(
+                ({ tag, attrs }) =>
+                  tag === "span" &&
+                  attrs.some(([k, v]) => k === "role" && v === "tooltip") &&
+                  attrs.some(([k, v]) => k === "id" && v === tooltipId),
+              ),
+            );
+            assert.deepEqual(
+              actual.elements.map((el) => el.tag),
+              ["span", "span", "button", "span"],
+            );
+            assert.deepEqual(actual.elements[0].attrs, [
+              ["role", "presentation"],
+            ]);
+            assert.deepEqual(actual.elements[1].attrs, []);
+            assert.deepEqual(actual.elements[2], results[0].elements[0]);
+            assert.deepEqual(actual.names, results[0].names);
+            assert.equal(actual.text, results[0].text);
+          }
+          results.push(actual);
         }
-        assert.deepEqual(
-          results[1],
-          results[0],
-          name + " " + JSON.stringify(props),
-        );
+        if (name !== "HeaderGlobalAction" || !("iconDescription" in props))
+          assert.deepEqual(
+            results[1],
+            results[0],
+            name + " " + JSON.stringify(props),
+          );
         count++;
       }
     assert.equal(count, 31);

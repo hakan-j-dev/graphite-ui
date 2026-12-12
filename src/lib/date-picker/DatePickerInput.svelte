@@ -7,7 +7,7 @@
   import { getContext, onDestroy, tick, untrack } from "svelte";
   import Calendar from "carbon-icons-svelte/lib/Calendar.svelte";
   import Close from "carbon-icons-svelte/lib/Close.svelte";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
   import InputDecorator from "../internal/InputDecorator.svelte";
   import {
@@ -17,6 +17,7 @@
     datePickerAIClearStatusClasses,
     datePickerGenericDecoration,
   } from "./date-picker-ai.js";
+  import { isCompositionKey } from "../internal/composition.js";
   import { formReset } from "../internal/form-reset.js";
   import {
     buildFieldIds,
@@ -52,6 +53,7 @@
     class: className,
     oninput,
     onchange,
+    onkeydowncapture,
     onkeydown,
     onfocus,
     onblur,
@@ -309,8 +311,17 @@
         });
         onchange?.(event);
       }}
+      onkeydowncapture={(event) => {
+        onkeydowncapture?.(event);
+        if (!isCompositionKey(event)) return;
+        // flatpickr의 네이티브 리스너가 Enter를 날짜 확정으로 처리하기 전에 막는다.
+        // 입력기의 기본 동작은 유지하고 전달받은 콜백은 한 번만 실행한다.
+        event.stopImmediatePropagation();
+        onkeydown?.(event);
+      }}
       onkeydown={(event) => {
         onkeydown?.(event);
+        if (event.defaultPrevented || isCompositionKey(event)) return;
         if (event.key === "Escape") context.escape(event);
         if (!readonly && event.key === "ArrowDown" && context.focusCalendar())
           event.preventDefault();

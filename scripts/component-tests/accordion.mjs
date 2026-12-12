@@ -274,6 +274,12 @@ export default async function checkAccordion(page) {
     "RTL 시작 정렬",
   );
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForFunction(
+    () =>
+      globalThis.document
+        .querySelector(".cf-accordion-skeleton-text > span")
+        ?.getAnimations().length === 0,
+  );
   assert(
     (await page
       .locator(".cf-accordion-skeleton-text > span")

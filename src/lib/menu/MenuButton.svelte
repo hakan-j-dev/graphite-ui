@@ -59,6 +59,9 @@
     ...rest
   }: MenuButtonProps = $props();
   const generatedId = $props.id();
+  $effect.pre(() => {
+    if (disabled && open) open = false;
+  });
   const menuId = `${generatedId}-menu`;
   let buttonRef = $state<HTMLAnchorElement | HTMLButtonElement | null>(null);
   $effect(() => {

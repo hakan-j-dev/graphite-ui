@@ -100,8 +100,14 @@
   bind:expanded
   expandable={!persistent}
   size={size ??
-    ($toolbarSize === "xs" ? "sm" : $toolbarSize === "sm" ? "lg" : "xl")}
-  searchClass={["min-inline-0", persistent ? "flex-1" : "ms-auto", searchClass]}
+    ($toolbarSize === "xs" ? "xs" : $toolbarSize === "sm" ? "sm" : "xl")}
+  searchClass={[
+    "min-inline-0",
+    persistent
+      ? "flex-1 [&_.cf-search-input]:border-0 [@media(any-hover:hover)]:[&_.cf-search-input:not(:disabled):hover]:bg-field-hover [&_.cf-search-input:not(:disabled):active]:bg-field-hover [&_.cf-search-input:not(:disabled):not(:placeholder-shown)]:bg-field-hover"
+      : "ms-auto",
+    searchClass,
+  ]}
   onfocus={focus}
   onblur={(event) => {
     onblur?.(event);

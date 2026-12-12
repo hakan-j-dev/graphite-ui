@@ -108,8 +108,13 @@
     page?: number;
     virtualize?: DataTableVirtualize;
     scrollContainerRef?: HTMLDivElement | null;
+    tableHeaderClearSortLabel?: string;
     tableHeaderTranslateWithId?: (id: TableHeaderTranslationId) => string;
     cell?: Snippet<[CellSlot]>;
+    rowActions?: Snippet<
+      [{ row: Row; rowIndex: number; rowSelected: boolean; disabled: boolean }]
+    >;
+    rowActionsLabel?: string;
     cellHeader?: Snippet<[{ header: DataTableHeader<Row> }]>;
     descriptionChildren?: Snippet<[{ props: { class: string } }]>;
     titleChildren?: Snippet<[{ props: { class: string } }]>;
@@ -219,9 +224,12 @@
     page = 0,
     virtualize,
     scrollContainerRef = $bindable<HTMLDivElement | null>(null),
+    tableHeaderClearSortLabel = "Clear sorting for this column",
     tableHeaderTranslateWithId,
     cell,
     cellHeader,
+    rowActions,
+    rowActionsLabel = "Actions",
     descriptionChildren,
     titleChildren,
     expandIcon,
@@ -262,6 +270,7 @@
     if (batchExpansion) expandable = true;
   });
   const id = generatedId;
+  const batchActionsActive = writable(false);
   const selectedStore = writable<readonly unknown[]>(
     untrack(() => selectedRowIds),
   );
@@ -433,19 +442,44 @@
     expandableIds.length > 0 && expandableIds.every((id) => expanded.has(id)),
   );
   const columns = $derived(
-    visibleHeaders.length + Number(selection) + Number(expansion),
+    visibleHeaders.length +
+      Number(selection) +
+      Number(expansion) +
+      Number(Boolean(rowActions)),
   );
   const sizes = $derived(tableSizeClasses[size ?? "medium"]);
   const motionStyle = `--table-duration: ${resolveDuration("fast-01")}; --table-easing: ${motion("entrance", "productive")}`;
-  const controlSize = "block-[calc(var(--table-row-height)-1px)]";
+  const compact = $derived(size === "xs" || size === "compact");
+  const tall = $derived(size === "xl" || size === "tall");
+  const selectionCell = $derived([
+    "p-0",
+    expansion ? "inline-08 min-inline-08" : "inline-09 min-inline-09",
+    tall
+      ? "align-top pt-(--cds-data-table-selection-xl-padding-block-start)"
+      : "align-middle",
+  ]);
+  const controlSize = $derived([
+    "flex items-center [&_.cf-checkbox>label]:inline-[calc(var(--cds-spacing-07)-var(--cds-spacing-02))] [&_.cf-checkbox>label]:before:mt-[calc(var(--cds-spacing-01)/2)] [&_.cf-checkbox>label]:after:-mt-01",
+    expansion ? "justify-center" : "ps-05",
+    compact
+      ? "[&_.cf-checkbox>label]:block-[calc(var(--cds-spacing-06)-1px)]"
+      : "[&_.cf-checkbox>label]:block-06",
+  ]);
   const cellBase =
     "border-bs border-be align-middle [transition:background-color_var(--table-duration)_var(--table-easing)] motion-reduce:[transition:none]";
   const cellNormal =
-    "border-bs-layer border-be-border-subtle [@media(any-hover:hover)]:group-hover/row:border-bs-layer-hover [@media(any-hover:hover)]:group-hover/row:border-be-layer-hover";
+    "border-bs-layer border-be-data-table-border [@media(any-hover:hover)]:group-hover/row:border-bs-layer-hover [@media(any-hover:hover)]:group-hover/row:border-be-layer-hover";
   const cellSelected =
     "text-text-primary [@media(any-hover:hover)]:group-hover/row:border-bs-layer-selected-hover [@media(any-hover:hover)]:group-hover/row:border-be-layer-selected-hover";
-  const expandButton =
-    "flex block-[calc(var(--table-row-height)-1px)] inline-full items-center justify-center border-0 bg-transparent text-icon-primary cursor-pointer focus:outline-2 focus:-outline-offset-2 focus:outline-focus";
+  const expandButton = $derived([
+    "absolute inset-s-03 flex inline-07 items-center justify-center border-0 bg-transparent text-icon-primary cursor-pointer focus:outline-2 focus:-outline-offset-2 focus:outline-focus",
+    compact ? "block-06" : "block-07",
+    tall
+      ? "inset-bs-(--cds-data-table-expand-xl-padding-block-start)"
+      : "inset-bs-1/2 -translate-y-1/2",
+  ]);
+  const expandIconClass = (active: boolean) =>
+    `[transition:rotate_var(--cds-data-table-sort-duration)_var(--cds-data-table-sort-easing)] motion-reduce:transition-none ${active ? "rotate-270" : "rotate-90"}`;
   $effect(() => {
     selectedStore.set(selectedRowIds);
     if (resetRangeOnEmpty && !selectedRowIds.length) rangeAnchor = null;
@@ -481,6 +515,7 @@
   }
   setContext<DataTableContext>("carbon:DataTable", {
     batchSelectedIds: selectedStore,
+    batchActionsActive,
     tableRows: rowsStore,
     tableSize: sizeStore,
     resetSelectedRowIds,
@@ -504,6 +539,16 @@
       ? false
       : header.sort === true || typeof header.sort === "function" || sortable;
   }
+  function nextSortDirection(header: DataTableHeader<Row>): DataTableDirection {
+    const current = header.key === sortKey ? sortDirection : "none";
+    if (current === "none") return "ascending";
+    if (current === "ascending") return "descending";
+    return (header.sortAlways ?? sortAlways) ? "ascending" : "none";
+  }
+  // 저수준 TableHeader에는 정렬 해제 단계가 없다. 기존 번역 키는 그대로 둔다.
+  function clearSortLabel() {
+    return tableHeaderClearSortLabel;
+  }
   function sortHeader(header: DataTableHeader<Row>, event: MouseEvent) {
     const control = event.currentTarget;
     if (
@@ -515,15 +560,7 @@
     emit("click", onclick, { header });
     let next: DataTableDirection | undefined;
     if (isSortable(header)) {
-      const current = header.key === sortKey ? sortDirection : "none";
-      next =
-        current === "none"
-          ? "ascending"
-          : current === "ascending"
-            ? "descending"
-            : (header.sortAlways ?? sortAlways)
-              ? "ascending"
-              : "none";
+      next = nextSortDirection(header);
       const key = next === "none" ? null : header.key;
       if (emit("sort", onsort, { key, direction: next }, true)) {
         sortKey = key;
@@ -641,7 +678,7 @@
     };
     const click = (event: MouseEvent) => {
       const target = getTableEventTarget(event, node);
-      if (!target) return;
+      if (!target || target.closest("[data-table-row-actions]")) return;
       const rowElement = getTableEventRow(target, node);
       if (!rowElement) return;
       const row = scopedRows[Number(rowElement.dataset.rowIndex)];
@@ -770,14 +807,14 @@
 <div
   {...attributes}
   class={[
-    "cf-data-table-container min-inline-0",
+    "cf-data-table-container min-inline-0 pt-01",
     useStaticWidth && "inline-auto",
     className,
   ]}
   style={motionStyle}
 >
   {#if title || description || titleChildren || descriptionChildren}<div
-      class="bg-layer p-05"
+      class="bg-layer px-05 pt-05 pb-06"
     >
       {#if titleChildren}{@render titleChildren({
           props: { class: "type-heading-03" },
@@ -785,10 +822,13 @@
           {title}
         </h4>{/if}
       {#if descriptionChildren}{@render descriptionChildren({
-          props: { class: "type-body-compact-01" },
+          props: {
+            class:
+              "type-body-compact-01 text-text-secondary md:max-inline-[50ch] lg:max-inline-[80ch]",
+          },
         })}{:else if description}<p
           id={`${id}-description`}
-          class="type-body-compact-01 mt-03"
+          class="type-body-compact-01 text-text-secondary md:max-inline-[50ch] lg:max-inline-[80ch]"
         >
           {description}
         </p>{/if}
@@ -831,13 +871,14 @@
       {#if caption}<caption class="sr-only">{caption}</caption>{/if}
       {#if fixedLayout || visibleHeaders.some((header) => header.width || header.minWidth)}<colgroup
         >
-          {#if expansion}<col class="inline-09" />{/if}{#if selection}<col
-              class="inline-09"
+          {#if expansion}<col class="inline-08" />{/if}{#if selection}<col
+              class={expansion ? "inline-08" : "inline-09"}
             />{/if}
           {#each visibleHeaders as header (header.key)}<col
               style:width={header.width}
               style:min-width={header.minWidth}
             />{/each}
+          {#if rowActions}<col />{/if}
         </colgroup>{/if}
       <thead
         class={[
@@ -848,7 +889,7 @@
           {#if expansion}<th
               scope="col"
               id={`${id}-expand`}
-              class="inline-09 p-0 align-middle"
+              class="relative inline-08 min-inline-08 p-0 align-middle"
               >{#if batchExpansion}<button
                   type="button"
                   class={expandButton}
@@ -865,11 +906,11 @@
                       row: undefined,
                       props: {
                         "aria-hidden": "true",
-                        class: allExpanded ? "rotate-90" : "",
+                        class: expandIconClass(allExpanded),
                       },
                     })}{:else}<ChevronRight
                       size={16}
-                      class={allExpanded ? "rotate-90" : ""}
+                      class={expandIconClass(allExpanded)}
                       aria-hidden="true"
                     />{/if}</button
                 >{:else}<span class="sr-only">Expand rows</span>{/if}</th
@@ -877,16 +918,14 @@
           {#if selection}<th
               scope="col"
               class={[
-                "inline-09 p-0 align-middle",
+                selectionCell,
                 selectionCellClick &&
                   !selectionDisabled &&
                   selectableIds.length > 0 &&
                   "cursor-pointer [@media(any-hover:hover)]:hover:bg-layer-selected-hover",
               ]}
               use:selectionHeader
-              >{#if batchSelection && !radio}<div
-                  class={["flex items-center justify-center", controlSize]}
-                >
+              >{#if batchSelection && !radio}<div class={controlSize}>
                   <Checkbox
                     id={selectAllId}
                     labelText={selectAllLabel}
@@ -904,13 +943,20 @@
             >{/if}
           {#each visibleHeaders as header (header.key)}<TableHeader
               id={`${id}-${header.key}`}
+              actions={header.actions}
               sortable={!header.empty && isSortable(header)}
               active={sortKey === header.key}
               {sortDirection}
-              translateWithId={tableHeaderTranslateWithId}
+              translateWithId={nextSortDirection(header) === "none"
+                ? clearSortLabel
+                : tableHeaderTranslateWithId}
               columnAlign={header.columnAlign}
               onclick={(event) => sortHeader(header, event)}
               class={[
+                expansion &&
+                  selection &&
+                  header === visibleHeaders[0] &&
+                  "ps-03!",
                 header.headerClass,
                 header.empty && header.columnMenu && "inline-09 p-0",
               ]}
@@ -927,6 +973,9 @@
                     header.value ?? header.label ?? "",
                   )}{/if}{/if}
             </TableHeader>{/each}
+          {#if rowActions}<th scope="col" class="inline-px p-0"
+              ><span class="sr-only">{rowActionsLabel}</span></th
+            >{/if}
         </tr></thead
       >
       <tbody
@@ -942,7 +991,10 @@
           {@const row = entry.row}
           {@const rowIndex = first + index}
           {@const rowSelected = selected.has(row.id)}
-          {@const rowExpanded = expanded.has(row.id)}
+          {@const rowExpanded = expanded.has(row.id) && !noExpand.has(row.id)}
+          {@const visibleIndex = hideMode
+            ? matchedRows.findIndex((item) => item.id === row.id)
+            : rowIndex}
           {@const cellState = rowSelected
             ? [
                 cellSelected,
@@ -955,15 +1007,20 @@
               ]
             : highlighted.has(row.id)
               ? "border-bs-layer-hover border-be-layer-hover text-text-primary"
-              : cellNormal}
-          {@const visibleIndex = hideMode
-            ? matchedRows.findIndex((item) => item.id === row.id)
-            : rowIndex}
+              : zebra
+                ? [
+                    visibleIndex % ZEBRA_PERIOD === ZEBRA_ODD
+                      ? "border-bs-layer-accent border-be-layer-accent"
+                      : "border-bs-layer border-be-layer",
+                    "[@media(any-hover:hover)]:group-hover/row:border-bs-layer-hover [@media(any-hover:hover)]:group-hover/row:border-be-layer-hover",
+                  ]
+                : cellNormal}
           <tr
             data-row={row.id}
             data-row-id={row.id}
             data-row-index={rowIndex}
             data-parent-row={expansion ? true : undefined}
+            data-table-expanded={(expansion && rowExpanded) || undefined}
             hidden={hideMode && !matchedIds.has(row.id)}
             aria-selected={selection ? rowSelected : undefined}
             class={[
@@ -974,6 +1031,10 @@
                 !excluded.has(row.id) &&
                 "cursor-pointer",
               sizes,
+              expansion &&
+                !rowSelected &&
+                !highlighted.has(row.id) &&
+                "[@media(any-hover:hover)]:[&:first-of-type:not(:hover)>td]:border-bs-border-subtle [@media(any-hover:none)]:[&:first-of-type>td]:border-bs-border-subtle",
               expansion &&
                 (rowSelected
                   ? "[@media(any-hover:hover)]:[&:has(+tr[data-child-row]:hover)]:bg-layer-selected-hover [@media(any-hover:hover)]:[&:has(+tr[data-child-row]:hover)>td]:border-bs-layer-selected-hover [@media(any-hover:hover)]:[&:has(+tr[data-child-row]:hover)>td]:border-be-layer-selected-hover"
@@ -997,7 +1058,11 @@
           >
             {#if expansion}<td
                 data-row-expansion
-                class={[cellBase, cellState, "inline-09 p-0"]}
+                class={[
+                  cellBase,
+                  cellState,
+                  "relative inline-08 min-inline-08 p-0",
+                ]}
                 >{#if !noExpand.has(row.id)}<button
                     type="button"
                     class={expandButton}
@@ -1012,19 +1077,19 @@
                         row,
                         props: {
                           "aria-hidden": "true",
-                          class: rowExpanded ? "rotate-90" : "",
+                          class: expandIconClass(rowExpanded),
                         },
                       })}{:else}<ChevronRight
                         size={16}
-                        class={rowExpanded ? "rotate-90" : ""}
+                        class={expandIconClass(rowExpanded)}
                         aria-hidden="true"
                       />{/if}</button
                   >{/if}</td
               >{/if}
             {#if selection}<td
                 data-row-selection
-                class={[cellBase, cellState, "inline-09 p-0"]}
-                ><div class={["flex items-center justify-center", controlSize]}>
+                class={[cellBase, cellState, selectionCell]}
+                ><div class={controlSize}>
                   {#if radio && !excluded.has(row.id)}<RadioButton
                       id={`${id}-${row.id}`}
                       name={inputName}
@@ -1063,6 +1128,12 @@
                 class={[
                   cellBase,
                   cellState,
+                  expansion &&
+                    selection &&
+                    cellIndex === 0 &&
+                    !header.cellClass &&
+                    "ps-03!",
+                  tall && "align-top! py-05",
                   header.cellClass ??
                     (header.empty && header.columnMenu
                       ? "inline-09 p-0"
@@ -1084,20 +1155,46 @@
                   )}{/if}
               </td>
             {/each}
+            {#if rowActions}
+              <td data-table-row-actions class={[cellBase, cellState, "p-0"]}>
+                <div
+                  inert={$batchActionsActive}
+                  class="flex items-center justify-end"
+                >
+                  {@render rowActions({
+                    row,
+                    rowIndex,
+                    rowSelected,
+                    disabled: $batchActionsActive,
+                  })}
+                </div>
+              </td>
+            {/if}
           </tr>
           {#if expansion}<tr
               id={`${id}-expanded-${row.id}`}
               data-child-row
-              hidden={!rowExpanded ||
-                noExpand.has(row.id) ||
+              aria-hidden={!rowExpanded || undefined}
+              inert={!rowExpanded}
+              hidden={(!rowExpanded &&
+                (virtualActive || noExpand.has(row.id))) ||
                 (hideMode && !matchedIds.has(row.id))}
-              >{#if rowExpanded && !noExpand.has(row.id)}<td
+              class={!rowExpanded ? "block-0" : undefined}
+              >{#if rowExpanded}<td
                   colspan={columns}
-                  class="border-be border-be-border-subtle bg-layer px-05 py-05"
-                  ><div class="ps-07">
+                  class={[
+                    "border-be border-be-border-subtle bg-layer pe-05 pt-05 pb-06 shadow-[0_1px_var(--cds-border-subtle)] [@media(any-hover:hover)]:[[data-table-expanded]:hover+tr>&]:bg-layer-hover [@media(any-hover:hover)]:hover:bg-layer-hover",
+                    selection
+                      ? "ps-(--cds-data-table-expanded-control-padding)"
+                      : "ps-(--cds-data-table-expanded-padding)",
+                  ]}
+                  ><div>
                     {@render expandedRow?.({ row, rowSelected })}
                   </div></td
-                >{/if}</tr
+                >{:else}
+                <!-- 접힌 내용은 만들지 않는다. 빈 셀이 부모 행 사이의 테두리 두께를 유지한다. -->
+                <td colspan={columns} class="border-0 p-0 bg-layer-hover"></td>
+              {/if}</tr
             >{/if}
         {/each}
         {#if virtualActive && last < scopedRows.length && virtualConfig}<tr
@@ -1113,7 +1210,7 @@
               ></td>{/if}{#each visibleHeaders as header, index (header.key)}<td
                 class={["px-05", header.columnAlign === "end" && "text-end"]}
                 >{@render footerCell({ header, index })}</td
-              >{/each}</tr
+              >{/each}{#if rowActions}<td aria-hidden="true"></td>{/if}</tr
           ></tfoot
         >{/if}
     </table>

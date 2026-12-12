@@ -18,12 +18,12 @@ export default async function checkHeaderSearch(page) {
       JSON.parse(await page.getByTestId("header-search-events").textContent());
   const open = async (name) => {
     const frame = page.getByTestId(`${name}-frame`);
-    if (
-      (await frame
-        .getByRole("button", { name: "Search", exact: true })
-        .getAttribute("aria-expanded")) === "false"
-    )
-      await frame.getByRole("button", { name: "Search", exact: true }).click();
+    const trigger = frame.getByRole("button", {
+      name: name === "basic" ? "일반 헤더 검색" : "rich 헤더 검색",
+      exact: true,
+    });
+    if ((await trigger.getAttribute("aria-expanded")) === "false")
+      await trigger.click();
   };
   for (const width of [390, 768, 1280])
     for (const theme of ["white", "g100"]) {
@@ -180,7 +180,10 @@ export default async function checkHeaderSearch(page) {
       await page.getByLabel("검색 지연", { exact: true }).selectOption("0");
       await open("rich");
       assert(
-        (await rich.getAttribute("role")) === "combobox" &&
+        (await page
+          .getByRole("listbox", { name: "rich 헤더 검색", exact: true })
+          .isVisible()) &&
+          (await rich.getAttribute("role")) === "combobox" &&
           (await rich.getAttribute("aria-expanded")) === "true",
         "rich combobox와 목록 연결",
       );
@@ -259,8 +262,8 @@ export default async function checkHeaderSearch(page) {
       );
       await rich.press("ArrowDown");
       assert(
-        (await rich.getAttribute("aria-activedescendant")) === "rich-alpha",
-        "고정 원본은 hidden 항목도 탐색 후보에 포함",
+        !(await rich.getAttribute("aria-activedescendant")),
+        "결과가 없으면 숨은 항목을 활성화하지 않음",
       );
       await rich.press("Escape");
       assert(
@@ -385,9 +388,12 @@ export default async function checkHeaderSearch(page) {
       await richFrame
         .getByRole("button", { name: "Clear search input", exact: true })
         .click();
+      await page.keyboard.press("Escape");
       await button("상위 대화상자 열기").click();
       const dialog = page.getByRole("dialog");
-      await dialog.getByRole("button", { name: "Search", exact: true }).click();
+      await dialog
+        .getByRole("button", { name: "대화상자 헤더 검색", exact: true })
+        .click();
       await page.getByTestId("dialog-search").fill("대화상자");
       assert(
         (await dialog.getByRole("menu").count()) === 1,
@@ -404,7 +410,9 @@ export default async function checkHeaderSearch(page) {
       const portal = page
         .locator("[data-floating-portal]")
         .filter({ has: page.getByTestId("portal-search") });
-      await portal.getByRole("button", { name: "Search", exact: true }).click();
+      await portal
+        .getByRole("button", { name: "포털 안 헤더 검색", exact: true })
+        .click();
       await page.getByTestId("portal-search").fill("포털");
       assert(
         (await portal.getByRole("menu").count()) === 1,

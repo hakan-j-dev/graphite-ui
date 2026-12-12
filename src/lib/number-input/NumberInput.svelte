@@ -79,7 +79,7 @@
   import Add from "carbon-icons-svelte/lib/Add.svelte";
   import Subtract from "carbon-icons-svelte/lib/Subtract.svelte";
   import EditOff from "carbon-icons-svelte/lib/EditOff.svelte";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
   import {
     defaultNumber,

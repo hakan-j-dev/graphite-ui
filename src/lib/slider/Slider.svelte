@@ -45,7 +45,7 @@
 
 <script lang="ts">
   import { tick, untrack } from "svelte";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
   import SliderMarksView from "./SliderMarks.svelte";
   import SliderValueTooltip from "./SliderValueTooltip.svelte";

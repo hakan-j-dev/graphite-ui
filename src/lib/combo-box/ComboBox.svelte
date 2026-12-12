@@ -8,10 +8,11 @@
 </script>
 
 <script lang="ts" generics="Item extends ComboBoxItem">
+  import { isCompositionKey } from "../internal/composition.js";
   import { getContext, onDestroy, tick, untrack } from "svelte";
   import { motion, resolveDuration } from "@carbon/motion";
   import Checkmark from "carbon-icons-svelte/lib/Checkmark.svelte";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
   import ListBoxSurface from "../list-box/ListBoxSurface.svelte";
   import ListBoxFieldContainer from "../list-box/ListBoxFieldContainer.svelte";
@@ -254,6 +255,10 @@
   });
   const motionStyle = `--list-box-duration:${resolveDuration("fast-01")};--list-box-menu-duration:${resolveDuration("fast-02")};--list-box-easing:${motion("standard", "productive")}`;
 
+  // 외부 상태 변경으로 닫을 때는 선택이나 사용자 조작에 의한 닫기 이벤트를 만들지 않는다.
+  $effect.pre(() => {
+    if ((disabled || readonly) && open) open = false;
+  });
   function close(trigger: ComboBoxClose) {
     if (open) {
       open = false;
@@ -600,8 +605,10 @@
     event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement },
   ) {
     onkeydown?.(event);
+    if (event.defaultPrevented || isCompositionKey(event)) return;
+    if (event.key === "Escape" && open) event.preventDefault();
     event.stopPropagation();
-    if (readonly) return;
+    if (disabled || readonly) return;
     if (
       event.key === "Enter" ||
       event.key === "ArrowDown" ||
@@ -720,7 +727,7 @@
           ? "sr-only"
           : isFluid
             ? "type-label-01 absolute z-1 inset-bs-[calc(var(--cds-spacing-04)+1px)] inset-s-05 flex items-center block-05 inline-[calc(100%-2rem)] m-0 overflow-x-auto whitespace-nowrap scrollbar-none [&::-webkit-scrollbar]:hidden"
-            : "type-label-01 block mb-03",
+            : "type-label-01 inline-block align-baseline mb-03",
         disabled ? "text-text-disabled" : "text-text-secondary",
         isFluid && labelChildren && "gap-03 overflow-visible",
       ]}
@@ -967,7 +974,7 @@
       aria-posinset={actualIndex === undefined ? undefined : actualIndex + 1}
       data-virtual-index={menuState.isMeasured ? actualIndex : undefined}
       onclick={(event) => {
-        if (item.disabled) {
+        if (disabled || readonly || item.disabled) {
           event.stopPropagation();
           return;
         }

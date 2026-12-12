@@ -11,9 +11,10 @@
 </script>
 
 <script lang="ts" generics="Item extends MultiSelectItem">
+  import { isCompositionKey } from "../internal/composition.js";
   import { getContext, setContext, onDestroy, tick, untrack } from "svelte";
   import { motion, resolveDuration } from "@carbon/motion";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
   import Checkbox from "../checkbox/Checkbox.svelte";
   import ListBoxSurface from "../list-box/ListBoxSurface.svelte";
@@ -454,8 +455,13 @@
   $effect(() => {
     if (!filterable) fieldRef = buttonFieldRef;
   });
+  // 읽기 전용일 때는 목록을 살펴볼 수 있다. 비활성으로 전환하면 포털도 함께 닫는다.
+  $effect.pre(() => {
+    if (disabled && open) open = false;
+  });
   function isItemDisabled(item: Entry) {
     return !!(
+      disabled ||
       item.disabled ||
       (hasMaxSelectedItems && item.isSelectAll) ||
       (isAtSelectionCap && !item.checked)
@@ -555,7 +561,7 @@
     index: number,
     itemDisabled: boolean,
   ) {
-    if (itemDisabled) {
+    if (disabled || itemDisabled) {
       event.stopPropagation();
       return;
     }
@@ -658,25 +664,43 @@
     });
     if (detail) onscrollend?.(new CustomEvent("scrollend", { detail }));
   }
+  function openField() {
+    open = true;
+    const selected = itemsToUse.findIndex(
+      (item) => item.checked && !item.isSelectAll,
+    );
+    if (selected >= 0) {
+      highlightedIndex = selected;
+      highlightOrigin = "keyboard";
+    }
+  }
   function handleFieldKeydown(
     event: KeyboardEvent & {
       currentTarget: EventTarget & HTMLButtonElement;
     },
   ) {
     onkeydown?.(event);
+    if (event.defaultPrevented || isCompositionKey(event)) return;
+    if (event.key === "Escape" && open) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
     if (disabled) return;
     if ([" ", "Enter", "ArrowUp", "ArrowDown"].includes(event.key))
       event.preventDefault();
     if (event.key === " " || event.key === "Enter") {
       if (open) selectHighlightedItem(highlightedIndex, event.shiftKey);
-      else open = true;
+      else openField();
     } else if (event.key === "Tab") close("escape-key");
     else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       if (event.altKey) {
         if (event.key === "ArrowDown" && !open) open = true;
         else if (event.key === "ArrowUp" && open) close("escape-key");
       } else {
-        if (!open) open = true;
+        if (!open) {
+          openField();
+          if (highlightedIndex >= 0) return;
+        }
         change(event.key === "ArrowDown" ? NEXT_ITEM : PREVIOUS_ITEM);
       }
     } else if (event.key === "Escape") close("escape-key");
@@ -706,11 +730,18 @@
     event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement },
   ) {
     onkeydown?.(event);
+    if (event.defaultPrevented || isCompositionKey(event)) return;
+    if (event.key === "Escape" && open) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
     event.stopPropagation();
-    if (readonly && (event.key === "Backspace" || event.key === "Delete"))
+    if (
+      disabled ||
+      (readonly && (event.key === "Backspace" || event.key === "Delete"))
+    )
       return;
     if (event.key === "Enter") {
-      if (event.isComposing) return;
       event.preventDefault();
       if (open) selectHighlightedItem(highlightedIndex, event.shiftKey);
     } else if (event.key === "Tab") close("escape-key");
@@ -924,7 +955,7 @@
             ? "type-body-compact-01 m-0 me-02 text-text-secondary"
             : isFluid
               ? "type-label-01 absolute z-1 inset-bs-[calc(var(--cds-spacing-04)+1px)] inset-s-05 flex items-center block-05 inline-[calc(100%-2rem)] m-0 overflow-x-auto whitespace-nowrap scrollbar-none [&::-webkit-scrollbar]:hidden"
-              : "type-label-01 block mb-03 text-text-secondary",
+              : "type-label-01 inline-block align-baseline mb-03 text-text-secondary",
         disabled && "text-text-disabled",
         isFluid && labelChildren && "gap-03 overflow-visible",
       ]}

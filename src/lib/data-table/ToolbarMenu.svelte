@@ -1,6 +1,6 @@
 <script lang="ts">
   import { getContext, onDestroy, type ComponentProps } from "svelte";
-  import Settings from "carbon-icons-svelte/lib/Settings.svelte";
+  import Settings from "../icons/Settings.svelte";
   import OverflowMenu from "../menu/OverflowMenu.svelte";
   import type { ToolbarContext } from "./data-table-context.js";
   let {

@@ -2,6 +2,8 @@
 
 2026-10-28에 공식 [사용 지침](https://www.carbondesignsystem.com/building-blocks/core/components/accordion/guidelines), [규격](https://www.carbondesignsystem.com/building-blocks/core/components/accordion/specifications), [접근성](https://www.carbondesignsystem.com/building-blocks/core/components/accordion/accessibility), [Svelte API와 예시](https://svelte.carbondesignsystem.com/components/Accordion.md)를 직접 확인했다. 디자인 문서의 갱신일은 2026-09-09다. 온라인 문서와 설치한 패키지의 버전은 구분한다.
 
+내용에 포커스가 있을 때 외부에서 항목을 닫으면 다음 프레임에 제목 버튼으로 포커스를 돌린다. 이미 다른 요소로 이동했거나 항목이 비활성화된 경우에는 이동하지 않는다.
+
 ## 기준과 구현
 
 - 동작 기준은 `carbon-components-svelte` 0.113.1의 `Accordion.svelte`, `AccordionItem.svelte`, `AccordionSkeleton.svelte`다. 열림 문맥, 그룹·개별 비활성, 지연 마운트와 이벤트 경로를 대조했다.

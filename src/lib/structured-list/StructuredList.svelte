@@ -14,6 +14,7 @@
     multiple?: boolean;
     icon?: StructuredListIcon;
     children?: Snippet;
+    onclear?: (event: CustomEvent<null>) => void;
     onchange?: (event: CustomEvent<Value | Value[]>) => void;
   };
 </script>
@@ -21,7 +22,7 @@
 <script lang="ts" generics="Value extends string = string">
   import { onDestroy, onMount, setContext, untrack } from "svelte";
   import { get, readonly, writable } from "svelte/store";
-  import CheckmarkFilled from "carbon-icons-svelte/lib/CheckmarkFilled.svelte";
+  import CheckmarkFilled from "../icons/CheckmarkFilled.svelte";
   import {
     structuredListBase,
     structuredListContext,
@@ -37,6 +38,7 @@
     multiple = false,
     icon = CheckmarkFilled,
     children,
+    onclear,
     onchange,
     class: className,
     ...rest
@@ -93,10 +95,11 @@
     previousSelected = bound;
     // 공개 store를 직접 갱신해도 바인딩이 만든 같은 proxy로 정규화한다.
     if (!Object.is(next, bound)) selectedValue.set(bound);
-    if (changed && mounted && !fromProp)
-      onchange?.(
-        new CustomEvent("change", { detail: bound as Value | Value[] }),
-      );
+    if (changed && mounted && !fromProp) {
+      if (bound === undefined)
+        onclear?.(new CustomEvent("clear", { detail: null }));
+      else onchange?.(new CustomEvent("change", { detail: bound }));
+    }
     fromProp = false;
   });
   onDestroy(unsubscribe);
@@ -140,12 +143,16 @@
 
 <!-- Copyright IBM Corp. 2016, 2026. Apache-2.0: LICENSE -->
 <div
-  role={selection ? undefined : "table"}
-  {...rest}
-  class={[structuredListBase, className]}
-  data-selection={selection}
-  data-condensed={condensed}
-  data-flush={flush}
+  class="cf-structured-list-scroll relative min-inline-0 max-inline-full overflow-x-auto"
 >
-  {@render children?.()}
+  <div
+    role={selection ? undefined : "table"}
+    {...rest}
+    class={[structuredListBase, className]}
+    data-selection={selection}
+    data-condensed={condensed}
+    data-flush={flush}
+  >
+    {@render children?.()}
+  </div>
 </div>

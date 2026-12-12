@@ -18,7 +18,11 @@
 <div
   {...attributes}
   inert={$active}
-  class={["flex min-inline-0 inline-full items-center justify-end", className]}
+  class={[
+    "relative flex min-inline-0 inline-full items-center justify-end",
+    $active && "invisible",
+    className,
+  ]}
 >
   {@render children?.()}
 </div>

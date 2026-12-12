@@ -151,6 +151,12 @@ export default async function checkUiShellNav(page) {
         ),
         "마지막 항목 이탈 close detail",
       );
+      await trigger.press("ArrowDown");
+      await alpha.press("Enter");
+      assert(
+        (await trigger.getAttribute("aria-expanded")) === "false",
+        "하위 링크 Enter는 메뉴 닫기",
+      );
       await trigger.press("Enter");
       assert(
         await trigger.evaluate((node) => node === document.activeElement),

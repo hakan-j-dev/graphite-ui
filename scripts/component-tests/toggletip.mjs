@@ -199,10 +199,32 @@ export default async function checkToggletip(page) {
               "유한한 원본 최대 너비 배치",
             );
             const actual = portal ? geometry.actual : direction;
-            const expected =
-              align === "center"
-                ? actual
-                : `${actual}-${["top", "bottom"].includes(actual) ? (align === "start" ? "left" : "right") : align === "start" ? "top" : "bottom"}`;
+            // 인라인은 논리 방향을 유지하고, 포털은 LTR의 물리 좌표로 바꾼다.
+            const edge = ["top", "bottom"].includes(actual)
+              ? portal
+                ? align === "start"
+                  ? "left"
+                  : "right"
+                : align
+              : align === "start"
+                ? "top"
+                : "bottom";
+            const expected = align === "center" ? actual : `${actual}-${edge}`;
+            if (
+              !portal &&
+              ["top", "bottom"].includes(actual) &&
+              align !== "center"
+            ) {
+              const anchor = await trigger().boundingBox();
+              const offset =
+                align === "start"
+                  ? geometry.x - anchor.x
+                  : anchor.x + anchor.width - geometry.x - geometry.width;
+              assert(
+                Math.abs(offset + 4) < 1,
+                `트리거와 설명 가장자리 간격: ${offset}`,
+              );
+            }
             assert(
               geometry.align === expected &&
                 geometry.portal === portal &&

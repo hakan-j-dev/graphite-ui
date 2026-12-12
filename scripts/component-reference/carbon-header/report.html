@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Graphite UI · 헤더 검증</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f4f4;
+        color: #161616;
+        font:
+          14px/1.55 Arial,
+          sans-serif;
+      }
+      header {
+        background: #161616;
+        color: white;
+        padding: 14px 5vw;
+        border-bottom: 3px solid #0f62fe;
+      }
+      main {
+        margin: auto;
+        width: min(90vw, 1360px);
+        padding: 30px 0;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 28px;
+        font-weight: 500;
+      }
+      h2 {
+        margin-top: 24px;
+        font-size: 18px;
+      }
+      p {
+        color: #525252;
+        margin-top: 6px;
+      }
+      strong {
+        font-weight: 600;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 22px 0 10px;
+        align-items: end;
+      }
+      button,
+      select {
+        font: inherit;
+        border: none;
+        cursor: pointer;
+        border-bottom: 1px solid #8d8d8d;
+        height: 42px;
+        padding: 0 13px;
+      }
+      select {
+        display: block;
+        margin-top: 4px;
+        background: #fff;
+      }
+      button {
+        background: #0f62fe;
+        color: white;
+      }
+      button:hover {
+        background: #0353e9;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 2px solid #0f62fe;
+        outline-offset: 2px;
+      }
+      #run {
+        font-size: 16px;
+        margin-top: 8px;
+      }
+      section {
+        margin-top: 10px;
+      }
+      figure {
+        margin: 0 0 6px;
+        background: white;
+        padding-bottom: 8px;
+      }
+      figcaption {
+        padding: 8px 12px;
+        color: #393939;
+        background: #e0e0e0;
+        border-left: 4px solid #8d8d8d;
+      }
+      figure:last-child figcaption {
+        border-color: #0f62fe;
+      }
+      .frame {
+        overflow: auto;
+      }
+      img {
+        display: block;
+        outline: 1px solid #e0e0e0;
+        outline-offset: -1px;
+      }
+      #notes {
+        background: #fff;
+        border-left: 3px solid #0f62fe;
+        padding: 12px;
+        margin: 12px 0;
+        color: #393939;
+      }
+      table {
+        border-collapse: collapse;
+        background: white;
+        width: 100%;
+        table-layout: fixed;
+        text-align: left;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 8px 12px;
+        border-bottom: 1px solid #e0e0e0;
+        overflow-wrap: anywhere;
+      }
+      th {
+        background: #e0e0e0;
+      }
+      tr.changed {
+        background: #edf5ff;
+      }
+      tr.failed {
+        background: #fff1f1;
+      }
+      details {
+        margin-top: 15px;
+      }
+      summary {
+        cursor: pointer;
+      }
+      footer {
+        color: #525252;
+        margin-top: 28px;
+      }
+      @media (max-width: 700px) {
+        main {
+          width: 96vw;
+        }
+        th,
+        td {
+          padding: 6px 3px;
+          font-size: 12px;
+        }
+        h1 {
+          font-size: 23px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header><strong>Graphite UI</strong>　/　UI Shell　/　Header</header>
+    <main>
+      <h1>헤더 버튼과 메뉴 비교</h1>
+      <div id="run"></div>
+      <p id="summary"></p>
+      <p>
+        제품명은 ‘제품’입니다. 같은 화면 너비와 테마에서 조작한 뒤 캡처했습니다.
+        넓은 화면은 가로로 스크롤할 수 있습니다.
+      </p>
+      <nav>
+        <label>영역<select id="mode"></select></label>
+        <label>화면 너비<select id="width"></select></label>
+        <label>헤더<select id="theme"></select></label>
+        <label>조작 상태<select id="state"></select></label>
+        <button id="prev">이전</button><button id="next">다음</button>
+      </nav>
+      <h2 id="title"></h2>
+      <section></section>
+      <p id="pixels"></p>
+      <div id="notes"></div>
+      <h2>측정값</h2>
+      <p>
+        파란색은 원본과 다른 값, 연한 빨간색은 자동 검사 실패입니다. 색상과 크기
+        수치는 브라우저에서 직접 읽었습니다.
+      </p>
+      <table>
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+      <footer>
+        <p>
+          전역 도구 · 상단 탐색은 IBM React 1.118.0과 비교합니다. 자동 패널
+          버튼과 검색은 Svelte 0.113.1 고정판과 비교합니다. 두 원본의 규격이
+          다른 항목은 별도 설명을 표시합니다.
+        </p>
+        <p>
+          헤더 내부 조작별 CSS와 아이콘 영역을 검사합니다. 전체 화면 픽셀
+          차이에는 원본 기본 글꼴과 Graphite 기본 글꼴의 차이도 포함됩니다. SVG
+          바깥의 채움과 실제 경로의 채움을 따로 표시합니다.
+        </p>
+      </footer>
+    </main>
+    <script>
+      const { results, images } = /* 측정 */ null;
+      const q = (selector) => document.querySelector(selector);
+      const controls = ["mode", "width", "theme", "state"].map((s) =>
+        q("#" + s),
+      );
+      const modes = {
+        global: "전역 도구와 메뉴 버튼",
+        nav: "탐색과 햄버거",
+        default: "현재 페이지 기본 설정",
+        action: "자동 패널 버튼",
+        search: "검색",
+      };
+      const states = {
+        base: "기본 상태",
+        hover: "첫 버튼 위에 마우스",
+        press: "알림 버튼 누르는 중",
+        focus: "알림 키보드 포커스",
+        open: "열림",
+        closed: "닫힘",
+        textHover: "도움말 위에 마우스",
+        textFocus: "도움말 키보드 포커스",
+        menuHover: "메뉴 위에 마우스",
+        dropdown: "관리 메뉴 열림",
+        nameHover: "제품명 위에 마우스",
+        linkHover: "회원 위에 마우스",
+        escape: "Escape로 닫기",
+        selection: "기본 선택",
+        results: "검색 결과",
+        cleared: "검색어 지움",
+      };
+      const targets = {
+        header: "헤더",
+        menu: "햄버거",
+        brand: "제품명",
+        global: "알림",
+        disabled: "설정 · 비활성",
+        tooltip: "설명",
+        panel: "패널",
+        icon: "알림",
+        text: "도움말",
+        mixed: "내 계정",
+        account: "운영자 메뉴",
+        help: "도움말",
+        nav: "탐색",
+        current: "일정",
+        link: "회원",
+        dropdown: "관리",
+        item: "계정",
+        add: "추가",
+        search: "검색 버튼",
+        input: "검색 입력",
+        result: "첫 결과",
+      };
+      const fields = {
+        width: "너비",
+        height: "높이",
+        x: "가로 위치",
+        y: "세로 위치",
+        background: "배경",
+        color: "글자색",
+        font: "글자 크기",
+        contrast: "명암비",
+        family: "글꼴",
+        smoothing: "글자 다듬기",
+        rendering: "글자 렌더링",
+        line: "행간",
+        weight: "굵기",
+        iconWidth: "아이콘 너비",
+        iconHeight: "아이콘 높이",
+        fill: "실제 경로의 채움",
+        svg: "SVG 채움",
+        border: "테두리 색",
+        shadow: "그림자",
+        outline: "외곽선",
+        transition: "전환",
+        focus: "포커스",
+        disabled: "비활성",
+        expanded: "펼침",
+        current: "현재 항목",
+        pressed: "누름",
+        text: "문구",
+        pixels: "다른 픽셀",
+      };
+      const labels = { ...states, ...modes, white: "밝은색", g100: "어두운색" };
+      const previous = !!results[0].before;
+      const count = results.filter((r) => r.errors.length).length;
+      q("#run").textContent =
+        results.length +
+        "개 조합　" +
+        (previous
+          ? "수정 전 실패 " +
+            results.filter((r) => r.before.errors.length).length +
+            "개　→　"
+          : "") +
+        "현재 실패 " +
+        count +
+        "개";
+      const equal = results.filter((r) => r.pixels.total === 0).length;
+      const regions = results.flatMap((r) => Object.values(r.pixels.controls));
+      q("#summary").textContent =
+        "전체 캡처 일치 " +
+        equal +
+        " / " +
+        results.length +
+        "장　아이콘 영역 일치 " +
+        regions.filter((n) => !n).length +
+        " / " +
+        regions.length +
+        "개　원본과 다른 픽셀이 있는 화면 " +
+        (results.length - equal) +
+        "장";
+      function create(tag, parent, text) {
+        const n = document.createElement(tag);
+        parent.append(n);
+        if (text !== undefined) n.textContent = text;
+        return n;
+      }
+      function render(index) {
+        const r = results[index];
+        const source =
+          r.kind === "react" ? "IBM React 1.118.0" : "Carbon Svelte 0.113.1";
+        let possible = results;
+        for (const select of controls) {
+          const field = select.id;
+          select.replaceChildren();
+          for (const x of new Set(possible.map((item) => item[field])))
+            select.add(new Option(labels[x] ?? x + "px", x));
+          select.value = r[field];
+          possible = possible.filter((item) => item[field] === r[field]);
+        }
+        q("#title").textContent =
+          index +
+          1 +
+          " / " +
+          results.length +
+          "　" +
+          modes[r.mode] +
+          " · " +
+          states[r.state];
+        const section = q("section");
+        section.replaceChildren();
+        const entries = [
+          [source, r.source, r.metrics[0]],
+          ...(r.before
+            ? [["Graphite · 수정 전", r.before.image, r.before.metrics]]
+            : []),
+          ["Graphite · 현재", r.image, r.metrics[1]],
+        ];
+        for (const [label, src] of entries) {
+          const fig = create("figure", section);
+          create("figcaption", fig, label);
+          const frame = create("div", fig);
+          frame.className = "frame";
+          const image = create("img", frame);
+          image.src = images[src];
+          image.alt = label + " " + states[r.state];
+          image.width = r.width;
+          if (!["nav", "default"].includes(r.mode))
+            image.onload = () => (frame.scrollLeft = r.width);
+        }
+        if (r.alternate) {
+          const fig = create("figure", section);
+          create(
+            "figcaption",
+            fig,
+            "IBM React 1.118.0 · 검색 아이콘을 넣은 전역 버튼",
+          );
+          const frame = create("div", fig);
+          frame.className = "frame";
+          const image = create("img", frame);
+          image.src = images[r.alternate];
+          image.width = r.width;
+          image.alt = "IBM 전역 검색 버튼";
+          image.onload = () => (frame.scrollLeft = r.width);
+          section.children[0].after(fig);
+        }
+        const metrics = r.pixels;
+        q("#pixels").textContent =
+          "전체 캡처에서 색이 다른 픽셀　" +
+          (previous ? r.before.pixels.total + " → " : "") +
+          metrics.total +
+          " / " +
+          metrics.area +
+          "　" +
+          Object.entries(metrics.controls)
+            .map(([key, n]) => targets[key] + " 영역 " + n)
+            .join(" · ");
+        if (metrics.searchPositioned != null)
+          q("#pixels").textContent +=
+            "　" +
+            (r.alternate
+              ? "IBM 전역 버튼과 원위치에서 " + metrics.searchAligned + "개 · "
+              : "") +
+            "위치 반영 후 " +
+            metrics.searchPositioned +
+            "개";
+        q("#notes").textContent =
+          (r.errors.length
+            ? "검사 실패 " + r.errors.length + "건"
+            : "측정 조건 " + r.checked + "개 통과") +
+          "　" +
+          [...new Set(r.notes.map((n) => n[2]))].join(" · ");
+        q("thead").replaceChildren();
+        q("tbody").replaceChildren();
+        const head = create("tr", q("thead"));
+        for (const label of ["항목", ...entries.map((e) => e[0])])
+          create("th", head, label);
+        for (const name of Object.keys(r.metrics[0]))
+          for (const prop of Object.keys(fields)) {
+            const values = entries.map((e) => e[2][name]?.[prop]);
+            if (prop === "pixels")
+              values.splice(
+                0,
+                values.length,
+                0,
+                ...(previous ? [r.before.pixels.controls[name]] : []),
+                r.pixels.controls[name],
+              );
+            if (
+              values.every((v) => v == null) ||
+              (prop === "pixels" && values.at(-1) == null)
+            )
+              continue;
+            const tr = create("tr", q("tbody"));
+            if (values[0] !== values.at(-1)) tr.className = "changed";
+            if (r.errors.some((e) => e[0] === name && e[1] === prop))
+              tr.className = "failed";
+            for (const v of [targets[name] + " · " + fields[prop], ...values])
+              create("td", tr, v ?? "—");
+          }
+        q("#prev").onclick = () =>
+          render((index - 1 + results.length) % results.length);
+        q("#next").onclick = () => render((index + 1) % results.length);
+      }
+      for (const select of controls)
+        select.onchange = () => {
+          let choices = results;
+          for (const c of controls) {
+            const filtered = choices.filter((x) => String(x[c.id]) === c.value);
+            if (filtered.length) choices = filtered;
+          }
+          render(results.indexOf(choices[0]));
+        };
+      render(results.findIndex((x) => x.key === "global-g100-390-hover"));
+    </script>
+  </body>
+</html>

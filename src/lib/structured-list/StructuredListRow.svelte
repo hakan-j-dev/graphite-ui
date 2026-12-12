@@ -17,7 +17,7 @@
   import { getContext } from "svelte";
   import { readable, writable } from "svelte/store";
   import { motion, resolveDuration } from "@carbon/motion";
-  import CheckmarkFilled from "carbon-icons-svelte/lib/CheckmarkFilled.svelte";
+  import CheckmarkFilled from "../icons/CheckmarkFilled.svelte";
   import StructuredListCell from "./StructuredListCell.svelte";
   import {
     structuredListContext,

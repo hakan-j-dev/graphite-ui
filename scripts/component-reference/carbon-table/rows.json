@@ -1,0 +1,5 @@
+[
+  { "id": "a", "name": "다람", "group": "서부", "count": 10 },
+  { "id": "b", "name": "나무", "group": "동부", "count": 2 },
+  { "id": "c", "name": "가람", "group": "동부", "count": 5 }
+]

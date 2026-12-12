@@ -28,7 +28,15 @@ export function generateColors(snapshot) {
   const { values, layerSets } = snapshot.themes;
   const layer = (level) =>
     Object.fromEntries(
-      entries(layerSets).map(([name, tokens]) => {
+      entries({
+        ...layerSets,
+        // _data-table.scss의 본문 경계는 배경보다 한 단계 안쪽의 토큰을 쓴다.
+        "data-table-border": [
+          "border-subtle-01",
+          "border-subtle-02",
+          "border-subtle-03",
+        ],
+      }).map(([name, tokens]) => {
         const token = tokens[level - 1];
         for (const theme of Object.values(values)) {
           if (!Object.keys(theme.colors).some((name) => kebab(name) === token))
@@ -68,7 +76,13 @@ export function generateColors(snapshot) {
     ...values.white.components,
   }).map(kebab);
   const tailwind = Object.fromEntries(
-    [...new Set([...themeTokens, ...Object.keys(layerSets)])]
+    [
+      ...new Set([
+        ...themeTokens,
+        ...Object.keys(layerSets),
+        "data-table-border",
+      ]),
+    ]
       .sort()
       .map((name) => [`--color-${name}`, `var(--cds-${name})`]),
   );
@@ -128,6 +142,14 @@ export function generateType(snapshot) {
           ? "var(--font-serif)"
           : "var(--font-sans)";
     rootStyle.fontFamily = family;
+    // 도움말은 웹 Type sets의 Regular를 적용해 부모 제목의 굵기를 상속하지 않는다.
+    if (name === "helperText01" || name === "helperText02")
+      rootStyle.fontWeight = snapshot.typography.fontWeights.regular;
+    // Carbon 웹 Type sets의 고정 행간. 배포 CSS가 반올림한 배율 대신 원래 비율을 사용한다.
+    if (name === "heading06" || name === "productiveHeading06")
+      rootStyle.lineHeight = 50 / 42;
+    if (name === "heading07" || name === "productiveHeading07")
+      rootStyle.lineHeight = 64 / 54;
     const cssStyle = {};
     for (const [property, value] of entries(rootStyle)) {
       if (value === undefined || typeof value === "object")
@@ -171,6 +193,7 @@ export function generateType(snapshot) {
       `var(--cds-font-weight-${kebab(weight)})`;
   }
   const fonts = {
+    "--font-sans": `var(--font-family-sans, ${snapshot.typography.fontFamilies.sans})`,
     "--font-mono": snapshot.typography.fontFamilies.mono,
     "--font-serif": snapshot.typography.fontFamilies.serif,
   };
@@ -188,8 +211,9 @@ export function generateType(snapshot) {
         "@carbon/styles",
         "carbon-components-svelte",
       ],
-      "고정·유동 글자 전체와 컴포넌트 SCSS의 글자 규격을 생성한다. 기본 sans 서체는 앱의 --font-sans를 따르고 명시한 컴포넌트 글꼴 계열은 원본을 유지한다. 원본에 없는 굵기는 상속한다.",
+      "고정·유동 글자 전체와 컴포넌트 SCSS의 글자 규격을 생성한다. 기본 sans 서체는 IBM Plex Sans이며 앱의 --font-family-sans로 바꿀 수 있다. 명시한 컴포넌트 글꼴 계열은 원본을 유지한다. 도움말의 굵기와 큰 제목의 행간은 웹 Type sets를 따른다.",
     ) +
+    `@layer base {\n  :where(body) {\n${declarations(snapshot.typography.rendering, "    ")}\n  }\n}\n\n` +
     block("@theme", fonts) +
     "\n" +
     block(":root", base) +
@@ -229,6 +253,10 @@ export function generateFoundations(snapshot) {
   };
   const root = {
     ...snapshot.componentStyles.properties,
+    // Carbon 웹 Popover > Specifications > Structure의 최대 너비.
+    "--cds-popover-max-inline-size": "22rem",
+    // Carbon 웹 Structured list > Specifications > Structure의 공통 최소 너비.
+    "--cds-structured-list-min-inline-size": "31.25rem",
     "--cds-grid-gutter": grid.gutter,
     "--cds-grid-columns": breakpoints[0][1].columns,
     "--cds-grid-margin": breakpoints[0][1].margin,

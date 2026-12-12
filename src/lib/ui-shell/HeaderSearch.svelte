@@ -14,9 +14,11 @@
   import { setContext, tick, onDestroy, untrack } from "svelte";
   import { writable } from "svelte/store";
   import { SvelteSet } from "svelte/reactivity";
+  import HeaderIconTooltip from "./HeaderIconTooltip.svelte";
   import SearchIcon from "carbon-icons-svelte/lib/Search.svelte";
   import Close from "carbon-icons-svelte/lib/Close.svelte";
   import SkeletonText from "../skeleton/SkeletonText.svelte";
+  import { isCompositionKey } from "../internal/composition.js";
   import { dismiss, isOutsideClick } from "../portal/portal.js";
   import { fuzzyMatch } from "../search/search-menu-fuzzy.js";
   import {
@@ -28,6 +30,8 @@
     HeaderSearchProps,
     HeaderSearchResult,
   } from "./header-search.js";
+  const buttonClass =
+    "cf-header-search-button flex shrink-0 items-center justify-center inline-size-lg block-full in-[.cf-ui-header-utilities]:min-block-size-lg border border-transparent p-0 in-[.cf-ui-header-utilities]:pb-01 bg-transparent text-icon-primary cursor-pointer outline-none hover:bg-background-hover focus:border-focus focus:outline-1 focus:outline-solid focus:outline-focus focus:-outline-offset-2 active:bg-background-active";
   const INITIAL_RESULT_INDEX = 0;
   const NEXT_OPTION = 1;
   const PREVIOUS_OPTION = -1;
@@ -69,6 +73,8 @@
   const inputId = `${id}-input`,
     labelId = `${id}-label`,
     menuId = `${id}-menu`;
+  let openButton = $state<HTMLButtonElement | null>(null);
+  let closeButton = $state<HTMLButtonElement | null>(null);
   let refSearch: HTMLDivElement | null = $state(null),
     menuRef: HTMLDivElement | null = $state(null);
   let menuDismissed = $state(false),
@@ -148,9 +154,15 @@
   function close(trigger: "escape-key" | "outside-click" | "select") {
     onclose?.(new CustomEvent("close", { detail: { trigger } }));
   }
+  function collapse() {
+    active = false;
+    void tick().then(() => {
+      if (!active) openButton?.focus();
+    });
+  }
   function reset() {
     cancelSearch();
-    active = false;
+    collapse();
     value = "";
     selectedResultIndex = 0;
     menuDismissed = false;
@@ -191,11 +203,14 @@
       primaryItemIds.delete(itemId);
     },
   });
-  // 고정 원본은 hidden 항목도 탐색 후보에 넣고 aria-disabled 항목만 제외한다.
   function getOptionElements() {
     return Array.from(
       menuRef?.querySelectorAll<HTMLElement>('[role="option"]') ?? [],
-    ).filter((option) => option.getAttribute("aria-disabled") !== "true");
+    ).filter(
+      (option) =>
+        option.getAttribute("aria-disabled") !== "true" &&
+        option.getClientRects().length > 0,
+    );
   }
   function moveActive(step: number) {
     const options = getOptionElements();
@@ -253,7 +268,7 @@
           menuDismissed = true;
           highlightedId.set(null);
         } else if (value === "") {
-          active = false;
+          collapse();
           close("escape-key");
         } else {
           cancelSearch();
@@ -266,12 +281,14 @@
     event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement },
   ) {
     onkeydown?.(event);
+    if (isCompositionKey(event)) return;
     if (richMenu) {
       handleRichKeydown(event);
       return;
     }
     switch (event.key) {
       case "Enter":
+        event.preventDefault();
         selectResult();
         break;
       case "ArrowDown":
@@ -292,7 +309,7 @@
         break;
       case "Escape":
         if (value === "") {
-          active = false;
+          collapse();
           close("escape-key");
         }
         cancelSearch();
@@ -332,29 +349,32 @@
   data-header-search-size={size}
   data-active={active || undefined}
   class={[
-    "cf-header-search relative flex inline-full block-size-lg text-text-primary ms-03 [transition:max-width_var(--cds-header-search-duration)_var(--cds-header-search-easing),background_var(--cds-header-search-duration)_var(--cds-header-search-easing)]",
+    "cf-header-search relative flex inline-full block-size-lg text-text-primary ms-03 [transition:max-width_var(--cds-header-search-duration)_var(--cds-header-search-easing),background_var(--cds-header-search-duration)_var(--cds-header-search-easing)] motion-reduce:transition-none",
     active
-      ? "bg-layer max-inline-(--cds-header-search-max-width) outline-2 outline-solid outline-focus -outline-offset-2"
-      : "bg-background max-inline-size-lg",
+      ? "bg-layer max-inline-(--cds-header-search-max-width) mobile:in-[.cf-ui-header]:ms-0 mobile:in-[.cf-ui-header]:max-inline-full outline-2 outline-solid outline-focus -outline-offset-2"
+      : "bg-background min-inline-size-lg max-inline-size-lg shrink-0",
   ]}
 >
   <label for={inputId} id={labelId} class="sr-only">{labelText}</label>
   <div
-    class="flex grow border-be border-border-subtle"
+    class="flex min-inline-0 grow border-be border-border-subtle"
     aria-owns={active ? menuId : undefined}
     aria-haspopup="menu"
   >
     <button
       type="button"
-      aria-label="Search"
+      bind:this={openButton}
+      aria-label={labelText}
       aria-expanded={active}
       tabindex={active ? -1 : 0}
-      class={[
-        "cf-header-search-button flex shrink-0 items-center justify-center inline-size-lg block-full border border-transparent p-0 bg-transparent text-icon-secondary cursor-pointer outline-none hover:bg-background-hover focus:border-focus focus:outline-1 focus:outline-solid focus:outline-focus focus:-outline-offset-2 active:bg-background-active",
-        active && "pointer-events-none border-0",
-      ]}
-      onclick={() => (active = true)}><Icon size={20} title="Search" /></button
+      class={[buttonClass, active && "pointer-events-none border-0"]}
+      onclick={() => (active = true)}><Icon size={20} /></button
     >
+    <HeaderIconTooltip
+      anchor={active ? null : openButton}
+      label={labelText}
+      align="end"
+    />
     <input
       bind:this={ref}
       type="text"
@@ -374,13 +394,16 @@
         : undefined}
       bind:value
       class={[
-        "cf-header-search-input type-body-compact-02 inline-full block-size-lg min-inline-0 border-0 p-0 outline-none bg-transparent text-text-primary caret-text-primary [transition:opacity_var(--cds-header-search-duration)_var(--cds-header-search-easing)]",
+        "cf-header-search-input type-body-compact-02 inline-full block-size-lg min-inline-0 border-0 p-0 outline-none bg-transparent text-text-primary caret-text-primary [transition:opacity_var(--cds-header-search-duration)_var(--cds-header-search-easing)] motion-reduce:transition-none",
         !active && "opacity-0 pointer-events-none",
         className,
       ]}
       oninput={(event) => {
         oninput?.(event);
-        if (richMenu) menuDismissed = false;
+        if (richMenu) {
+          menuDismissed = false;
+          highlightedId.set(null);
+        }
         search(value);
       }}
       onfocus={(event) => {
@@ -395,14 +418,21 @@
     />
     {#if active}<button
         type="button"
+        bind:this={closeButton}
         aria-label={closeButtonLabelText}
         tabindex="0"
-        class="cf-header-search-button flex shrink-0 items-center justify-center inline-size-lg block-full border border-transparent p-0 bg-transparent text-icon-secondary cursor-pointer outline-none hover:bg-background-hover focus:border-focus focus:outline-1 focus:outline-solid focus:outline-focus focus:-outline-offset-2 active:bg-background-active"
+        class={buttonClass}
         onclick={() => {
           reset();
           onclear?.(new CustomEvent("clear", { detail: null }));
-        }}><Close size={20} title={closeButtonLabelText} /></button
-      >{/if}
+        }}><Close size={20} /></button
+      >
+      <HeaderIconTooltip
+        anchor={closeButton}
+        label={closeButtonLabelText}
+        align="end"
+      />
+    {/if}
   </div>
   {#if richMenu && active}
     <div
@@ -410,7 +440,7 @@
       id={menuId}
       role="listbox"
       tabindex="-1"
-      aria-label="Search"
+      aria-label={labelText}
       aria-busy={loading || undefined}
       hidden={!richMenuVisible}
       class="cf-header-search-menu-rich absolute z-10000 inset-bs-size-lg inset-s-0 inset-e-0 max-block-(--cds-header-search-menu-max-height) overflow-y-auto bg-layer border border-border-subtle border-bs-0 py-03 shadow-(--cds-header-search-menu-shadow) hidden:hidden"
@@ -444,7 +474,7 @@
             role="menuitem"
             {...resultLinkAttributes(result)}
             class={[
-              "cf-header-search-result type-header-search-result block overflow-hidden no-underline whitespace-nowrap text-ellipsis cursor-pointer py-(--cds-header-search-result-padding-block) px-05 [transition:background-color_var(--cds-header-search-result-duration)_var(--cds-header-search-result-easing),color_var(--cds-header-search-result-duration)_var(--cds-header-search-result-easing)] hover:bg-layer-hover hover:text-text-primary",
+              "cf-header-search-result type-header-search-result block overflow-hidden no-underline whitespace-nowrap text-ellipsis cursor-pointer py-(--cds-header-search-result-padding-block) px-05 [transition:background-color_var(--cds-header-search-result-duration)_var(--cds-header-search-result-easing),color_var(--cds-header-search-result-duration)_var(--cds-header-search-result-easing)] motion-reduce:transition-none hover:bg-layer-hover hover:text-text-primary",
               selectedId === `${id}-menuitem-${result.id ?? index}`
                 ? "bg-layer-hover text-text-primary"
                 : "text-text-secondary",

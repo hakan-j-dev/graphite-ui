@@ -14,7 +14,7 @@
 
 <script lang="ts">
   import { getContext } from "svelte";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import { formLabelClasses } from "./form.js";
   let {
     noMargin = false,

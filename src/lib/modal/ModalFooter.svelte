@@ -63,7 +63,6 @@
     ...rest
   }: ModalFooterProps = $props();
   const context = getContext<ModalContext>(modalContextKey);
-  const SECONDARY_BUTTONS_IN_THREE_BUTTON_FOOTER = 2;
   const THREE_BUTTONS = 3;
   const SINGLE_BUTTON = 1;
   const FIRST_SECONDARY_BUTTON = 0;
@@ -80,28 +79,22 @@
     "mobile:[@media(any-hover:hover)]:[&.cf-button:hover:not(:disabled,[data-button-disabled=true],:active)]:bg-button-secondary-hover! mobile:[&.cf-button:active:not(:disabled,[data-button-disabled=true])]:bg-button-secondary-active!",
     "mobile:[&.cf-button:is(:disabled,[data-button-disabled=true])]:bg-button-disabled! mobile:[&.cf-button:is(:disabled,[data-button-disabled=true])]:text-text-on-color-disabled! mobile:[&.cf-button:is(:disabled,[data-button-disabled=true]):not(:focus)]:border-button-disabled! mobile:[&_.cf-button-icon]:fill-current!",
   ];
-  let observedButtons = $state<{ web: number; mobile: number }>();
+  let observedButtons = $state<number>();
   const hasPrimary = $derived(alwaysPrimary || Boolean(primaryButtonText));
   const generatedCount = $derived(
     (secondaryButtons.length || Number(Boolean(secondaryButtonText))) +
       Number(hasPrimary),
   );
-  const count = $derived(observedButtons?.web ?? generatedCount);
-  const mobileStack = $derived(
-    (observedButtons?.mobile ?? generatedCount) >= THREE_BUTTONS,
-  );
+  const count = $derived(observedButtons ?? generatedCount);
+  // 웹 규격에 없는 4개 이상 조합만 좁은 화면에서 세로 배치를 유지한다.
+  const mobileStack = $derived(count > THREE_BUTTONS);
   const standardMobileStack = $derived(
-    hasPrimary &&
-      secondaryButtons.length >= SECONDARY_BUTTONS_IN_THREE_BUTTON_FOOTER,
+    mobileStack && hasPrimary && secondaryButtons.length > 0,
   );
-  const threeButtons = $derived(
-    secondaryButtons.length === SECONDARY_BUTTONS_IN_THREE_BUTTON_FOOTER,
-  );
+  const threeButtons = $derived(count === THREE_BUTTONS);
   const allocation = $derived(
     threeButtons
-      ? count >= THREE_BUTTONS
-        ? "col-start-2 col-span-3"
-        : "col-start-3 col-span-2"
+      ? "col-start-2 col-span-3"
       : count === SINGLE_BUTTON
         ? "col-start-3 col-span-2"
         : "col-span-4",
@@ -111,11 +104,9 @@
   );
   function observeButtons(node: HTMLElement) {
     const measure = () => {
-      const web = node.querySelectorAll(".cf-button").length;
-      const customButtons = node.querySelectorAll(
-        ":scope > .cf-button-group > button:not(.cf-button)",
+      observedButtons = node.querySelectorAll(
+        ":scope > .cf-button-group > :is(.cf-button,button)",
       ).length;
-      observedButtons = { web, mobile: web + customButtons };
     };
     const observer = new MutationObserver(measure);
     observer.observe(node, { childList: true, subtree: true });
@@ -148,7 +139,6 @@
       connected
       class={[
         allocation,
-        "mobile:col-start-1 mobile:col-span-4",
         mobileButtonSizing,
         mobileStack &&
           "mobile:grid-flow-row mobile:grid-cols-1 mobile:auto-rows-auto",

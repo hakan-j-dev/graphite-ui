@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { isCompositionKey } from "../internal/composition.js";
   import { onDestroy, setContext, tick, untrack } from "svelte";
   import { writable } from "svelte/store";
   import { prefersReducedMotion } from "svelte/motion";
@@ -25,7 +26,6 @@
   } from "./modal.js";
 
   const generatedId = $props.id();
-  const IME_COMMIT_KEY_CODE = 229;
   let {
     open = $bindable(false),
     ref = $bindable<HTMLDivElement | null>(null),
@@ -305,6 +305,8 @@
   ) {
     onkeydown?.(event);
     if (!open || !ref || !surface || !isTopModal(ref)) return;
+    // 조합 확정과 자식 메뉴에서 이미 처리한 키가 모달 동작으로 이어지지 않게 한다.
+    if (event.defaultPrevented || isCompositionKey(event)) return;
     if (event.key === "Escape") {
       if (nativeSurface) return;
       event.stopPropagation();
@@ -318,7 +320,6 @@
       !primaryButtonDisabled &&
       !primaryButtonLoading
     ) {
-      if (event.isComposing || event.keyCode === IME_COMMIT_KEY_CODE) return;
       const target = event.target;
       if (
         target instanceof HTMLElement &&
@@ -329,6 +330,8 @@
         "[data-modal-primary]",
       );
       if (formId && primary) {
+        // 버튼의 검증·제출자 정보는 유지하고 같은 Enter의 암시적 제출만 취소한다.
+        event.preventDefault();
         primary.click();
       } else submit();
     } else if (nativeSurface) {
@@ -393,6 +396,8 @@
   onkeydown={keyboard}
   onmousedown={(event) => {
     onmousedown?.(event);
+    // 배경을 누를 때 기본 포커스 이동으로 대화상자의 키보드 조작이 끊기지 않게 한다.
+    if (outside(event)) event.preventDefault();
     if (!nativeSurface) pressedInside = !outside(event);
   }}
   onmouseup={(event) => {
@@ -437,7 +442,7 @@
     data-visible={visible || undefined}
     inert={nativeSurface && !open ? true : undefined}
     class={[
-      "cf-modal-container fixed inset-x-0 inset-bs-0 m-0 grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)_auto] p-0 border border-border-subtle-01 bg-layer text-text-primary inline-full max-inline-none max-block-dvh min-block-0 overflow-visible outline-[3px_solid_transparent] -outline-offset-3 origin-top md:max-block-[90dvh] transform-[translate3d(0,calc(-1*var(--cds-spacing-06)),0)] data-visible:transform-[translate3d(0,0,0)] motion-reduce:[transition:none] forced-colors:outline-current",
+      "cf-modal-container fixed inset-x-0 inset-be-0 inset-bs-auto m-0 grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)_auto] p-0 border border-border-subtle-01 bg-layer text-text-primary inline-full max-inline-none max-block-dvh min-block-0 overflow-visible outline-[3px_solid_transparent] -outline-offset-3 origin-top transform-[translate3d(0,calc(-1*var(--cds-spacing-06)),0)] data-visible:transform-[translate3d(0,0,0)] motion-reduce:[transition:none] forced-colors:outline-current",
       nativeSurface
         ? "hidden open:grid md:inset-0 md:m-auto opacity-0 data-visible:opacity-100 [transition:opacity_var(--modal-duration)_var(--modal-easing),transform_var(--modal-duration)_var(--modal-easing)] backdrop:bg-overlay backdrop:opacity-0 data-visible:backdrop:opacity-100 backdrop:[transition:opacity_var(--modal-duration)_var(--modal-easing)] motion-reduce:backdrop:[transition:none]"
         : "md:relative md:inset-auto [transition:transform_var(--modal-duration)_var(--modal-easing)]",

@@ -6,14 +6,14 @@ ListBox는 [Dropdown](dropdown.md), [ComboBox](combo-box.md), MultiSelect가 조
 
 ## 전체 공개 계약
 
-| 부품               | 공개 계약                                                                                                                                                                                                                   |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ListBox`          | `size`, `type="default\|inline"`, `open`, `light`, `disabled`, `invalid`·`invalidText`·`invalidId`, `warn`·`warnText`·`warnId`, `children`과 div 속성·이벤트. 기본 tabindex는 -1이다. 오류가 경고보다 우선한다.             |
-| `ListBoxField`     | `disabled`, `readonly`, 기본 `role="combobox"`, 기본 `tabindex="-1"`, `id`, 바인딩 가능한 버튼 `ref`, `children`과 버튼 속성·이벤트. `carbon:MultiSelect`의 `declareRef`에 실제 필드 ref를 등록한다.                        |
-| `ListBoxMenu`      | `id`, 바인딩 가능한 div `ref`, `portal`, `open`, `anchor`, `direction`, `align`, `portalHostClass`, `wrapOptions`, `highlightedId`, `highlightScroll`, `children`과 div 속성·이벤트. 메뉴 ID에는 `menu-`를 붙인다.          |
-| `ListBoxMenuItem`  | `active`, `highlighted`, `disabled`, `hasLeftIcon`, `hidden`, `id`, `children`과 div 속성·이벤트. 실제 텍스트가 잘리면 전체 title을 제공한다.                                                                               |
-| `ListBoxMenuIcon`  | `open`, `translateWithId("open"\|"close")`와 div 속성·이벤트. 모듈의 `translationIds`를 제공한다.                                                                                                                           |
-| `ListBoxSelection` | `selectionCount`, `disabled`, `readonly`, `translateWithId("clearAll"\|"clearSelection")`, 바인딩 가능한 div `ref`, `onclear`와 div 속성·이벤트. 모듈의 `translationIds`를 제공하고 MultiSelect의 selection ref를 등록한다. |
+| 부품               | 공개 계약                                                                                                                                                                                                                              |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ListBox`          | `size`, `type="default\|inline"`, `open`, `light`, `disabled`, `invalid`·`invalidText`·`invalidId`, `warn`·`warnText`·`warnId`, `children`과 div 속성·이벤트. 기본 tabindex는 -1이다. 오류가 경고보다 우선한다.                        |
+| `ListBoxField`     | `disabled`, `readonly`, 기본 `role="combobox"`, 기본 `tabindex="-1"`, `id`, 바인딩 가능한 버튼 `ref`, `children`과 버튼 속성·이벤트. `carbon:MultiSelect`의 `declareRef`에 실제 필드 ref를 등록한다.                                   |
+| `ListBoxMenu`      | `id`, 바인딩 가능한 div `ref`, `portal`, `open`, `anchor`, `direction`, `align`, `portalHostClass`, `wrapOptions`, `highlightedId`, `highlightScroll`, `children`과 div 속성·이벤트. 메뉴 ID에는 `menu-`를 붙인다.                     |
+| `ListBoxMenuItem`  | `active`, `highlighted`, `disabled`, `hasLeftIcon`, `hidden`, `id`, `children`과 div 속성·이벤트. 실제 텍스트가 잘리면 전체 title을 제공한다.                                                                                          |
+| `ListBoxMenuIcon`  | `open`, `translateWithId("open"\|"close")`와 div 속성·이벤트. 모듈과 인스턴스의 `translationIds`를 제공한다.                                                                                                                           |
+| `ListBoxSelection` | `selectionCount`, `disabled`, `readonly`, `translateWithId("clearAll"\|"clearSelection")`, 바인딩 가능한 div `ref`, `onclear`와 div 속성·이벤트. 모듈과 인스턴스의 `translationIds`를 제공하고 MultiSelect의 selection ref를 등록한다. |
 
 고정 Svelte 원본의 여섯 독립 export를 같은 이름의 파일로 제공한다. React의 `ListBox.MenuIcon`과 `ListBox.Selection` 중첩 이름을 Svelte 공개 API로 추가하지 않는다.
 

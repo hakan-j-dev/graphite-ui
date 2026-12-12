@@ -105,10 +105,10 @@ export type ModalContext = CarbonComposedModalContext & {
 export const modalContextKey = "carbon:ComposedModal";
 
 export const modalWidths: Record<ModalSize, string> = {
-  xs: "md:inline-[48%] lg:inline-[32%] xlg:inline-[24%] lg:max-block-[48dvh]",
-  sm: "md:inline-[60%] lg:inline-[42%] xlg:inline-[36%] lg:max-block-[72dvh]",
-  md: "md:inline-[84%] lg:inline-[60%] xlg:inline-[48%] lg:max-block-[84dvh]",
-  lg: "md:inline-[96%] lg:inline-[84%] xlg:inline-[72%] lg:max-block-[96dvh]",
+  xs: "md:inline-[48%] lg:inline-[32%] xlg:inline-[24%] md:max-block-[48dvh]",
+  sm: "md:inline-[60%] lg:inline-[42%] xlg:inline-[36%] md:max-block-[72dvh]",
+  md: "md:inline-[84%] lg:inline-[60%] xlg:inline-[48%] md:max-block-[84dvh]",
+  lg: "md:inline-[96%] lg:inline-[84%] xlg:inline-[72%] md:max-block-[96dvh]",
 };
 export const modalFooterButtonClasses =
   "[&.cf-button]:block-10 [&.cf-button]:pt-[calc(var(--cds-spacing-05)-2px)] [&.cf-button]:pb-07";

@@ -213,6 +213,7 @@
   <div class="relative" data-testid="overflow-container">
     <OverflowMenu
       bind:open={overflowOpen}
+      {disabled}
       bind:menuRef={overflowMenuRef}
       bind:buttonRef={overflowButtonRef}
       {portalMenu}
@@ -240,7 +241,7 @@
           overflowEvents = [...overflowEvents, "alpha"];
         }}
       />
-      <OverflowMenuItem text="Blocked overflow" disabled />
+      <OverflowMenuItem text="Blocked overflow" href="#blocked" disabled />
       <OverflowMenuItem
         text="Beta overflow"
         iconRight={Save}
@@ -259,6 +260,7 @@
           overflowEvents = [...overflowEvents, "link"];
         }}
       />
+      <OverflowMenuItem text="포커스 이동" onclick={() => anchor?.focus()} />
       <OverflowMenuItem text="Delete overflow" danger hasDivider />
     </OverflowMenu>
   </div>
@@ -298,7 +300,13 @@
       }}
       onclicktrigger={() => {
         events = [...events, "combo-trigger"];
-      }}><MenuItem labelText="다른 이름으로 저장" /></ComboButton
+      }}
+      ><MenuItem
+        labelText="다른 이름으로 저장"
+        onclick={() => {
+          events = [...events, "save-as"];
+        }}
+      /></ComboButton
     >
   </div>
 </section>

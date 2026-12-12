@@ -96,6 +96,7 @@
   --cds-content-switcher-background: #e0e0e0;
   --cds-content-switcher-background-hover: #d1d1d1;
   --cds-content-switcher-selected: #ffffff;
+  --cds-data-table-border: var(--cds-border-subtle-01);
   --cds-field: var(--cds-field-01);
   --cds-field-01: #f4f4f4;
   --cds-field-02: #ffffff;
@@ -429,6 +430,7 @@
     --cds-content-switcher-background: rgba(0, 0, 0, 0);
     --cds-content-switcher-background-hover: rgba(141, 141, 141, 0.12);
     --cds-content-switcher-selected: rgba(141, 141, 141, 0.24);
+    --cds-data-table-border: var(--cds-border-subtle-01);
     --cds-field: var(--cds-field-01);
     --cds-field-01: #262626;
     --cds-field-02: #393939;
@@ -762,6 +764,7 @@
   --cds-content-switcher-background: #e0e0e0;
   --cds-content-switcher-background-hover: #d1d1d1;
   --cds-content-switcher-selected: #ffffff;
+  --cds-data-table-border: var(--cds-border-subtle-01);
   --cds-field: var(--cds-field-01);
   --cds-field-01: #f4f4f4;
   --cds-field-02: #ffffff;
@@ -1094,6 +1097,7 @@
   --cds-content-switcher-background: #e0e0e0;
   --cds-content-switcher-background-hover: #d1d1d1;
   --cds-content-switcher-selected: #ffffff;
+  --cds-data-table-border: var(--cds-border-subtle-01);
   --cds-field: var(--cds-field-01);
   --cds-field-01: #ffffff;
   --cds-field-02: #f4f4f4;
@@ -1426,6 +1430,7 @@
   --cds-content-switcher-background: rgba(0, 0, 0, 0);
   --cds-content-switcher-background-hover: rgba(141, 141, 141, 0.12);
   --cds-content-switcher-selected: rgba(141, 141, 141, 0.24);
+  --cds-data-table-border: var(--cds-border-subtle-01);
   --cds-field: var(--cds-field-01);
   --cds-field-01: #393939;
   --cds-field-02: #525252;
@@ -1758,6 +1763,7 @@
   --cds-content-switcher-background: rgba(0, 0, 0, 0);
   --cds-content-switcher-background-hover: rgba(141, 141, 141, 0.12);
   --cds-content-switcher-selected: rgba(141, 141, 141, 0.24);
+  --cds-data-table-border: var(--cds-border-subtle-01);
   --cds-field: var(--cds-field-01);
   --cds-field-01: #262626;
   --cds-field-02: #393939;
@@ -2005,6 +2011,7 @@
   --cds-border-subtle: var(--cds-border-subtle-00);
   --cds-border-subtle-selected: var(--cds-border-subtle-selected-01);
   --cds-border-tile: var(--cds-border-tile-01);
+  --cds-data-table-border: var(--cds-border-subtle-01);
   --cds-field: var(--cds-field-01);
   --cds-field-hover: var(--cds-field-hover-01);
   --cds-layer: var(--cds-layer-01);
@@ -2023,6 +2030,7 @@
   --cds-border-subtle: var(--cds-border-subtle-01);
   --cds-border-subtle-selected: var(--cds-border-subtle-selected-02);
   --cds-border-tile: var(--cds-border-tile-02);
+  --cds-data-table-border: var(--cds-border-subtle-02);
   --cds-field: var(--cds-field-02);
   --cds-field-hover: var(--cds-field-hover-02);
   --cds-layer: var(--cds-layer-02);
@@ -2041,6 +2049,7 @@
   --cds-border-subtle: var(--cds-border-subtle-02);
   --cds-border-subtle-selected: var(--cds-border-subtle-selected-03);
   --cds-border-tile: var(--cds-border-tile-03);
+  --cds-data-table-border: var(--cds-border-subtle-03);
   --cds-field: var(--cds-field-03);
   --cds-field-hover: var(--cds-field-hover-03);
   --cds-layer: var(--cds-layer-03);
@@ -2143,6 +2152,7 @@
   --color-content-switcher-background: var(--cds-content-switcher-background);
   --color-content-switcher-background-hover: var(--cds-content-switcher-background-hover);
   --color-content-switcher-selected: var(--cds-content-switcher-selected);
+  --color-data-table-border: var(--cds-data-table-border);
   --color-field: var(--cds-field);
   --color-field-01: var(--cds-field-01);
   --color-field-02: var(--cds-field-02);

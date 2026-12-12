@@ -23,7 +23,7 @@
 
 <script lang="ts">
   import { onMount, untrack } from "svelte";
-  import Menu from "carbon-icons-svelte/lib/Menu.svelte";
+  import Menu from "../icons/Menu.svelte";
   import Close from "carbon-icons-svelte/lib/Close.svelte";
   import HeaderBar from "./HeaderSurface.svelte";
   import HeaderMenuButton from "./HeaderMenuButton.svelte";

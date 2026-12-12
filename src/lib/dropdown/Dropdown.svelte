@@ -86,6 +86,7 @@
 </script>
 
 <script lang="ts" generics="Item extends DropdownItem">
+  import { isCompositionKey } from "../internal/composition.js";
   import { getContext, tick, untrack } from "svelte";
   import {
     autoUpdate,
@@ -96,7 +97,7 @@
   } from "@floating-ui/dom";
   import { motion, resolveDuration } from "@carbon/motion";
   import Checkmark from "carbon-icons-svelte/lib/Checkmark.svelte";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
   import { animateHeight } from "../internal/animate-height.js";
   import { zoomAwarePlatform } from "../internal/floating-ui-platform.js";
@@ -155,7 +156,7 @@
     openOnClear = false,
     fluid = false,
     condensed = false,
-    label = "선택해 주세요.",
+    label,
     hideLabel = false,
     translateWithId,
     translateWithIdSelection,
@@ -418,6 +419,7 @@
     else close();
   }
   async function keydown(event: KeyboardEvent) {
+    if (event.defaultPrevented || isCompositionKey(event)) return;
     const key = event.key;
     if (key === "Escape" && open) {
       event.preventDefault();
@@ -691,7 +693,7 @@
             ? "type-body-compact-01 m-0 me-03 text-text-secondary"
             : isFluid
               ? "type-label-01 absolute inset-s-05 inset-bs-[calc(var(--cds-spacing-04)+1px)] z-1 m-0 flex items-center block-05 inline-[calc(100%-2*var(--cds-spacing-05))] overflow-x-auto whitespace-nowrap scrollbar-none [&::-webkit-scrollbar]:hidden text-text-secondary"
-              : "type-label-01 mb-03 block text-text-secondary",
+              : "type-label-01 mb-03 inline-block align-baseline text-text-secondary",
         disabled && "text-text-disabled",
       ]}
       >{#if labelChildren}{@render labelChildren()}{:else}{labelText}{/if}</label
@@ -732,7 +734,7 @@
       id={fieldId}
       {disabled}
       aria-label={ariaLabel ??
-        (!labelText && !labelChildren ? label : undefined)}
+        (!labelText && !labelChildren ? label || "Choose an item" : undefined)}
       aria-readonly={readonly || undefined}
       aria-haspopup="listbox"
       aria-expanded={open}

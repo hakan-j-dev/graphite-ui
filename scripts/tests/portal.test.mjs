@@ -67,3 +67,49 @@ test("부유 좌표는 고정 Svelte 원본의 방향·정렬·스크롤·간격
               }
   assert.equal(count, 2880);
 });
+
+test("세로 메뉴의 시작과 끝을 실제 화면 안에 둔다", () => {
+  for (const rtl of [false, true])
+    for (const x of [0, 358])
+      for (const intrinsicAlign of ["start", "center", "end"])
+        for (const useFixedPosition of [false, true]) {
+          const position = floatingPosition({
+            anchorRect: {
+              left: x,
+              right: x + 16,
+              width: 16,
+              height: 18,
+              top: 0,
+              bottom: 18,
+            },
+            floatingRect: {
+              left: 0,
+              right: 160,
+              width: 160,
+              height: 200,
+              top: 0,
+              bottom: 200,
+            },
+            viewport: {
+              innerWidth: 390,
+              innerHeight: 800,
+              scrollX: 15,
+              scrollY: 40,
+            },
+            direction: "bottom",
+            intrinsicWidth: true,
+            constrainToViewport: true,
+            rtl,
+            intrinsicAlign,
+            useFixedPosition,
+          });
+          const shift =
+            intrinsicAlign === "center"
+              ? 80
+              : (intrinsicAlign === "end") !== rtl
+                ? 160
+                : 0;
+          const left = position.left - shift - (useFixedPosition ? 0 : 15);
+          assert.ok(left >= 0 && left + 160 <= 390);
+        }
+});

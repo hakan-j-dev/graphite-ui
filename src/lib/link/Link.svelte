@@ -42,7 +42,7 @@
   const disabledAttributes = $derived({ ...rest, href: undefined });
   const classes = $derived([
     "cf-link m-0 border-0 p-0 align-baseline outline-none [transition:color_var(--cf-link-duration)_var(--cf-link-easing)] motion-reduce:transition-none",
-    disabled ? typography.md : typography[size],
+    typography[size],
     inline ? "inline underline" : "inline-flex no-underline",
     disabled
       ? "cursor-not-allowed text-text-disabled"
@@ -69,7 +69,7 @@
     <span
       class={[
         "cf-link-icon inline-flex items-center ms-03 align-text-bottom",
-        !disabled && size === "lg"
+        size === "lg"
           ? "block-icon-02 [&>svg]:block-icon-02 [&>svg]:inline-icon-02"
           : "block-lh",
       ]}

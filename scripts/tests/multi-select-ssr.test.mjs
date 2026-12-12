@@ -71,6 +71,13 @@ test("MultiSelect SSR은 고정 원본의 의미 속성을 유지하고 실제 �
           assert.equal(original.field["aria-invalid"], undefined);
           original.field["aria-invalid"] = "true";
         }
+        // 부모가 비활성이면 열려 있던 옵션과 native 체크박스도 선택할 수 없다.
+        if (props.disabled) {
+          for (const option of original.options) {
+            option.attrs["aria-disabled"] = "true";
+            if (option.checkbox) option.checkbox.disabled = "";
+          }
+        }
         assert.deepEqual(multiSelectSemantic(actual), original);
       } catch (error) {
         await writeFile("/tmp/careflow-multiselect-expected.html", expected);

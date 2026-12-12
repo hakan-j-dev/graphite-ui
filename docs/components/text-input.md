@@ -52,7 +52,7 @@
 
 고정판의 TextInput Inline 도움말과 PasswordInput 기본 도움말은 `aria-describedby`가 가리키는 ID가 실제 도움말에 없다. 실제 원본 브라우저에서 재현한 후 두 요소에 ID를 추가했다. PasswordInput Inline은 TextInput과 달리 label·helper·입력 영역이 직접 형제인 원본 구조를 유지한다. 원본에 공식 v11 CSS를 적용해 긴 한글 레이블·도움말의 좁은 배치를 대조했다.
 
-현재 Svelte 5에서 원본 TextInput의 진짜 `bind:value`는 취소된 reset에도 값을 초기화한다. 한 방향 `value`를 쓰는 원본 PasswordInput은 취소를 지킨다. 두 동작을 실제 원본과 이식판에서 재현했으며 고정판 호환의 제한으로 보존한다. 일반 비밀번호 Tooltip은 고정판에 Escape로 닫는 별도 동작이 없고 포털 hover·focus 상태도 고정판의 이벤트 순서를 따른다.
+현재 Svelte 5에서 원본 TextInput의 진짜 `bind:value`는 취소된 reset에도 값을 초기화한다. 한 방향 `value`를 쓰는 원본 PasswordInput은 취소를 지킨다. 이식판은 두 입력 모두 취소된 초기화에서 입력값과 바인딩을 유지한다. 비밀번호 보기 버튼에서 Escape를 누르면 설명을 먼저 닫는다. 포털 설명 위로 포인터를 옮겨도 계속 표시한다.
 
 ### 검증
 

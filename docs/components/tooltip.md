@@ -20,6 +20,8 @@
 
 ## 스타일과 원본 차이
 
+내부 `IconButtonTooltip`의 꼬리는 `@carbon/styles` 1.118.0의 `popover/_popover.scss`와 `tooltip/_tooltip.scss`처럼 방향별 삼각형으로 잘라 표시한다. 아이콘용 꼬리는 8×4px이고 왼쪽·오른쪽일 때 두 축을 서로 바꾼다.
+
 v11에는 이 상호작용 Tooltip의 이전 구조가 없으므로 고정 Svelte CSS의 너비·caret·정렬·트리거 글자 규격을 원본에서 추출한다. `tooltip-content-rules.mjs`가 생성하며 고정 수치를 임의로 새로 정하지 않는다. 색상은 현재 Carbon의 역상 표면·글자·링크 역할에 연결하고 Footer는 원본의 배치를 따른다. 일반 PortalTooltip 및 아이콘 설명의 외형과 섞지 않는다.
 
 다음 차이는 원본의 목적을 Svelte 5와 네이티브 dialog에서 보존하기 위한 보정이다.

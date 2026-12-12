@@ -21,6 +21,7 @@
     zIndex?: number;
     intrinsicWidth?: boolean;
     intrinsicAlign?: FloatingAlignment;
+    constrainToViewport?: boolean;
     lockDirection?: "none" | "after-flip" | "always";
     ref?: HTMLElement | null;
     target?: HTMLElement | null;
@@ -58,6 +59,7 @@
     verticalAlignOffsetRight = 0,
     zIndex = 9200,
     intrinsicWidth = false,
+    constrainToViewport = false,
     intrinsicAlign = "center",
     lockDirection = "none",
     ref = $bindable(null),
@@ -131,6 +133,7 @@
     const options = {
       direction,
       intrinsicWidth,
+      constrainToViewport,
       intrinsicAlign,
       gapTop,
       gapBottom,

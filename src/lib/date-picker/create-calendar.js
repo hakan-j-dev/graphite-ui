@@ -2,6 +2,7 @@
 // 고정 Carbon Svelte 0.113.1의 달력 동작을 보존한 이식이다.
 
 import { motion, resolveDuration } from "@carbon/motion";
+import { isCompositionKey } from "../internal/composition.js";
 import { isMonthBeforeYear } from "./locale.js";
 const DAYS_PER_WEEK = 7,
   DAY_MILLISECONDS = 86400000,
@@ -179,12 +180,25 @@ function mirrorInputState(source, target) {
 const FORWARDED_EVENTS = ["focus", "blur", "keydown", "keyup", "paste"];
 function forwardInputEvents(source, target) {
   for (const type of FORWARDED_EVENTS) {
-    source.addEventListener(type, (event) => {
+    function forward(event) {
       const EventType = event.constructor;
       const replay = new EventType(event.type, event);
       target.dispatchEvent(replay);
       if (replay.defaultPrevented) event.preventDefault();
-    });
+    }
+    // 표시 형식용 입력에도 원래 입력과 같은 조합키 보호를 적용한다.
+    if (type === "keydown") {
+      source.addEventListener(
+        type,
+        (event) => {
+          if (!isCompositionKey(event)) return;
+          event.stopImmediatePropagation();
+          forward(event);
+        },
+        { capture: true },
+      );
+    }
+    source.addEventListener(type, forward);
   }
 }
 const hooksByInstance = new WeakMap();

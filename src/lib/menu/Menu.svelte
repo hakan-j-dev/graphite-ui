@@ -133,6 +133,7 @@
 
 <!-- Copyright IBM Corp. 2016, 2026. Apache-2.0: LICENSE -->
 <FloatingPortal
+  constrainToViewport
   {anchor}
   {direction}
   {open}
@@ -146,7 +147,9 @@
   {intrinsicWidth}
   {intrinsicAlign}
   {target}
-  lockDirection="always"
+  lockDirection={direction === "left" || direction === "right"
+    ? "none"
+    : "always"}
 >
   {#snippet children({ direction: portalDirection })}
     <ul

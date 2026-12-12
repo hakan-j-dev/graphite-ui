@@ -22,6 +22,18 @@
     class: className,
     ...props
   }: HeaderGlobalActionProps = $props();
+
+  // 원본의 전역 도구는 Ghost 아이콘 버튼이다. 패널 열림과 토글 버튼의 눌림은 구분한다.
+  const pressed = $derived<Pick<ButtonProps, "aria-pressed">>(
+    props.kind === undefined && props.isSelected === undefined
+      ? { "aria-pressed": props["aria-pressed"] }
+      : {},
+  );
+  const useIconTooltip = $derived(
+    props.hasIconOnly ??
+      (!props.portalTooltip &&
+        !!(props.iconDescription || props["aria-label"])),
+  );
 </script>
 
 <!-- Copyright IBM Corp. 2016, 2026. Apache-2.0. -->
@@ -30,7 +42,11 @@
     layout="inline"
     {...props}
     bind:ref
-    size={badge ? "lg" : props.size}
+    kind={props.kind ?? "ghost"}
+    size={badge ? "lg" : (props.size ?? "default")}
+    hasIconOnly={useIconTooltip}
+    iconDescription={props.iconDescription ?? props["aria-label"] ?? undefined}
+    {...pressed}
     data-header-action-active={isActive || undefined}
     class={[headerActionClasses, className]}
   >

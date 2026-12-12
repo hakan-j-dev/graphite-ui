@@ -114,6 +114,7 @@
 
 <script lang="ts">
   import PopoverSurface from "./PopoverSurface.svelte";
+  import { isCompositionKey } from "../internal/composition.js";
   import { dismiss, isOutsideClick } from "../portal/portal.js";
   let {
     open = $bindable(false),
@@ -171,6 +172,8 @@
       open &&
       closeOnEscape &&
       event instanceof KeyboardEvent &&
+      !event.defaultPrevented &&
+      !isCompositionKey(event) &&
       event.key === "Escape"
     ) {
       event.preventDefault();
@@ -202,7 +205,7 @@
   class={[
     "cf-popover z-6000 [--cf-popover-caret-offset:var(--cds-popover-caret-offset,var(--cds-spacing-05))] before:absolute before:block before:content-['']",
     caret
-      ? "[--cf-popover-gap:var(--cds-popover-offset,var(--cds-popover-svelte-caret-gap))]"
+      ? "[--cf-popover-gap:var(--cds-popover-offset,var(--cds-popover-caret-gap))]"
       : "[--cf-popover-gap:var(--cds-popover-offset,0rem)]",
     relative ? "relative" : "absolute",
     open ? "block" : "hidden",

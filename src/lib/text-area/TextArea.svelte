@@ -40,7 +40,7 @@
 <script lang="ts">
   import { getContext, tick } from "svelte";
   import { motion, resolveDuration } from "@carbon/motion";
-  import WarningFilled from "carbon-icons-svelte/lib/WarningFilled.svelte";
+  import WarningFilled from "../icons/WarningFilled.svelte";
   import WarningAltFilled from "carbon-icons-svelte/lib/WarningAltFilled.svelte";
   import { animateHeight } from "../internal/animate-height.js";
   import InputDecorator from "../internal/InputDecorator.svelte";
@@ -347,7 +347,7 @@
       <textarea
         bind:this={ref}
         use:followFormReset
-        bind:value
+        value={value ?? ""}
         use:autoGrow={{
           grow,
           maxRows,

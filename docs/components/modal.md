@@ -36,7 +36,7 @@
 - `shouldSubmitOnEnter`는 일반 입력의 Enter에서 주 행동을 알리며 IME 확정, button·link·textarea·select와 contenteditable의 키 동작을 가로채지 않는다. `formId`와 주 버튼이 있으면 해당 버튼을 클릭하고, 주 버튼이 없으면 원본 제출 이벤트로 돌아간다.
 - `ontransitionend`는 실제 transform 전환 종료에서 `{open}`을 알린다. 원본 div 경로에서 타이머로 이벤트를 합성하지 않는다. 네이티브 click·keydown·mouseenter·mouseleave·mouseover 전달도 유지한다.
 
-원본 div는 바깥 클릭으로 닫히며 `preventCloseOnClickOutside`로 막는다. 안에서 시작한 드래그는 닫기로 처리하지 않는다. 여러 모달의 문서 스크롤 잠금은 참조 개수로 관리하며 원본 div는 `open=false`에서 잠금을 해제한다.
+원본 div는 바깥 클릭으로 닫히며 `preventCloseOnClickOutside`로 막는다. 배경을 눌러도 대화상자 안의 포커스와 Escape 동작을 유지한다. 안에서 시작한 드래그는 닫기로 처리하지 않는다. 여러 모달의 문서 스크롤 잠금은 참조 개수로 관리하며 원본 div는 `open=false`에서 잠금을 해제한다.
 
 ## 포커스·스크롤과 외형
 
@@ -48,30 +48,20 @@
 
 네 크기의 반응형 폭·최대 높이, 머리글·본문의 여백과 글자 역할은 원본 SCSS를 따른다. `fullWidth`는 본문 여백을 제거한다. 본문 문구는 오른쪽 읽기 여백을 두고 입력·표 같은 콘텐츠는 배정 영역을 사용할 수 있다. 푸터는 모달이 영역을 정하고 ButtonGroup이 안쪽 버튼을 배치한다.
 
-온라인 규격 도표의 닫기 아이콘은 16px이지만 고정 Svelte와 SCSS는 20px을 사용한다. 현재 공용·서비스 표면은 고정 원본의 아이콘 크기를 유지한다.
+웹 규격에 맞춰 48px 닫기 버튼 안에 16px 아이콘을 둔다. 고정 Svelte의 아이콘은 20px이다.
 
 진입·퇴장은 `moderate-02`와 표현형 곡선, 원본의 위쪽 이동을 사용한다. 모션은 개별 translate 속성 대신 원본과 같은 CSS transform을 전환해 실제 종료 이벤트를 유지한다. 처음부터 열린 원본 div는 서버에서도 보이는 상태다. 동작 줄이기에서는 모션을 생략한다. 제목은 짧은 작업 이름, 버튼은 수행할 행동을 쓰고 label은 필요한 문맥만 알린다.
 
-### 모바일 푸터
+### 반응형 푸터
 
-2026-12-10에 Carbon Web 모달 규격과 고정 SCSS를 확인했다. 같은 날 Antigravity에서 공식 Figma 커뮤니티 키트 `(Beta) Carbon Native Mobile - Carbon Design System`의 `🟢 Modal`을 열어 `_Modal footer item`의 `Actions` 값 1·2·3·4를 직접 확인했다. `mobile:`의 버튼 세로 배치는 `Actions` 3·4를 따른다. [Carbon Web 모달 규격](https://www.carbondesignsystem.com/building-blocks/core/components/modal/specifications), [Carbon Native Mobile 키트 안내](https://www.carbondesignsystem.com/getting-started/designing/design-resources#native-mobile)
+2026-12-13에 [Carbon 웹 규격](https://www.carbondesignsystem.com/building-blocks/core/components/modal/specifications)을 대조했다. 일반 모달은 화면 너비와 관계없이 버튼 한 개를 오른쪽 절반에 둔다. 두 개는 한 행을 절반씩 쓰고 세 개는 오른쪽부터 각각 25%씩 쓴다. 진행형 모달의 분리 배치는 자동으로 판단하지 않는다. 웹 규격에 없는 버튼 네 개 이상은 672px 미만에서 이전 세로 배치를 유지한다. 좁은 화면에서는 긴 문구에 맞춰 버튼 높이가 64px부터 늘어난다.
 
-| 행동     | `mobile:` (672px 미만)                        | `md:` 이상 (672px 이상)                                                    |
-| -------- | --------------------------------------------- | -------------------------------------------------------------------------- |
-| 1개      | 주 버튼이 전체 너비를 사용한다.               | 단일 버튼은 오른쪽 절반을 사용한다.                                        |
-| 2개      | 보조·주 버튼이 한 행을 절반씩 사용한다.       | 표준 두 버튼 푸터는 한 행을 절반씩 사용한다.                               |
-| 3개 이상 | 각 버튼이 전체 너비를 사용하는 세로 스택이다. | 보조 배열이 두 항목인 경우 오른쪽 75%를, 나머지는 전체 행을 균등 분할한다. |
-
-모바일 푸터와 각 버튼의 최소 높이는 64px이며 긴 문구에 맞춰 늘어난다. 버튼의 위쪽 패딩은 원본과 같은 `spacing-05 - 2px`이고, 모바일의 아래쪽 패딩은 `spacing-05 - 1px`이다. 아이콘 없는 버튼의 좌우 패딩도 `spacing-05 - 1px`로 맞춘다. 아이콘과 로딩 표시가 있는 버튼은 기존 좌우 여백을 쓴다. 태블릿 이상은 고정 64px의 Web 푸터를 사용한다.
-
-주 행동과 두 개 이상의 보조 배열을 함께 쓰면 위에서부터 주 행동, 배열의 두 번째 이후 보조 행동, 배열의 첫 항목 순으로 표시한다. 위쪽 액션 행은 투명 표면과 위쪽 구분선을 쓰고, 호버·활성 시 레이어 색을 사용한다. 일반 행동은 링크 색, danger 계열은 위험 행동 색, 비활성 행동은 비활성 글자색을 쓰며 아이콘은 글자색을 따른다. 맨 아래는 Carbon Secondary의 기본·호버·활성·비활성 외형을 사용한다. 슬롯으로만 구성한 푸터는 지정한 순서와 버튼 종류로 쌓는다.
-
-CSS가 시각 순서를 정하며 DOM·Tab 순서, `data-button-kind`, 기존 Carbon 포커스 표시와 일반·danger 모달의 초기 포커스 계약을 유지한다. 첫 보조 행동의 클릭·닫기 계약은 `secondaryButtons`의 기존 규칙을 따른다.
+672px 미만에서는 콘텐츠 높이로 화면 아래에 붙고 화면 높이까지 늘어난다. 672px 이상에서는 크기별 최대 높이 48%, 72%, 84%, 96%를 적용한다.
 
 ### 고정 원본의 확인된 한계
 
 - div 모달에서 바깥 닫기를 차단해도 배경 클릭은 포커스를 BODY로 보낼 수 있다. 이 상태의 Escape는 root-local handler에 도달하지 않는다. 원본에서 직접 재현한 동작을 보존하며 네이티브 서비스 표면의 배경 비활성과 구분한다.
-- `formId`와 `shouldSubmitOnEnter=true`를 함께 쓰는 일반 입력은 직접 주 버튼 클릭 뒤 브라우저의 implicit submit이 이어질 수 있다. 고정 원본의 실제 Chromium에서 Enter 한 번에 submit·primary·form이 두 번 발생하는 것을 확인했다. 이 원본 동작을 보존하며 서비스는 아래의 단일 네이티브 폼 제출을 사용한다.
+- `formId`와 `shouldSubmitOnEnter=true`를 함께 쓰는 일반 입력은 직접 주 버튼 클릭 뒤 브라우저의 implicit submit이 이어질 수 있다. 고정 원본의 실제 Chromium에서 Enter 한 번에 submit·primary·form이 두 번 발생하는 것을 확인했다. Graphite에서는 주 버튼을 직접 누르는 이 분기에서만 같은 Enter의 암시적 제출을 취소한다. 네이티브 유효성 검사와 제출자 정보는 버튼에 맡긴다.
 - Graphite UI 모달 안에서 열린 Dropdown의 첫 Escape는 메뉴만 닫고, 메뉴가 닫힌 상태에서 다음 Escape를 누르면 모달이 닫힌다.
 
 ## AI 장식과 설명

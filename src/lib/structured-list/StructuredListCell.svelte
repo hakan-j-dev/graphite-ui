@@ -28,7 +28,7 @@
   import { getContext } from "svelte";
   import { readable } from "svelte/store";
   import { motion, resolveDuration } from "@carbon/motion";
-  import ArrowUp from "carbon-icons-svelte/lib/ArrowUp.svelte";
+  import ArrowUp from "../icons/ArrowUp.svelte";
   import ArrowsVertical from "carbon-icons-svelte/lib/ArrowsVertical.svelte";
   import {
     structuredListContext,
@@ -71,14 +71,7 @@
   const ariaLabel = $derived(
     translateWithId?.(translationId) ?? defaultTranslations[translationId],
   );
-  const horizontalPadding = $derived(
-    $flush
-      ? "ps-0 pe-05"
-      : [
-          $selection && !$condensed ? "px-05" : "px-03",
-          context && "[.cf-structured-list-row>&:first-of-type]:ps-05",
-        ],
-  );
+  const horizontalPadding = $derived($flush ? "ps-0 pe-05" : "px-05");
   const padding = $derived([
     $condensed ? "py-03" : head ? "pt-05 pb-03" : "pt-05 pb-06",
     horizontalPadding,
@@ -90,14 +83,12 @@
       : "cf-structured-list-td relative max-inline-(--cds-structured-list-cell-max-inline-size) type-body-01 text-text-secondary [transition:color_var(--cf-structured-list-duration)_var(--cf-structured-list-easing)] motion-reduce:transition-none",
     head && sortable ? "p-0" : padding,
     !(head && sortable) && noWrap && "whitespace-nowrap",
-    !head && $selection && "last:inline-07 last:ps-0",
+    !head && $selection && "last:inline-09",
     className,
   ]);
   const sortPadding = $derived([
     $condensed ? "py-03" : "pt-05 pb-03",
-    $flush
-      ? "ps-0 pe-05"
-      : ["px-03", context && "[.cf-structured-list-th:first-of-type>&]:ps-05"],
+    horizontalPadding,
   ]);
 
   function handleSort(event: MouseEvent) {

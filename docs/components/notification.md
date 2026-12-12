@@ -16,11 +16,11 @@
 
 - InlineNotification과 ToastNotification의 기본값은 원본대로 `kind="error"`, `role="alert"`, `open=true`, `timeout=0`, `pauseOnHover=false`다. 여섯 상태 `error`·`info`·`info-square`·`success`·`warning`·`warning-alt`와 고·저대비를 제공한다. 네이티브 속성·이벤트와 사용자 class·style은 바깥 알림 요소로 전달한다.
 - `open`은 바인딩할 수 있다. `onclose`에는 취소 가능한 `CustomEvent<{ timeout: boolean }>`를 전달하며 콜백 실행 시점에는 아직 열려 있다. `event.preventDefault()`로 닫기를 취소한다. 수동 닫기는 `timeout=false`, 시간 만료는 `true`다. 닫기 숨김과 재열기도 제공한다.
-- 두 부품은 `titleChildren`, `subtitleChildren`와 기본 콘텐츠 snippet을 받는다. Inline에는 `actions`, Toast에는 `captionChildren`도 있다. 문자열을 자르거나 업무 문구를 덧붙이지 않는다. 제목은 `heading-compact-01`, 본문은 `body-compact-01`을 사용한다. 알림 자체로 포커스를 옮기지 않으며 닫기와 행동은 네이티브 탭 순서로 조작한다.
-- 원본의 `pauseOnHover`는 포인터와 내부 포커스를 함께 다룬다. 남은 시간으로 정지·재개하고 내부 조작 사이의 포커스 이동에서는 재개하지 않는다. 문서가 보이지 않는 동안에도 일시 정지하며 닫기·속성 변경·제거 때 타이머와 관찰자를 정리한다. 취소한 만료 이벤트를 임의로 반복 실행하지 않는다.
+- 두 부품은 `titleChildren`, `subtitleChildren`와 기본 콘텐츠 snippet을 받는다. Inline에는 `actions`, Toast에는 `captionChildren`도 있다. 문자열을 자르거나 업무 문구를 덧붙이지 않는다. 인라인 제목에도 공백이 없는 긴 식별자를 줄바꿈한다. 제목은 `heading-compact-01`, 본문은 `body-compact-01`을 사용한다. 알림 자체로 포커스를 옮기지 않으며 닫기와 행동은 네이티브 탭 순서로 조작한다.
+- 원본의 `pauseOnHover`는 포인터와 내부 포커스를 함께 다룬다. 남은 시간으로 정지·재개하고 내부 조작 사이의 포커스 이동에서는 재개하지 않는다. 포인터와 포커스가 모두 내부에 있던 경우에는 두 조건이 모두 해제될 때 재개한다. 문서가 보이지 않는 동안에도 일시 정지하며 닫기·속성 변경·제거 때 타이머와 관찰자를 정리한다. 취소한 만료 이벤트를 임의로 반복 실행하지 않는다.
 - NotificationActionButton은 원본 Button의 전체 속성·바인딩·콘텐츠를 전달하고 기본 ghost·small을 사용한다. Inline의 줄바꿈과 여백, 고·저대비의 색·호버·포커스를 유지한다. 저대비 행동 호버는 `notification-action-hover`, 어두운 테마에서 SCSS가 직접 소비하는 `layer-hover`는 현재 `data-layer`의 값에 연결한다.
-- NotificationButton은 `notificationType`, 사용자 `icon`, 아이콘 `title`, `iconDescription`과 네이티브 버튼 속성·이벤트를 제공한다. 고정 Svelte는 아이콘에 20px를 전달한다. 공식 온라인 규격의 16px 도표와 이 차이를 구분하며 서비스 래퍼는 기존 16px 표시를 선택한다.
-- NotificationIcon은 원본 여섯 종류의 상태 아이콘과 설명을 제공하며 독립적으로 사용할 수 있다. 상태는 색만으로 구분하지 않는다. Inline·Toast의 구간별 너비와 최대 너비, 띠·닫기 위치·그림자와 상태 외형은 고정 SCSS를 따른다.
+- NotificationButton은 `notificationType`, 사용자 `icon`, 아이콘 `title`, `iconDescription`과 네이티브 버튼 속성·이벤트를 제공한다. 고정 Svelte처럼 아이콘에 size 20을 전달한다. 화면의 닫기 아이콘은 [Carbon 규격](../../references/docs/components/notification/specifications.md)에 맞춰 CSS로 16px로 표시한다.
+- NotificationIcon은 원본 여섯 종류의 상태 아이콘과 설명을 제공하며 독립적으로 사용할 수 있다. 오류·성공·경고의 20px 아이콘은 IBM v11의 크기별 도형을 쓴다. 고정 Svelte의 32×32 좌표계와 달리 이 세 아이콘의 `viewBox`는 `0 0 20 20`이다. 상태는 색만으로 구분하지 않는다. Inline·Toast의 구간별 너비와 최대 너비, 띠·닫기 위치·그림자와 상태 외형은 고정 SCSS를 따른다.
 
 ### 큐
 

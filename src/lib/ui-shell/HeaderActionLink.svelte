@@ -31,7 +31,7 @@
   bind:this={ref}
   data-header-action-active={linkIsActive || undefined}
   class={[
-    "cf-header-action-link type-ui-shell-action inline-flex box-border items-center justify-center border border-transparent block-size-lg inline-size-lg p-0 m-0 bg-transparent no-underline text-inherit cursor-pointer outline-none mobile:min-inline-size-lg [transition:background-color_var(--header-action-duration),border-color_var(--header-action-duration)] [@media(any-hover:hover)]:hover:bg-background-hover [&.cf-header-action-link:focus]:border-focus active:bg-background-active data-header-action-active:bg-layer data-header-action-active:border-x-border-subtle data-header-action-active:border-be-transparent data-header-action-active:[&>svg]:fill-icon-primary *:first:mt-0 motion-reduce:transition-none",
+    "cf-header-action-link type-ui-shell-action inline-flex shrink-0 box-border items-center justify-center border border-transparent block-size-lg inline-size-lg px-0 pt-0 pb-01 m-0 bg-transparent no-underline text-text-primary cursor-pointer outline-none mobile:min-inline-size-lg [transition:background-color_var(--header-action-duration)] [@media(any-hover:hover)]:hover:bg-background-hover [&.cf-header-action-link:focus]:border-focus focus:border-2 active:bg-background-active data-header-action-active:bg-layer data-header-action-active:border-x-border-subtle data-header-action-active:border-be-transparent [&>svg]:fill-icon-primary *:first:mt-0 motion-reduce:transition-none",
     className,
   ]}
   style={"--header-action-duration:" +

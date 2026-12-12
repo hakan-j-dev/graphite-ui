@@ -2,6 +2,8 @@
 
 `Portal`은 콘텐츠의 Svelte 문맥을 유지하며 DOM을 지정한 컨테이너로 옮긴다. `FloatingPortal`은 앵커에 맞춘 부유 콘텐츠의 위치와 크기 관찰을 더한다. 스스로 툴팁·메뉴·대화상자의 의미나 포커스 정책을 부여하지 않으며, 이를 사용하는 컴포넌트가 접근성 관계와 열기·닫기를 맡는다. 공통 기초는 [기초 규격](../foundations.md), 전체 이식 범위는 [전체 컴포넌트 이식](../component-parity.md)을 따른다.
 
+`FloatingPortal`에서 내용의 고유 너비를 사용하면서 화면 경계를 넘지 않게 하려면 `constrainToViewport`를 켠다. 기본값은 `false`다. 위아래 배치에서는 좌우 경계를, 좌우 배치에서는 방향 판정 후 좌우와 위아래 경계를 제한한다. 직접 좌표를 지정하는 호출에는 기본값을 유지한다.
+
 ## 원본과 구현 기준
 
 2026-10-28에 공식 Svelte [Portal](https://svelte.carbondesignsystem.com/components/Portal.md), [FloatingPortal](https://svelte.carbondesignsystem.com/components/FloatingPortal.md) API와 고정 `carbon-components-svelte` 0.113.1의 컴포넌트·타입·`floating-position`·스크롤·지연·공용 리스너 보조 함수를 확인했다. 원본의 좌표 계산과 방향 전환은 `ui/floating-position.ts`, 열린 기간의 리스너·관찰자와 바깥 클릭 판정은 `ui/portal.ts`에 이식했다. 기존 컴포넌트나 가공 CSS를 실행 의존성으로 가져오지 않는다.

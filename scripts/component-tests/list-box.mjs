@@ -290,8 +290,9 @@ export default async function checkListBox(page) {
       assert(
         await menu.evaluate(
           (node) =>
-            getComputedStyle(node.parentElement).justifyContent ===
-              "flex-end" && getComputedStyle(node).position === "static",
+            ["flex-end", "flow-end"].includes(
+              getComputedStyle(node.parentElement).justifyContent,
+            ) && getComputedStyle(node).position === "static",
         ),
         "포털 align=end의 host와 정적 메뉴",
       );

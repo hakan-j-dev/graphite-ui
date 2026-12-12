@@ -27,11 +27,28 @@
         aria-label="Select Page number"
         {value}
         class={[
-          FIRST_PAGE,
-          PAGE_INDEX_OFFSET,
           paginationNavPageClasses,
           "cf-pagination-nav-page-select max-block-(--pagination-control-size) indent-[calc(50%-var(--cds-pagination-nav-select-text-indent-offset))] [&:focus_option]:bg-layer [&:focus_option]:text-text-primary",
         ]}
+        onkeydown={(event) => {
+          if (
+            event.defaultPrevented ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            !["ArrowUp", "ArrowDown"].includes(event.key)
+          )
+            return;
+          const select = event.currentTarget;
+          if (!select.showPicker) return;
+          try {
+            select.showPicker();
+            event.preventDefault();
+          } catch (error) {
+            // 사용자 활성화가 없거나 다른 출처의 프레임이면 기본 선택 동작을 유지한다.
+            if (!(error instanceof DOMException)) throw error;
+          }
+        }}
         onchange={(event) => {
           value = "";
           onselect?.(

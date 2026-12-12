@@ -58,8 +58,16 @@ export default async function checkTimePicker(page) {
       await page
         .getByRole("button", { name: "폼 초기화", exact: true })
         .click();
+      // formReset은 브라우저가 입력을 초기화한 다음 작업에서 바인딩을 갱신한다.
+      await page.waitForFunction((expected) => {
+        const output = document.querySelector(
+          '[data-testid="time-picker-state"]',
+        );
+        return JSON.parse(output.textContent).value === expected;
+      }, resetValue);
       assert(
-        (await state()).value === resetValue,
+        (await input.inputValue()) === resetValue &&
+          (await state()).value === resetValue,
         "소유 폼 초기화의 네이티브 값을 바인딩에 반영",
       );
       await page

@@ -145,6 +145,18 @@ export function createMenuWindow({ getContainer, onScrollTop, onState }) {
     if (!measuredWindow || !config || !container) return;
     noteScroll(container.scrollTop);
 
+    // 새 실측 높이가 DOM에 반영되기 전에 이동하면 이전 스크롤 끝에서 잘린다.
+    // 요청이 남아 있는 동안에는 일반 스크롤 보정보다 키보드 대상이 우선한다.
+    if (pending) {
+      const request = pending;
+      void tick().then(() => {
+        if (pending !== request || getContainer() !== container) return;
+        requestMeasured(request.index, request.align);
+        settle();
+      });
+      return;
+    }
+
     const correction = getMeasuredScrollCorrection({
       scrollTop: container.scrollTop,
       itemCount,

@@ -1,5 +1,7 @@
 # 검색(Search)
 
+2026-12-14 [공식 웹 재검토](../audit-web-inputs.md)를 적용했다. 아래의 과거 비교 기록과 구분한다.
+
 - 원본: `https://carbondesignsystem.com/components/search/usage/`(규격 `/style/`, 접근성 `/accessibility/`)
 - 확인: 2026-10-21, `carbon-components-svelte` 0.113.1 기준. 사용 안내, 규격, 접근성을 확인했다.
 
@@ -32,7 +34,7 @@
 2026-10-29에 위 공식 사용 안내·규격·접근성을 다시 확인하고, 고정 `carbon-components-svelte` 0.113.1의 `Search.svelte`, `SearchSkeleton.svelte`, `FluidSearchSkeleton.svelte`와 타입, 폼 초기화·입력 상태 유틸을 직접 대조했다. 외형은 `@carbon/styles` 1.118.0의 Search·Fluid search·Contained list SCSS를 따른다. 전체 공용 `Search`를 제공한다.
 
 - 공용 `Search`는 `value`, `size`, `searchClass`, `skeleton`, `light`, `disabled`, `helperText`, `readonly`, `expandable`, `expanded`, `fluid`, `placeholder`, `autocomplete`, `autofocus`, `closeButtonLabelText`, `labelText`, `hideLabel`, `invalid`, `invalidText`, `warn`, `warnText`, `icon`, `id`, `ref`, `selectTextOnFocus`, `loading`, `debounce`와 `labelChildren` snippet을 제공한다. `value`, `expanded`, 입력 `ref`는 바인딩할 수 있다.
-- 원본 크기 이름은 `xs`·`sm`·`lg`·`xl`이다. 원본의 `lg`는 기본 중간 크기이고 `xl`이 큰 검색이다.
+- Search와 SearchSkeleton의 기본 높이는 40px이다. 공개 속성 `xs`·`sm`·`lg`·`xl`은 각각 24·32·40·48px이다.
 - 입력의 `class`와 나머지 네이티브 속성은 입력에 전달하고 `searchClass`는 검색 영역에 전달한다. 입력·변경·포커스·키보드·붙여넣기 콜백은 네이티브 이벤트다. `onsearch`는 검색어를, `onclear`·`onexpand`·`oncollapse`는 `null`을 `CustomEvent.detail`로 전달한다. 원본의 `onclick`은 지우기 버튼의 클릭이며, 서비스 래퍼가 기존 입력 클릭을 유지할 때는 명시적인 `onnativeclick` 연결을 사용한다.
 - Enter는 예약 검색을 취소하고 즉시 `search`를 보낸다. `debounce=0`은 입력 때 검색 이벤트를 보내지 않으며, 양수이면 마지막 입력 뒤 검색한다. `value`는 지연 없이 바뀐다. Escape와 지우기는 값을 비우고 예약 검색을 취소한다. 컴포넌트가 제거되거나 지연값이 바뀌어도 예약 작업을 정리한다.
 - 펼침형은 접힌 입력을 `inert`와 `tabindex=-1`로 제외하고 돋보기 버튼으로 연다. 열 때 입력으로 포커스를 보내며 빈 입력의 blur와 Escape는 접는다. 값이 있을 때 첫 Escape는 값을 지우고, 다음 Escape가 접는다. `@carbon/react` 1.118.0의 Search를 따라 Escape로 접을 때만 돋보기에 포커스를 돌린다. 돋보기는 `aria-controls`로 입력을 가리키고 접힌 상태를 `aria-expanded="false"`로 알린다. 펼침형에서는 Fluid를 사용하지 않는다.

@@ -25,7 +25,7 @@
   let light = $state(false);
   let hideLabel = $state(false);
   let customLabel = $state(false);
-  let selectTextOnFocus = $state(false);
+  let selectTextOnFocus = $state<boolean | undefined>();
   let required = $state(false);
   let cancelReset = $state(false);
   let maxCount = $state<number | undefined>(12);
@@ -148,7 +148,7 @@
         expressive={true}
         layout="inline"
         onclick={() => {
-          selectTextOnFocus = !selectTextOnFocus;
+          selectTextOnFocus = !(selectTextOnFocus ?? true);
         }}>포커스 선택 전환</Button
       >
       <Button

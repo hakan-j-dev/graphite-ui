@@ -37,13 +37,7 @@
   <label><input type="checkbox" bind:checked={show} />경로 표시</label>
   {#if show}
     <div class="hidden md:block" data-testid="breadcrumb-overflow-desktop">
-      <Breadcrumb
-        {size}
-        orientation="horizontal"
-        noTrailingSlash
-        labelText="전체 경로"
-        class="[&>ol]:flex-nowrap"
-      >
+      <Breadcrumb {size} noTrailingSlash labelText="전체 경로">
         <BreadcrumbItem href="#home">홈</BreadcrumbItem>
         <BreadcrumbItem icon={leadingIcon ? Home : undefined}>
           <OverflowMenu
@@ -67,13 +61,7 @@
       </Breadcrumb>
     </div>
     <div class="md:hidden" data-testid="breadcrumb-overflow-mobile">
-      <Breadcrumb
-        {size}
-        orientation="horizontal"
-        noTrailingSlash
-        labelText="축약 경로"
-        class="[&>ol]:flex-nowrap"
-      >
+      <Breadcrumb {size} noTrailingSlash labelText="축약 경로">
         <BreadcrumbItem icon={leadingIcon ? Home : undefined}>
           <OverflowMenu
             aria-label="더 많은 경로"

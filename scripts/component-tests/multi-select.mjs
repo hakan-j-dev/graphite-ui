@@ -10,6 +10,15 @@ export default async function checkMultiSelect(page) {
     if (["warning", "error"].includes(message.type()))
       errors.push(message.text());
   });
+  const waitFor = async (condition) => {
+    try {
+      await page.waitForFunction(condition);
+    } catch (error) {
+      throw new Error(`조건 대기 실패 ${condition}: ${error.message}`, {
+        cause: error,
+      });
+    }
+  };
   const state = async () =>
     JSON.parse(await page.getByTestId("multi-state").textContent());
   const set = async (id, value = true) =>
@@ -214,15 +223,15 @@ export default async function checkMultiSelect(page) {
       await option("apricot").click();
       same(await selected(), ["apricot"], "검색 선택");
       await field().fill("no-match");
-      await page.waitForFunction(() =>
+      await waitFor(() =>
         document
-          .querySelector("[role=status]")
+          .querySelector("#multi-form [role=status]")
           ?.textContent?.includes("No results"),
       );
       await field().fill("ap");
-      await page.waitForFunction(() =>
+      await waitFor(() =>
         document
-          .querySelector("[role=status]")
+          .querySelector("#multi-form [role=status]")
           ?.textContent?.includes("1 result"),
       );
       await field().press("Escape");
@@ -298,9 +307,7 @@ export default async function checkMultiSelect(page) {
         "가상 목록 창 제한",
       );
       await v.press("End");
-      await page.waitForFunction(() =>
-        document.getElementById("multi-virtual-row-319"),
-      );
+      await waitFor(() => document.getElementById("multi-virtual-row-319"));
       await v.press("Enter");
       const vs = JSON.parse(
         await page.getByTestId("multi-virtual-state").textContent(),
@@ -316,9 +323,7 @@ export default async function checkMultiSelect(page) {
       await v.click();
       await page.mouse.move(0, 0);
       await v.press("End");
-      await page.waitForFunction(() =>
-        document.getElementById("multi-virtual-row-319"),
-      );
+      await waitFor(() => document.getElementById("multi-virtual-row-319"));
       await v.press("Escape");
       assert(
         (await page
@@ -355,7 +360,7 @@ export default async function checkMultiSelect(page) {
       await button("dialog-show");
       const df = page.locator("#multi-dialog");
       await df.click();
-      await page.waitForFunction(() =>
+      await waitFor(() =>
         document
           .querySelector('[data-testid="multi-dialog-state"]')
           ?.textContent?.includes('"inside":true'),
@@ -456,7 +461,7 @@ export default async function checkMultiSelect(page) {
   await load(false, 1280, "white", true);
   await set("portal");
   await field().click();
-  await page.waitForFunction(() => {
+  await waitFor(() => {
     const portal = document.querySelector("[data-floating-portal]");
     return portal && parseFloat(portal.style.width) > 0;
   });

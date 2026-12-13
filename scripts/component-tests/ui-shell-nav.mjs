@@ -159,8 +159,8 @@ export default async function checkUiShellNav(page) {
       );
       await trigger.press("Enter");
       assert(
-        await trigger.evaluate((node) => node === document.activeElement),
-        "원본 Enter 열기는 트리거 포커스 유지",
+        await alpha.evaluate((node) => node === document.activeElement),
+        "Enter로 열고 첫 항목 포커스",
       );
       await page.getByTestId("outside").click();
       assert(
@@ -177,10 +177,16 @@ export default async function checkUiShellNav(page) {
       await control("항목 재정렬").click();
       await trigger.press("ArrowDown");
       assert(
-        await beta.evaluate((node) => node === document.activeElement),
-        "재정렬 후 원본 registry 등록 순서 유지",
+        await gamma.evaluate((node) => node === document.activeElement),
+        "재정렬 후 화면 첫 항목에 포커스",
       );
-      await beta.press("Escape");
+      assert(
+        await trigger.evaluate(
+          (node) => !node.closest("li").hasAttribute("data-current-submenu"),
+        ),
+        "제거한 항목의 현재 표시 해제",
+      );
+      await gamma.press("Escape");
       await control("항목 추가").click();
       await trigger.press("ArrowUp");
       assert(

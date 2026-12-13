@@ -90,6 +90,10 @@
       data-testid="disabled-link"
       onclick={() => record("disabled-link")}>비활성 링크</Tag
     >
+    <Tag icon={Star} size="sm" data-testid="icon-small">작은 태그</Tag>
+    <SelectableTag size="lg" data-testid="selectable-large"
+      >큰 선택</SelectableTag
+    >
     <Tag icon={Star} data-testid="icon-tag">컴포넌트 아이콘</Tag>
     <Tag data-testid="slot-tag"
       >{#snippet iconChildren()}<Star

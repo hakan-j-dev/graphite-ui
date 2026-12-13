@@ -378,8 +378,8 @@
   --cds-warning-icon-detail: #000000;
 }
 
-@custom-variant accordion-content-medium (@media (width >= 480px));
-@custom-variant accordion-content-wide (@media (width >= 640px));
+@custom-variant accordion-content-medium (@container accordion (width >= 420px));
+@custom-variant accordion-content-wide (@container accordion (width >= 640px));
 @custom-variant box-hide-above-lg (@media (width >= 82rem));
 @custom-variant box-hide-above-md (@media (width >= 66rem));
 @custom-variant box-hide-above-sm (@media (width >= 42rem));

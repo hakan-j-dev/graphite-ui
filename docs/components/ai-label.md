@@ -1,5 +1,7 @@
 # AI label
 
+[2026-12-14 웹 기준 점검](../audit-web-content.md)에 현재 판정과 변경 근거를 정리했다. 아래 고정 구현 비교는 이전 이식 기록이다.
+
 2026-10-29에 Carbon 공식 [사용 안내](https://www.carbondesignsystem.com/building-blocks/core/components/ai-label/guidelines), [규격](https://www.carbondesignsystem.com/building-blocks/core/components/ai-label/specifications), [접근성](https://www.carbondesignsystem.com/building-blocks/core/components/ai-label/accessibility)을 확인했다. 고정 Svelte 0.113.1에는 이 계열이 없으므로 `@carbon/react` 1.118.0의 AILabel·Toggletip·Popover·IconButton을 대조했다. 해당 npm 버전의 commit과 원본은 [보관 기록](../../references/carbon-reference/upstream/README.md)에 있으며 원본 코드는 앱에서 import하지 않는다. 외형은 고정 `@carbon/styles` 1.118.0의 `ai-label`·`slug`·`popover`·`toggletip`·`button`을 Svelte 5와 Tailwind로 연결했다.
 
 공통 글자·색상·간격·모션과 검증 기준은 [디자인 시스템](../README.md)과 [기초 규격](../foundations.md)을 따른다. 이 문서는 AILabel·AILabelContent·AILabelActions의 공개 계약을 맡는다. Modal·Tag 등 소비 컴포넌트의 AI 선택 조건은 각 부품 문서에서 구분한다.
@@ -45,13 +47,13 @@ AI가 생성하거나 관여한 내용임을 알리고, 생성 방식과 사용�
 
 Enter·Space·클릭은 설명을 열고 닫으며 열 때 포커스는 트리거에 남는다. 열린 본문에는 Tab으로 들어가고 마지막 조작에서 밖으로 나가면 닫힌다. Escape는 전파를 막고 설명만 닫아 트리거에 포커스를 돌린다. React 원본처럼 이 Escape 핸들러 자체는 `preventDefault()`를 호출하지 않는다. 본문에서 포커스가 사라져 `relatedTarget=null`이 되는 경우에는 내부 상태를 바로 닫지 않고, 창의 blur에서는 닫는다. 바깥 `pointerdown`은 문서의 capture 단계에서 닫으며 포인터 이벤트가 없는 환경은 `mousedown`을 사용한다.
 
-`onrequestclose`는 원본 Popover의 알림이며 Toggletip 내부 상태의 setter가 아니다. 포인터 입력 없이 프로그램으로 바깥 `click`만 보낸 경우에는 이 알림만 실행된다. 호출자가 `onkeydown`이나 `onblur`를 전달하면 원본의 해당 내부 Toggletip 핸들러를 대체한다. 이 규칙은 기존 공용 [Toggletip](toggletip.md)의 Svelte 계약과 구분한다.
+`onrequestclose`는 원본 Popover의 알림이며 Toggletip 내부 상태의 setter가 아니다. 포인터 입력 없이 프로그램으로 바깥 `click`만 보낸 경우에는 이 알림만 실행된다. 키보드·포커스 콜백을 등록해도 Escape로 닫고 트리거로 복귀하며, 포커스가 나가면 닫힌다. 이 규칙은 기존 공용 [Toggletip](toggletip.md)의 Svelte 계약과 구분한다.
 
 자동 배치는 내용을 원래 DOM 안에 두고 Floating UI의 `offset → flip → arrow → hide` 순서로 고정 배치한다. 원본의 후보 방향·경계와 가림 판정, 사용자 `--cds-popover-offset`·`--cds-popover-caret-height`를 유지하며 새 포털을 만들지 않는다. 자동 배치가 꺼지면 원본 SCSS의 정적 논리 방향과 caret 배치를 사용한다. 사용자 경계가 모든 후보보다 작은 경우에 공간을 새로 만드는 보정은 추가하지 않는다.
 
 고정 v11의 정적 `caret=false`는 일반 정렬과 다른 추가 간격·시작/끝 우선순위를 가지며 RTL의 실제 배치도 그대로 유지한다. 상속한 `isTabTip`는 원본처럼 모서리와 정적 정렬을 바꾼다. 이 옵션에서도 `caret=true`이면 v11의 열림 선택자가 숨김 선택자보다 강해 실제 caret이 표시된다. 명칭만 보고 동작을 새로 정하지 않고 원본의 렌더링을 대조했다.
 
-되돌리기는 공용 Ghost Button과 내부 IconButtonTooltip을 조합한다. 크기와 Undo 아이콘은 원본을 따르며 `onrevertclick`을 실행해도 `revertActive`나 업무 값을 자동으로 바꾸지 않는다. 네이티브 `onclick`을 함께 지정하면 고정 원본처럼 되돌리기 콜백을 대체한다. `defaultOpen`은 이 되돌리기 Tooltip에서도 처음 생성할 때만 적용한다.
+되돌리기는 공용 Ghost Button과 내부 IconButtonTooltip을 조합한다. 크기와 Undo 아이콘은 원본을 따르며 `onrevertclick`을 실행해도 `revertActive`나 업무 값을 자동으로 바꾸지 않는다. 네이티브 `onclick`에서 명시적으로 이벤트를 취소하지 않으면 되돌리기 콜백도 실행한다. `defaultOpen`은 이 되돌리기 Tooltip에서도 처음 생성할 때만 적용한다.
 
 ## 표면과 공유 구현
 

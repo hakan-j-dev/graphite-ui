@@ -2,7 +2,6 @@ import type { Component } from "svelte";
 import type { HTMLAttributes } from "svelte/elements";
 
 export type BreadcrumbSize = "sm" | "md";
-export type BreadcrumbOrientation = "horizontal" | "vertical" | undefined;
 export type BreadcrumbSeparator = string | Component;
 export type BreadcrumbLinkProps = {
   "aria-current"?: HTMLAttributes<HTMLElement>["aria-current"];
@@ -16,18 +15,13 @@ export type BreadcrumbContext = {
   readonly separator: BreadcrumbSeparator;
 };
 
-export function breadcrumbRootClass(
-  size: BreadcrumbSize,
-  orientation: BreadcrumbOrientation,
-) {
+export function breadcrumbRootClass(size: BreadcrumbSize) {
   return [
     "cf-breadcrumb box-border m-0 list-none border-0 p-0 align-baseline",
     size === "sm" ? "type-label-01" : "type-body-compact-01",
-    orientation === "horizontal"
-      ? "flex flex-wrap"
-      : orientation === "vertical"
-        ? "flex flex-col"
-        : "inline md:flex md:flex-wrap",
+    "flex flex-nowrap whitespace-nowrap",
+    // 인라인 메뉴는 목록 바깥으로 펼쳐진다. 축약하지 않은 긴 경로만 자체 스크롤을 허용한다.
+    "[&:not(:has([data-menu-trigger]))]:overflow-x-auto",
   ];
 }
 

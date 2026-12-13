@@ -1,5 +1,7 @@
 # Dropdown
 
+2026-12-14 [공식 웹 재검토](../audit-web-inputs.md)에 따라 포털 사용과 관계없이 일반 선택지는 필드 높이, 유동형은 64px, 유동형의 `condensed`는 40px을 쓴다.
+
 2026-10-28에 [공식 사용 지침](https://www.carbondesignsystem.com/building-blocks/core/components/dropdown/guidelines), [규격](https://www.carbondesignsystem.com/building-blocks/core/components/dropdown/specifications), [접근성](https://www.carbondesignsystem.com/building-blocks/core/components/dropdown/accessibility)과 [Svelte 문서](https://svelte.carbondesignsystem.com/components/Dropdown.md)를 확인했다. 온라인 문서와 고정 원본은 구분한다. 동작과 공개 계약은 `carbon-components-svelte` **0.113.1**의 `Dropdown`, `DropdownSkeleton`, `FluidDropdownSkeleton`, ListBox와 관련 유틸리티, 외형은 `@carbon/styles` **1.118.0**의 Dropdown·ListBox·Fluid Dropdown·Fluid ListBox SCSS를 기준으로 한다. 온라인 문서에 추가된 PageUp/PageDown 등 설치 버전에 없는 API를 기존 계약에 섞지 않는다.
 
 공통 규격은 [기초](../foundations.md), 입력의 목적과 순서는 [입력 흐름](../patterns.md)을 따른다. Dropdown은 정해진 항목 하나를 고르는 부품이다. ComboBox와 MultiSelect는 각각 별도 컴포넌트이며 이 문서의 Dropdown 완료 범위로 세지 않는다.

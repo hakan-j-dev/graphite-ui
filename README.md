@@ -47,7 +47,7 @@ npm run verify
 npm run preview
 ```
 
-`setup`은 버전을 고정한 비교 원본을 설치하고 `export:tokens`는 기초 CSS·모션 계약·픽토그램을 생성합니다. `verify`는 포맷, 원본 일치, lint, 상태·SSR 테스트, 타입과 빌드를 확인합니다. `npm run verify:release`는 tarball 소비자 설치와 [Carbon 41종 브라우저 비교](docs/carbon-audit.md)도 실행합니다. 비교만 실행할 때는 미리보기를 끄고 `npm run test:carbon`을 사용합니다. `npm run test:browser -- <이름>`은 실행 중인 독립 미리보기에서 컴포넌트를 조작합니다. `npm run test:consumer -- --browser`는 tarball을 설치한 일반 Svelte 앱을 Chromium과 WebKit에서 확인합니다.
+`setup`은 버전을 고정한 비교 원본을 설치하고 `export:tokens`는 기초 CSS·모션 계약·픽토그램을 생성합니다. `verify`는 포맷, 생성물 재현성, 공개 API, lint, 상태·SSR 테스트, 타입과 빌드를 확인합니다. `npm run verify:release`는 tarball 소비자 설치와 [브라우저 조작 검사](docs/README.md#검증)도 실행합니다. 별도의 고정 구현 비교는 미리보기를 끄고 `npm run test:carbon`을 사용합니다. `npm run test:browser -- <이름>`은 실행 중인 독립 미리보기에서 컴포넌트를 조작합니다. `npm run test:consumer -- --browser`는 tarball을 설치한 일반 Svelte 앱을 Chromium과 WebKit에서 확인합니다.
 
 `npm run test:sveltekit -- --project /대상/앱 --browser`는 대상 SvelteKit 앱의 npm lockfile과 Vite·TypeScript 설정을 읽어 임시 앱에서 설치·타입·빌드·SSR·브라우저 호환성을 확인합니다. 대상 앱의 파일이나 설치 상태는 변경하지 않습니다.
 

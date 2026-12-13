@@ -130,14 +130,14 @@
     <label><input type="checkbox" bind:checked={dropShadow} />그림자</label>
     <label><input type="checkbox" bind:checked={isTabTip} />Tab tip</label>
     <label
-      ><input type="checkbox" bind:checked={overrideKeyboard} />키보드 콜백 대체</label
+      ><input type="checkbox" bind:checked={overrideKeyboard} />키보드 콜백 연결</label
     >
     <label
-      ><input type="checkbox" bind:checked={overrideBlur} />Blur 콜백 대체</label
+      ><input type="checkbox" bind:checked={overrideBlur} />Blur 콜백 연결</label
     >
     <label
-      ><input type="checkbox" bind:checked={overrideRevertClick} />원래 클릭
-      콜백 대체</label
+      ><input type="checkbox" bind:checked={overrideRevertClick} />클릭 콜백
+      연결</label
     >
     <label
       ><input type="checkbox" bind:checked={customGeometry} />사용자 CSS 간격</label

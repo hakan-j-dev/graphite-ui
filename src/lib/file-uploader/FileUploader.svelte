@@ -80,7 +80,7 @@
     labelTitleChildren,
     labelDescriptionChildren,
     kind = "primary",
-    size = "small",
+    size = "field",
     buttonLabel = "",
     iconDescription,
     name = "",
@@ -211,6 +211,7 @@
   <div class="cf-file-container mt-05">
     {#each keyed as { file, key }, index (key)}
       <FileUploaderRow
+        size={size === "lg" || size === "xl" ? "default" : size}
         name={file.name}
         {file}
         status={fileStatus?.(file, index) ?? status}

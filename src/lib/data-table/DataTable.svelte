@@ -193,7 +193,7 @@
   let {
     headers = [],
     rows = [],
-    size = undefined,
+    size = "md",
     title = "",
     description = "",
     rowClass,
@@ -297,7 +297,7 @@
   const virtualConfig = $derived(
     virtualize
       ? {
-          itemHeight: tableRowHeights[size ?? "medium"],
+          itemHeight: tableRowHeights[size],
           maxVisibleRows: 10,
           containerHeight: undefined as number | undefined,
           overscan: 3,
@@ -447,7 +447,7 @@
       Number(expansion) +
       Number(Boolean(rowActions)),
   );
-  const sizes = $derived(tableSizeClasses[size ?? "medium"]);
+  const sizes = $derived(tableSizeClasses[size]);
   const motionStyle = `--table-duration: ${resolveDuration("fast-01")}; --table-easing: ${motion("entrance", "productive")}`;
   const compact = $derived(size === "xs" || size === "compact");
   const tall = $derived(size === "xl" || size === "tall");
@@ -851,7 +851,7 @@
   >
     <table
       {...tableProps}
-      style:--table-row-height={tableRowHeightStyles[size ?? "medium"]}
+      style:--table-row-height={tableRowHeightStyles[size]}
       class={[
         "cf-data-table border-collapse border-spacing-0 text-start",
         useStaticWidth ? "inline-auto" : "inline-full",

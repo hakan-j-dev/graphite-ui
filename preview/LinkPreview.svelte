@@ -5,7 +5,6 @@
   import Launch from "carbon-icons-svelte/lib/Launch.svelte";
   let disabled = $state(false);
   let inline = $state(false);
-  let muted = $state(false);
   let visited = $state(false);
   let size = $state<"sm" | "md" | "lg">("md");
   let ref = $state<HTMLAnchorElement | null>(null);
@@ -29,9 +28,6 @@
     >
     <Button expressive={true} layout="inline" onclick={() => (inline = !inline)}
       >인라인 전환</Button
-    >
-    <Button expressive={true} layout="inline" onclick={() => (muted = !muted)}
-      >색상 상속 전환</Button
     >
     <Button
       expressive={true}
@@ -59,7 +55,6 @@
       bind:ref
       {disabled}
       {inline}
-      {muted}
       {visited}
       {size}
       icon={ArrowRight}

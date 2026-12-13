@@ -137,9 +137,11 @@
   class={[
     source && [
       "cf-list-box-menu-item group/list-option type-body-compact-01 relative box-border select-none outline-2 outline-transparent -outline-offset-2 [transition:background_var(--list-box-duration)_var(--list-box-easing)] motion-reduce:transition-none",
-      listBoxHeights[appearance.size],
+      appearance.tallItems
+        ? "[--list-box-height:var(--cds-size-xl)]"
+        : listBoxHeights[appearance.size],
       "in-data-list-box-wrap:block-auto",
-      appearance.tallItems ? "block-size-xl" : "block-(--list-box-height)",
+      "block-(--list-box-height) min-block-(--list-box-height)",
       disabled || appearance.disabled
         ? "cursor-not-allowed text-text-disabled"
         : "cursor-pointer text-text-secondary hover:bg-layer-hover active:bg-layer-selected",

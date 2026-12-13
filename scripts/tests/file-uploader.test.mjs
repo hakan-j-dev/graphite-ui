@@ -131,6 +131,7 @@ test("FileUploader는 고정 원본의 검증·단위를 보존하고 여섯 공
         size: "small",
       },
     }).body;
+    assert.match(item, /aria-label="Remove file error.txt"/);
     assert.match(item, /오류/);
     assert.match(item, /1 kB/);
     assert.match(item, /min-block-size-sm/);
@@ -194,6 +195,7 @@ test("FileUploader는 고정 원본의 검증·단위를 보존하고 여섯 공
     assert.match(drop, /aria-disabled="true"/);
     assert.match(drop, /tabindex="-1"/);
     assert.match(drop, /name="drop"/);
+    assert.match(drop, /<input\b[^>]*\bmultiple\b/);
     const skeleton = render(await load("FileUploaderSkeleton"), {
       props: { hideLabelTitle: true, hideLabelDescription: true },
     }).body;

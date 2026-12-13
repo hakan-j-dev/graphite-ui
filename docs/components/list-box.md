@@ -1,5 +1,7 @@
 # ListBox
 
+2026-12-14 [공식 웹 재검토](../audit-web-inputs.md)에 따라 포털 사용과 관계없이 일반 선택지는 필드 높이, 유동형은 64px, 유동형의 `condensed`는 40px을 쓴다.
+
 2026-10-29에 [공식 Dropdown 사용 지침](https://www.carbondesignsystem.com/building-blocks/core/components/dropdown/guidelines)과 규격·접근성을 확인했다. 공개 계약은 고정 `carbon-components-svelte` **0.113.1**의 `ListBox`, `ListBoxField`, `ListBoxMenu`, `ListBoxMenuItem`, `ListBoxMenuIcon`, `ListBoxSelection`과 타입·내부 유틸, 외형은 `@carbon/styles` **1.118.0**의 ListBox·Fluid ListBox를 따른다.
 
 ListBox는 [Dropdown](dropdown.md), [ComboBox](combo-box.md), MultiSelect가 조합하는 필드·메뉴·항목 부품이다. 이 여섯 부품 자체가 선택값과 열림을 자동으로 소유하지 않는다. 호출자는 상태, 필드와 메뉴의 연결, 실제 선택 가능 여부를 상위 입력의 계약에 맞게 연결한다.
@@ -22,7 +24,8 @@ ListBox는 [Dropdown](dropdown.md), [ComboBox](combo-box.md), MultiSelect가 조
 - 공용 Field의 `disabled`는 ARIA와 탭 순서에 적용하며 네이티브 버튼의 `disabled`로 바꾸지 않는다. 공용 MenuItem의 비활성도 ARIA와 외형이며 이벤트 콜백을 자동 차단하지 않는다. 선택 차단은 Dropdown·ComboBox·MultiSelect의 상위 로직이 맡는다.
 - Root 클릭은 `preventDefault` 후 콜백을 호출한다. Root의 Escape는 콜백 후 전파를 멈추고, Field의 keydown은 전파를 먼저 멈춘다. 아이콘 클릭은 기본 동작을 취소한다. Selection의 클릭은 기본 동작과 전파를 막고 키보드는 전파를 막는다. 자식의 Svelte 이벤트가 부모의 네이티브 수정자에 가려지지 않도록 공개 `svelte/events.on`을 사용한다.
 - `selectionCount`를 생략한 해제는 단일 선택 컨트롤이다. 0을 포함해 값을 지정하면 숫자 Tag와 해제 컨트롤 조합을 만든다. count 분기에는 원본처럼 나머지 바깥 속성을 전달하지 않는다. `clear`의 `CustomEvent.detail`은 원래 클릭 또는 키보드 이벤트다.
-- 포털을 끈 메뉴는 `open=false`여도 원본처럼 DOM을 유지한다. 보이기와 열림은 조상 ListBox 조합이 결정한다. 포털 메뉴는 `open` 수명과 anchor·방향을 사용하고, 원본 CSS의 조상 관계가 끊기는 것처럼 일반 크기의 메뉴 외형을 사용한다.
+- 포털을 끈 메뉴는 `open=false`여도 원본처럼 DOM을 유지한다. 보이기와 열림은 조상 ListBox 조합이 결정한다. 포털 메뉴는 `open` 수명과 anchor·방향을 사용하며 필드에서 정한 크기와 상태를 유지한다.
+- 줄바꿈으로 행을 다시 측정한 경우 새 높이를 반영한 다음 키보드로 강조한 행을 표시한다. 측정이 끝나기 전에 사용자가 스크롤하거나 목록을 닫으면 이전 이동 요청을 취소한다. 명시한 항목 높이가 0이면 이전 측정값을 재사용하지 않고 전체 목록을 표시한다.
 - 강조 커서는 이전·현재 항목 두 노드만 갱신한다. 항목의 등록·해제·재등록, 선택과 현재 강조를 구분하고 목록 안에서만 스크롤한다. 클래스 조작으로 Svelte의 class 갱신을 덮어쓰지 않도록 공용 본체의 data 상태로 연결한다.
 
 ## 실제 본체 공유

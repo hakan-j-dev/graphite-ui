@@ -30,7 +30,7 @@
   let {
     name,
     status,
-    size = "default",
+    size = "field",
     invalid,
     errorSubject,
     errorBody,

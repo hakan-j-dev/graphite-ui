@@ -27,11 +27,16 @@ export default async function checkDataTable(page) {
       await page.getByLabel("테마", { exact: true }).selectOption(theme);
       await root.getByRole("table").waitFor();
       assert((await ids()).join() === "a,b,c,d", "초기 행 순서");
-      for (const [label, height] of [
-        ["Compact", 24],
-        ["Short", 32],
-        ["Tall", 64],
-        ["Medium", 48],
+      assert(
+        (await body().first().boundingBox()).height === 40,
+        "기본 행 높이",
+      );
+      for (const [label, height, toolbarHeight] of [
+        ["Extra small", 24, 24],
+        ["Small", 32, 32],
+        ["Extra large", 64, 48],
+        ["Large", 48, 48],
+        ["Medium", 40, 48],
       ]) {
         await root
           .getByRole("button", { name: "Row height", exact: true })
@@ -45,6 +50,18 @@ export default async function checkDataTable(page) {
             .evaluate((node) => node.getBoundingClientRect().height)) ===
             height,
           `행 높이 메뉴와 표 바인딩 ${label}`,
+        );
+        const densityButton = root.getByRole("button", {
+          name: "Row height",
+          exact: true,
+        });
+        const toolbar = await densityButton.evaluate(
+          (node) => node.closest("section").getBoundingClientRect().height,
+        );
+        assert(
+          toolbar === toolbarHeight &&
+            (await densityButton.boundingBox()).height === toolbarHeight,
+          `행과 도구 막대 조합 ${label}: ${toolbar}`,
         );
       }
       await root
@@ -333,7 +350,8 @@ export default async function checkDataTable(page) {
         ["compact", 24],
         ["short", 32],
         ["md", 40],
-        ["medium", 48],
+        ["medium", 40],
+        ["lg", 48],
         ["tall", 64],
       ]) {
         const sizeRoot = page.getByTestId(`data-table-size-${size}`);

@@ -8,7 +8,7 @@
 
 온라인 Svelte 문서에는 `size="small|big"` 별칭과 `id`에서 파생하는 도움말 식별자가 추가되어 있지만 고정판에는 없다. 현재 구현은 고정판의 `sm|md`와 독립적인 도움말·상태 식별자를 유지한다. 고정 Svelte와 Styles에는 `ProgressBarSkeleton`이 없으므로 별도 부품을 만들지 않는다.
 
-값 설명의 규칙은 Styles SCSS에 없고 고정 Svelte의 테마 CSS에만 있다. 해당 `value-text`의 보조 글자색과 물리적 `margin-left: auto`를 보존한다. LTR에서는 상태 아이콘이 라벨 옆에 남고 값 설명 앞에 여백이 생기며, RTL에서는 값 설명의 왼쪽에 여백이 남는다. 이를 논리적 시작 여백으로 바꾸지 않는다.
+[공식 진행 막대 지침](https://www.carbondesignsystem.com/building-blocks/core/components/progress-bar/guidelines)에 따라 값 앞에 논리 방향 자동 여백을 둔다. LTR은 라벨 왼쪽·값 오른쪽, RTL은 라벨 오른쪽·값 왼쪽이다. 상태 아이콘은 라벨 옆에 둔다.
 
 `ui/ProgressBar.svelte`는 Svelte 5 snippet과 네이티브 요소, Tailwind 유틸리티로 구현한다. 기존 Carbon 컴포넌트나 가공 CSS를 실행 의존성으로 가져오지 않는다. 불확정 진행의 키프레임은 `progress-bar-animation.ts`, 원본에서 추출한 반복 시간은 생성 기초 CSS에 둔다.
 

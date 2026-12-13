@@ -68,7 +68,6 @@
     {...attributes}
     {href}
     {disabled}
-    muted
     bind:ref
     data-tile-decorator={!!decorator || undefined}
     data-tile-slug={slug || undefined}
@@ -91,7 +90,7 @@
       ],
       disabled
         ? "[&.cf-link]:cursor-not-allowed [&.cf-link]:text-text-disabled"
-        : "cursor-pointer [&.cf-link]:text-text-primary [&.cf-link:hover]:bg-layer-hover",
+        : "cursor-pointer [--cds-link-text-color:var(--cds-text-primary)] [--cds-link-hover-text-color:var(--cds-text-primary)] [--cds-link-visited-text-color:var(--cds-text-primary)] [&.cf-link]:text-text-primary [&.cf-link:hover]:bg-layer-hover",
       className,
     ]}
     data-clicked={clicked || undefined}

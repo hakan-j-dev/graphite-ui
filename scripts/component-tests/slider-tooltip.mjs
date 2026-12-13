@@ -244,8 +244,15 @@ export default async function checkSliderTooltip(page) {
       await page.getByLabel("슬라이더 읽기 전용", { exact: true }).check();
       assert(
         (await thumb().getAttribute("aria-readonly")) === "true" &&
-          (await thumb().getAttribute("tabindex")) === null,
-        "읽기 전용 상태 유지",
+          (await thumb().getAttribute("tabindex")) === "0",
+        "숫자 입력이 없으면 읽기 전용 핸들에 탭으로 접근",
+      );
+      await focus(thumb());
+      await tip(single()).waitFor({ state: "visible" });
+      await thumb().press("ArrowRight");
+      assert(
+        (await state()).single === locked,
+        "읽기 전용 핸들은 값 변경 차단",
       );
       await page.getByLabel("슬라이더 읽기 전용", { exact: true }).uncheck();
       await page.getByLabel("슬라이더 오류", { exact: true }).uncheck();

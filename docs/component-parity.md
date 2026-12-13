@@ -4,6 +4,8 @@
 
 ## 현재 판정
 
+현재 기준은 [개발 기준](README.md)과 [웹 검토 기록](audit-web-shell.md)을 따른다. 아래 구현 버전별 일치 기록과 목록은 이식 이력이다.
+
 **2026-12-13 · 공식 웹 41종의 지침·규격·접근성을 확인했다.** [이번 검토 범위와 증거](carbon-audit.md#이번-웹-검토의-범위)에서 실제 실행한 조건을 확인한다. 대표 영역 측정과 204개 부품의 공개 이름 대조는 내부 버튼의 상태, 이벤트 순서, 키보드 조작과 모션까지 보증하지 않는다.
 
 [헤더](header-reference.md)처럼 부품별로 원본 근거와 필수 조합을 정의한다. 비교한 조건, 발견한 차이, 수정 후 재검사 결과와 남은 미확인 조건을 분리해 기록한다.
@@ -21,7 +23,7 @@
 
 ## 독립 검증
 
-`npm run preview`로 실제 `src/lib/`를 사용하는 독립 화면을 연다. 주소는 `http://127.0.0.1:5178/scripts/component-preview.html?component=loading`이며 `component` 값은 예시 파일 이름에서 `Preview`를 뺀 이름이다. 예를 들어 `tree-view`는 `TreeViewPreview.svelte`에 대응한다.
+`npm run preview`로 빌드한 `dist/`를 사용하는 독립 화면을 연다. 주소는 `http://127.0.0.1:5178/scripts/component-preview.html?component=loading`이며 `component` 값은 예시 파일 이름에서 `Preview`를 뺀 이름이다. 예를 들어 `tree-view`는 `TreeViewPreview.svelte`에 대응한다.
 
 검증 화면은 `preview/`에 보관하며 원본과 함께 실행하는 비교 화면은 `scripts/component-reference/`에 분리한다. 서비스 라우트에서는 불러오지 않는다. 예시의 상태 조작, 기본·오류·비활성·긴 문구, 네 테마와 방향 선택을 반복 검증에 사용한다. 예시가 존재하는 것만으로 완료를 판정하지 않으며 실제 조작 결과는 해당 컴포넌트 문서에 기록한다. Storybook을 추가하지 않는다.
 

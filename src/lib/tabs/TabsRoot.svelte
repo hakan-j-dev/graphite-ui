@@ -183,7 +183,13 @@
   $effect.pre(() => {
     if (resolved) {
       selected = resolved.index;
-      if (selectedId !== undefined) selectedId = resolved.id;
+      if (selectedId !== undefined && selectedId !== resolved.id) {
+        // 같은 갱신에서 복원한 탭이 등록된 뒤에만 대체 선택을 확정한다.
+        const requested = selectedId;
+        void tick().then(() => {
+          if (selectedId === requested && resolved) selectedId = resolved.id;
+        });
+      }
     }
     selectedTab.set(resolved?.id);
     selectedContent.set(resolved ? $contentByIndex[selectedIndex] : undefined);

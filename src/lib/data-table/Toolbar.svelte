@@ -47,7 +47,7 @@
     return () => observer.disconnect();
   });
   const context = getContext<DataTableContext | undefined>("carbon:DataTable");
-  const tableSize = context?.tableSize ?? writable("medium");
+  const tableSize = context?.tableSize ?? writable("md");
   const inheritedSize = $derived(
     $tableSize === "compact" || $tableSize === "xs"
       ? "xs"

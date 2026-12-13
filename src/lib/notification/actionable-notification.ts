@@ -10,7 +10,6 @@ export type ActionableNotificationProps = Omit<
   actionButtonLabel?: string;
   caption?: string;
   closeOnEscape?: boolean;
-  hasFocus?: boolean;
   hideCloseButton?: boolean;
   inline?: boolean;
   kind?: NotificationKind;
@@ -31,10 +30,8 @@ export type CalloutProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   "children" | "title"
 > & {
-  actionButtonLabel?: string;
-  kind?: NotificationKind;
+  kind?: "info" | "info-square" | "warning" | "warning-alt";
   lowContrast?: boolean;
-  onactionbuttonclick?: (event: MouseEvent) => void;
   statusIconDescription?: string;
   title?: string;
   titleId?: string;

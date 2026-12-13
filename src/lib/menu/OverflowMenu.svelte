@@ -16,6 +16,7 @@
     type TooltipTriggerHandlers,
   } from "../tooltip/IconButtonTooltip.svelte";
   import {
+    breadcrumbItemContext,
     breadcrumbContext,
     type BreadcrumbContext,
   } from "../breadcrumb/breadcrumb-context.js";
@@ -54,7 +55,7 @@
     class: className,
     ...rest
   }: OverflowMenuProps = $props();
-  const breadcrumb = getContext("carbon:BreadcrumbItem");
+  const breadcrumb = getContext<boolean>(breadcrumbItemContext);
   const breadcrumbOptions = getContext<BreadcrumbContext | undefined>(
     breadcrumbContext,
   );

@@ -39,6 +39,7 @@
     invalidText?: string;
     warn?: boolean;
     warnText?: string;
+    correctionText?: string;
     helperText?: string;
     labelText?: string;
     hideLabel?: boolean;
@@ -98,7 +99,7 @@
     formatValue,
     step = 1,
     marks = false,
-    stepMultiplier = 4,
+    stepMultiplier = 10,
     minGap = 0,
     required = false,
     inputType = "number",
@@ -114,6 +115,7 @@
     invalidText = "",
     warn = false,
     warnText = "",
+    correctionText = "The value was adjusted to the nearest allowed value.",
     helperText = "",
     labelText = "",
     hideLabel = false,
@@ -142,7 +144,13 @@
   const lowerInputId = $derived(`lower-input-${fieldId}`);
   const upperInputId = $derived(`upper-input-${fieldId}`);
   const showInvalid = $derived(invalid && !disabled && !readonly);
-  const showWarn = $derived(warn && !invalid && !disabled && !readonly);
+  let correction = $state<{ lower: number; upper: number } | null>(null);
+  const corrected = $derived(
+    correction?.lower === value && correction?.upper === valueUpper,
+  );
+  const showWarn = $derived(
+    (warn || corrected) && !invalid && !disabled && !readonly,
+  );
   const describedBy = $derived(
     showInvalid
       ? errorId
@@ -199,6 +207,7 @@
   $effect.pre(normalizeValues);
 
   function setHandle(handle: SliderHandle, next: number) {
+    correction = null;
     if (handle === "lower")
       value = Math.max(min, Math.min(next, valueUpper - minGap));
     else valueUpper = Math.min(max, Math.max(next, value + minGap));
@@ -327,7 +336,9 @@
         const next = Number(event.currentTarget.value);
         if (Number.isNaN(next)) return;
         setHandle(handle, next);
-        event.currentTarget.value = String(lower ? value : valueUpper);
+        const resolved = lower ? value : valueUpper;
+        if (next !== resolved) correction = { lower: value, upper: valueUpper };
+        event.currentTarget.value = String(resolved);
         emitChange();
       }}
       data-invalid={showInvalid || undefined}
@@ -393,11 +404,12 @@
     <div
       bind:this={thumbRefs[handle]}
       role="slider"
-      tabindex={readonly || disabled ? undefined : 0}
+      tabindex={disabled || (readonly && !hideTextInput) ? undefined : 0}
+      aria-disabled={disabled || undefined}
       class={[
         "cf-range-slider-thumb group/range-thumb absolute inset-0 bg-transparent outline-none before:absolute before:-z-1 before:block before:bg-background before:block-01 before:inline-(--cds-slider-thumb-track-cover-size) before:top-[calc(50%-var(--cds-spacing-01)/2)] before:content-[''] focus:before:inline-full forced-colors:outline forced-colors:outline-solid forced-colors:outline-[CanvasText] forced-colors:focus:outline-[Highlight]",
         lower ? "before:right-0" : "before:left-0",
-        readonly && "size-0 before:hidden",
+        readonly && "not-focus:size-0 before:hidden",
       ]}
       aria-valuemax={lower ? lowerMax : max}
       aria-valuemin={lower ? min : upperMin}
@@ -593,9 +605,10 @@
   {:else if showWarn}
     <div
       id={warnId}
+      role="status"
       class="type-helper-text-01 mt-02 wrap-anywhere text-text-primary"
     >
-      {warnText}
+      {corrected ? correctionText : warnText}
     </div>
   {:else if helperText}
     <div

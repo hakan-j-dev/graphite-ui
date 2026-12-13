@@ -214,59 +214,17 @@ export default async function checkStructuredList(page) {
           !(await beta.isChecked()),
         "외부 선택 해제",
       );
-      await button("다중 선택 전환").click();
-      assert(
-        (await state()) === "[]" &&
-          (await body.getAttribute("role")) === "group",
-        "빈 단일 값의 다중 모드 변환",
-      );
-      assert(
-        (await alpha.getAttribute("type")) === "checkbox" &&
-          (await alpha.getAttribute("name")) === "",
-        "다중 입력은 기본 이름 없는 checkbox",
-      );
       assert(
         (await events()).length === beforeExternal,
-        "부모 값과 모드 변경은 change 미발행",
+        "외부 변경은 change 미발행",
       );
-      await alpha.focus();
-      await page.keyboard.press("Enter");
       await page.getByTestId("cell-beta").click();
-      assert(
-        (await state()) === '["alpha","beta"]',
-        "Enter와 클릭으로 다중 선택",
-      );
-      await page.getByTestId("cell-alpha").click();
-      assert(
-        (await state()) === '["beta"]' && !(await alpha.isChecked()),
-        "다중 선택 해제",
-      );
-      const beforeCoerce = (await events()).length;
-      await button("다중 선택 전환").click();
-      assert(
-        (await state()) === '"beta"' &&
-          (await beta.getAttribute("type")) === "radio",
-        "다중 배열의 첫 항목을 단일 값으로 변환",
-      );
-      assert(
-        (await events()).length === beforeCoerce,
-        "모드 변환은 선택 이벤트 없음",
-      );
-
       await button("명시 이름 전환").click();
       await button("폼 제출").click();
       assert(
         (await text("form-data")) === '["plan=beta"]',
         "명시 name의 네이티브 form 데이터",
       );
-      await button("다중 선택 전환").click();
-      await page.getByTestId("cell-alpha").click();
-      await button("폼 제출").click();
-      assert(
-        (await text("form-data")) === '["plan=alpha","plan=beta"]',
-        "checkbox 다중 FormData",
-      );
-      await button("다중 선택 전환").click();
       await button("외부 값 지우기").click();
       await button("필수 전환").click();
       assert(
@@ -283,12 +241,12 @@ export default async function checkStructuredList(page) {
         "radio 그룹 선택으로 required 충족",
       );
       await button("필수 전환").click();
-      // 고정 원본은 reset을 바인딩에 연결하지 않는다. DOM의 네이티브 초기화만 보존한다.
+      await page.getByTestId("cell-beta").click();
       const beforeReset = (await events()).length;
       await button("폼 초기화").click();
       assert(
-        !(await alpha.isChecked()) && (await state()) === '"alpha"',
-        "원본 네이티브 reset과 selected의 별도 수명",
+        (await alpha.isChecked()) && (await state()) === '"alpha"',
+        "초기 선택값과 라디오가 함께 복원됨",
       );
       assert(
         (await events()).length === beforeReset,
@@ -350,12 +308,12 @@ export default async function checkStructuredList(page) {
       );
       await button("Flush 전환").click();
       assert(
-        (await css(alphaCell)).padding === "8px 16px 8px 0px",
-        "flush가 첫 열 간격보다 우선",
+        (await css(alphaCell)).padding === "8px 16px",
+        "선택형은 flush 제외",
       );
       assert(
-        (await css(sort)).padding === "8px 16px 8px 0px",
-        "sortable flush 간격",
+        (await css(sort)).padding === "8px 16px",
+        "선택형 정렬 열의 flush 제외",
       );
       await button("줄바꿈 전환").click();
       assert((await css(alphaCell)).whiteSpace === "nowrap", "noWrap 전달");
@@ -472,7 +430,7 @@ export default async function checkStructuredList(page) {
   await page.getByLabel("방향", { exact: true }).selectOption("rtl");
   const rtlCell = page.getByTestId("cell-alpha");
   assert(
-    (await css(rtlCell)).paddingStart === "0px" &&
+    (await css(rtlCell)).paddingStart === "16px" &&
       (await css(rtlCell)).paddingEnd === "16px",
     "RTL 논리 간격",
   );

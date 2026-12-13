@@ -27,7 +27,7 @@
     forwardText = "Next page",
     backwardText = "Previous page",
     tooltipPosition = "bottom",
-    size = "lg",
+    size = "md",
     onchange,
     onnextclick,
     onpreviousclick,

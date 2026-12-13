@@ -98,7 +98,7 @@ export default async function checkSlider(page) {
         "방향키 input/change 각 한 번",
       );
       await thumb.press("Shift+ArrowRight");
-      assert((await state()).value === 46, "Shift는 전체 범위/stepMultiplier");
+      assert((await state()).value === 31, "Shift는 기본 열 단계");
       await thumb.press("PageDown");
       assert((await state()).value === 21, "PageDown 큰 단계");
       await thumb.press("Home");
@@ -200,6 +200,12 @@ export default async function checkSlider(page) {
         (await state()).lower === 70 &&
           (await lowerInput.inputValue()) === "70",
         "하한 입력도 간격 제한",
+      );
+      assert(
+        (await page.locator("#warn-range-basic").textContent()).includes(
+          "가장 가까운 값",
+        ),
+        "범위 역전 보정 안내",
       );
       await upperInput.fill("30");
       await upperInput.press("Tab");

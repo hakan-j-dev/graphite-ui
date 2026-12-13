@@ -94,10 +94,34 @@
   // 천 단위와 소수 구분자를 모두 포함하는 서식 확인용 수다.
   const SEPARATOR_SAMPLE = 12345.6;
   const PAGE_STEP_MULTIPLIER = 10;
+  const DEFAULT_VALUE = 1;
+  function initialNumber(
+    start: number | undefined,
+    min: number | undefined,
+    max: number | undefined,
+    step: number,
+  ) {
+    const candidate = Math.min(
+      max ?? Infinity,
+      Math.max(min ?? -Infinity, start ?? DEFAULT_VALUE),
+    );
+    // 네이티브 입력은 최솟값에서 시작하는 단계에 맞아야 유효하다.
+    if (min === undefined || step <= 0) return candidate;
+    const increments = (candidate - min) / step;
+    const nearest = Math.round(increments);
+    if (
+      Math.abs(increments - nearest) <=
+      Number.EPSILON * Math.max(DEFAULT_VALUE, Math.abs(increments))
+    )
+      return candidate;
+    const significantDigits = 15;
+    return Number(
+      (min + Math.floor(increments) * step).toPrecision(significantDigits),
+    );
+  }
 
   let {
     size,
-    value = $bindable<number | null>(null),
     step = 1,
     min,
     max,
@@ -106,6 +130,9 @@
     readonly = false,
     fluid = false,
     allowEmpty = false,
+    value = $bindable<number | null>(
+      allowEmpty ? null : initialNumber(stepStartValue, min, max, step),
+    ),
     allowDecimal = false,
     locale,
     formatOptions,

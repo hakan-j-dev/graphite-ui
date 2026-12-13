@@ -65,20 +65,9 @@
   const context = getContext<ModalContext>(modalContextKey);
   const THREE_BUTTONS = 3;
   const SINGLE_BUTTON = 1;
-  const FIRST_SECONDARY_BUTTON = 0;
+
   const mobileButtonSizing =
     "mobile:*:[&.cf-button]:block-auto mobile:*:[&.cf-button]:min-block-10 mobile:*:[&.cf-button]:pb-[calc(var(--cds-spacing-05)-1px)] mobile:*:[&.cf-button]:wrap-anywhere mobile:*:[&.cf-button:not([data-has-icon],:has(.cf-button-icon))]:pe-[calc(var(--cds-spacing-05)-1px)] mobile:[&>button:not(.cf-button)]:min-block-10";
-  // 모바일 세로 푸터의 행 역할이 Button의 kind별 외형과 상태보다 우선한다.
-  const mobileActionRow = [
-    "mobile:[&.cf-button]:bg-transparent! mobile:[&.cf-button]:text-link-primary! mobile:[&.cf-button[data-button-kind^=danger]:not(:disabled,[data-button-disabled=true])]:text-button-danger-secondary! mobile:[&.cf-button:is(:disabled,[data-button-disabled=true])]:text-text-disabled!",
-    "mobile:[@media(any-hover:hover)]:[&.cf-button:hover:not(:disabled,[data-button-disabled=true],:active)]:bg-layer-hover! mobile:[&.cf-button:active:not(:disabled,[data-button-disabled=true])]:bg-layer-active!",
-    "mobile:[&.cf-button:not(:focus)]:border-x-transparent! mobile:[&.cf-button:not(:focus)]:border-b-transparent! mobile:[&.cf-button:not(:focus)]:border-t-border-subtle! mobile:[&_.cf-button-icon]:fill-current!",
-  ];
-  const mobileCancelRow = [
-    "mobile:[&.cf-button]:bg-button-secondary! mobile:[&.cf-button]:text-text-on-color! mobile:[&.cf-button:not(:focus)]:border-transparent!",
-    "mobile:[@media(any-hover:hover)]:[&.cf-button:hover:not(:disabled,[data-button-disabled=true],:active)]:bg-button-secondary-hover! mobile:[&.cf-button:active:not(:disabled,[data-button-disabled=true])]:bg-button-secondary-active!",
-    "mobile:[&.cf-button:is(:disabled,[data-button-disabled=true])]:bg-button-disabled! mobile:[&.cf-button:is(:disabled,[data-button-disabled=true])]:text-text-on-color-disabled! mobile:[&.cf-button:is(:disabled,[data-button-disabled=true]):not(:focus)]:border-button-disabled! mobile:[&_.cf-button-icon]:fill-current!",
-  ];
   let observedButtons = $state<number>();
   const hasPrimary = $derived(alwaysPrimary || Boolean(primaryButtonText));
   const generatedCount = $derived(
@@ -86,11 +75,6 @@
       Number(hasPrimary),
   );
   const count = $derived(observedButtons ?? generatedCount);
-  // 웹 규격에 없는 4개 이상 조합만 좁은 화면에서 세로 배치를 유지한다.
-  const mobileStack = $derived(count > THREE_BUTTONS);
-  const standardMobileStack = $derived(
-    mobileStack && hasPrimary && secondaryButtons.length > 0,
-  );
   const threeButtons = $derived(count === THREE_BUTTONS);
   const allocation = $derived(
     threeButtons
@@ -137,34 +121,14 @@
     <ButtonGroup
       layout="block"
       connected
-      class={[
-        allocation,
-        mobileButtonSizing,
-        mobileStack &&
-          "mobile:grid-flow-row mobile:grid-cols-1 mobile:auto-rows-auto",
-        standardMobileStack && "mobile:*:order-2",
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      class={[allocation, mobileButtonSizing].filter(Boolean).join(" ")}
     >
       {#if secondaryButtons.length}
-        {#each secondaryButtons as button, index (button.text)}
+        {#each secondaryButtons as button (button.text)}
           <Button
             kind={(button.kind ?? "secondary") as ButtonKind}
             size="lg"
-            class={[
-              modalFooterButtonClasses,
-              alignment,
-              standardMobileStack &&
-                (index === FIRST_SECONDARY_BUTTON
-                  ? [
-                      "mobile:[&.cf-button]:order-3",
-                      button.kind &&
-                        button.kind !== "secondary" &&
-                        mobileCancelRow,
-                    ]
-                  : mobileActionRow),
-            ]}
+            class={[modalFooterButtonClasses, alignment]}
             data-modal-secondary
             disabled={button.disabled || button.loading}
             onclick={() => {
@@ -199,15 +163,7 @@
         <Button
           kind={danger ? "danger" : "primary"}
           size="lg"
-          class={[
-            modalFooterButtonClasses,
-            alignment,
-            primaryClass,
-            standardMobileStack && [
-              "mobile:[&.cf-button]:order-1",
-              mobileActionRow,
-            ],
-          ]}
+          class={[modalFooterButtonClasses, alignment, primaryClass]}
           data-modal-primary
           disabled={primaryButtonDisabled || primaryButtonLoading}
           icon={primaryButtonLoading ? undefined : primaryButtonIcon}

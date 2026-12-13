@@ -5,7 +5,6 @@
     breadcrumbRootClass,
     breadcrumbItemClass,
     breadcrumbSeparatorValue,
-    type BreadcrumbOrientation,
     type BreadcrumbSeparator,
     type BreadcrumbSize,
   } from "./breadcrumb-context.js";
@@ -13,14 +12,12 @@
     noTrailingSlash?: boolean;
     count?: number;
     size?: BreadcrumbSize;
-    orientation?: BreadcrumbOrientation;
     separator?: BreadcrumbSeparator;
   };
   let {
     noTrailingSlash = false,
     count = 3,
     size = "md",
-    orientation,
     separator = "/",
     class: className,
     ...rest
@@ -33,12 +30,11 @@
   aria-hidden="true"
   {...rest}
   class={[
-    breadcrumbRootClass(size, orientation),
-    "cf-breadcrumb-skeleton",
+    breadcrumbRootClass(size),
+    "cf-breadcrumb-skeleton [&>.cf-breadcrumb-item]:min-inline-0",
     className,
   ]}
   data-size={size}
-  data-orientation={orientation ?? "auto"}
   style:--cf-breadcrumb-separator={breadcrumbSeparatorValue(separator)}
 >
   {#each items as item (item)}
@@ -50,7 +46,7 @@
       )}
     >
       <span
-        class="cf-link cf-breadcrumb-skeleton__bar pointer-events-none relative inline-flex inline-(--cds-breadcrumb-skeleton-width) block-05 border-0 bg-skeleton-background p-0 shadow-none forced-colors:bg-[CanvasText]"
+        class="cf-link cf-breadcrumb-skeleton__bar min-inline-0 pointer-events-none relative inline-flex inline-(--cds-breadcrumb-skeleton-width) block-05 border-0 bg-skeleton-background p-0 shadow-none forced-colors:bg-[CanvasText]"
       >
         &nbsp;
         <span

@@ -10,6 +10,7 @@
     headerNavItemClasses,
     headerNavCurrentClasses,
     moveShellMenuIndex,
+    shellMenuOrder,
     resolveShellLinkRel,
     type HeaderNavItemProps,
     type CarbonHeaderNavMenuContext,
@@ -35,16 +36,18 @@
   const context = getContext<CarbonHeaderNavMenuContext | undefined>(
     "carbon:HeaderNavMenu",
   );
-  const selectedItems = context?.selectedItems ?? readable({});
   const menuItems = context?.menuItems ?? readable<readonly HTMLElement[]>([]);
-  const selectedItemIds = $derived(Object.keys($selectedItems));
-  // 원본 registry는 제거한 항목의 선택 키도 유지한다.
   $effect(() => context?.updateSelectedItems({ id, isSelected }));
   onMount(() => {
     const item = ref;
     if (context && item) context.registerMenuItem(item);
     return () => {
       if (context && item) context.unregisterMenuItem(item);
+      context?.selectedItems.update((items) => {
+        const next = { ...items };
+        delete next[id];
+        return next;
+      });
     };
   });
   const attributes = $derived({
@@ -58,11 +61,12 @@
   ) {
     onkeydown?.(event);
     if (!context) return;
-    const index = $menuItems.indexOf(ref!);
+    const ordered = shellMenuOrder($menuItems);
+    const index = ordered.indexOf(ref!);
     if (index === NO_ITEM) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      $menuItems[
+      ordered[
         moveShellMenuIndex(
           index,
           event.key === "ArrowDown" ? NEXT_ITEM : PREVIOUS_ITEM,
@@ -71,7 +75,7 @@
       ]?.focus();
     } else if (event.key === "Home" || event.key === "End") {
       event.preventDefault();
-      $menuItems[event.key === "Home" ? 0 : $menuItems.length - 1]?.focus();
+      ordered[event.key === "Home" ? 0 : $menuItems.length - 1]?.focus();
     } else if (event.key === "Escape") {
       event.preventDefault();
       void context.closeMenu("escape-key");
@@ -105,7 +109,7 @@
     onblur={(event) => {
       onblur?.(event);
       if (
-        selectedItemIds.indexOf(id) === selectedItemIds.length - 1 &&
+        shellMenuOrder($menuItems).at(-1) === ref &&
         (!event.relatedTarget ||
           !$menuItems.includes(event.relatedTarget as HTMLElement))
       )

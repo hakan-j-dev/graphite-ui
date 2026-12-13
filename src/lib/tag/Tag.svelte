@@ -68,6 +68,7 @@
   let truncation = $state({ truncated: false, label: "" });
   let measureToken = 0;
   const resolvedSize = $derived(size ?? $groupSize ?? "default");
+  const showIcon = $derived(resolvedSize !== "sm" && (iconChildren || Icon));
   const normalizedDecorator = $derived(
     !interactive && !href && !isInteractiveTagClass(className)
       ? (slug ?? decorator)
@@ -144,7 +145,7 @@
     disabled
       ? "bg-layer text-text-disabled [--tag-hover:transparent]"
       : tagColors[type ?? "gray"],
-    !filter && (iconChildren || Icon)
+    !filter && showIcon
       ? resolvedSize === "lg"
         ? "ps-03"
         : "ps-02"
@@ -252,7 +253,7 @@
     {onmouseenter}
     {onmouseleave}
   >
-    {#if iconChildren || Icon}
+    {#if showIcon}
       <div
         class="cf-tag__custom-icon [&_svg]:fill-current me-02 flex size-05 shrink-0 items-center justify-center"
       >
@@ -285,7 +286,7 @@
     {onmouseenter}
     {onmouseleave}
   >
-    {#if iconChildren || Icon}
+    {#if showIcon}
       <div
         class="cf-tag__custom-icon [&_svg]:fill-current me-02 flex size-05 shrink-0 items-center justify-center"
       >
@@ -312,7 +313,7 @@
     {onmouseenter}
     {onmouseleave}
   >
-    {#if iconChildren || Icon}
+    {#if showIcon}
       <div
         class="cf-tag__custom-icon [&_svg]:fill-current me-02 flex size-05 shrink-0 items-center justify-center"
       >

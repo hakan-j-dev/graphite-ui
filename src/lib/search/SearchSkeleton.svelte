@@ -2,7 +2,7 @@
   import { animateSkeleton } from "../skeleton/skeleton.js";
   import { searchHeights, type SearchSkeletonProps } from "./search.js";
   let {
-    size = "xl",
+    size = "lg",
     hideLabel = false,
     class: className,
     ...rest

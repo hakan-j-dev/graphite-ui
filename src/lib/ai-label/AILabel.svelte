@@ -109,8 +109,8 @@
           class="items-center pt-0 [&_svg]:m-0"
           onclick={(event) => {
             trigger.onclick();
-            if (rest.onclick) rest.onclick(event);
-            else
+            rest.onclick?.(event);
+            if (!event.defaultPrevented)
               onrevertclick?.(
                 event as MouseEvent & {
                   currentTarget: EventTarget & HTMLButtonElement;

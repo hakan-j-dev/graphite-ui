@@ -64,7 +64,9 @@
       class="cf-file-invalid in-[.cf-file-state]:inline-05 in-[.cf-file-state]:block-05 in-[.cf-file-state]:fill-support-error"
     />{/if}
   <button
-    aria-label={resolved ?? "Remove file"}
+    aria-label={fileName && !resolved?.includes(fileName)
+      ? `${resolved ?? "Remove file"} ${fileName}`
+      : (resolved ?? "Remove file")}
     type="button"
     tabindex="0"
     {...rest}

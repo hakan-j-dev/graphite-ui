@@ -99,7 +99,7 @@
     copyButtonDescription,
     copyLabel = "Copy code",
     codeLabel = "Code snippet",
-    feedback = "Copied!",
+    feedback = "Copied to clipboard",
     errorFeedback = "Failed to copy",
     feedbackTimeout = COPY_FEEDBACK_TIMEOUT_MS,
     feedbackIcon,

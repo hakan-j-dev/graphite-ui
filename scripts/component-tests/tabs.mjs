@@ -11,6 +11,16 @@ export default async function checkTabs(page) {
     if (["error", "warning"].includes(message.type()))
       warnings.push(message.text());
   });
+  const waitFor = async (condition) => {
+    try {
+      await page.waitForFunction(condition);
+    } catch (error) {
+      throw new Error(
+        `${page.viewportSize().width}px ${condition.toString()}`,
+        { cause: error },
+      );
+    }
+  };
   const button = (name) => page.getByRole("button", { name, exact: true });
   const read = async (id) =>
     JSON.parse(await page.getByTestId(id).textContent());
@@ -61,7 +71,7 @@ export default async function checkTabs(page) {
     );
     await page.getByLabel("테마", { exact: true }).selectOption(theme);
     await tab("alpha").waitFor();
-    await page.waitForFunction(
+    await waitFor(
       () =>
         document.querySelector("#tab-alpha")?.getAttribute("aria-selected") ===
         "true",
@@ -229,7 +239,10 @@ export default async function checkTabs(page) {
         "dismiss의 최신 데이터",
       );
       await button("탭 복원").click();
-      await button("ID 선택 복원").click();
+      assert(
+        (await state()).selectedId === "tab-alpha",
+        "탭 등록과 선택 동시 복원",
+      );
       await root
         .getByRole("button", { name: "Dismiss 추가 정보", exact: true })
         .click();
@@ -239,7 +252,10 @@ export default async function checkTabs(page) {
         "닫기 버튼 선택 전파 차단",
       );
       await button("탭 복원").click();
-      await button("ID 선택 복원").click();
+      assert(
+        (await state()).selectedId === "tab-alpha",
+        "탭 등록과 선택 동시 복원",
+      );
       await button("닫기 전환").click();
       await button("비활성 전환").click();
       await tab("gamma").click();
@@ -357,7 +373,10 @@ export default async function checkTabs(page) {
         "빈 목록의 탭과 패널 정리",
       );
       await button("탭 복원").click();
-      await button("ID 선택 복원").click();
+      assert(
+        (await state()).selectedId === "tab-alpha",
+        "탭 등록과 선택 동시 복원",
+      );
       assert(
         (await state()).selected === 0 &&
           (await state()).selectedId === "tab-alpha",
@@ -371,7 +390,7 @@ export default async function checkTabs(page) {
         "overflow 다음 버튼",
       );
       await overflow.locator(".cf-tabs-next").click();
-      await page.waitForFunction(
+      await waitFor(
         () =>
           document.querySelector(
             '[data-testid="overflow-tabs"] [role="tablist"]',
@@ -400,7 +419,7 @@ export default async function checkTabs(page) {
       );
       await page.keyboard.press("Home");
       await settledScroll(overflowList);
-      await page.waitForFunction(
+      await waitFor(
         () =>
           document.querySelector(
             '[data-testid="overflow-tabs"] [role="tablist"]',
@@ -622,7 +641,7 @@ export default async function checkTabs(page) {
   await button("종류 전환").click();
   const rtlOverflow = page.getByTestId("overflow-tabs");
   await rtlOverflow.locator(".cf-tabs-next").click();
-  await page.waitForFunction(
+  await waitFor(
     () =>
       document.querySelector('[data-testid="overflow-tabs"] [role="tablist"]')
         .scrollLeft < 0,
@@ -639,7 +658,7 @@ export default async function checkTabs(page) {
     "RTL 끝 이동",
   );
   await page.keyboard.press("Home");
-  await page.waitForFunction(
+  await waitFor(
     () =>
       document.querySelector('[data-testid="overflow-tabs"] [role="tablist"]')
         .scrollLeft === 0,
@@ -648,7 +667,7 @@ export default async function checkTabs(page) {
   await tab("beta").focus();
   assert((await css(tab("beta"))).outline === "2px", "강제 색상 포커스");
   assert((await css(tab("beta"))).transition === "none", "탭 동작 줄이기");
-  await page.waitForFunction(() =>
+  await waitFor(() =>
     [...document.querySelectorAll(".cf-tabs-skeleton span")].every(
       (node) => node.getAnimations().length === 0,
     ),
@@ -670,7 +689,7 @@ export default async function checkTabs(page) {
     forcedColors: "none",
     reducedMotion: "no-preference",
   });
-  await page.waitForFunction(
+  await waitFor(
     () =>
       document.querySelector(".cf-tabs-skeleton span span").getAnimations()
         .length === 1,

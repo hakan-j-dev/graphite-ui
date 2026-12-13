@@ -1,5 +1,7 @@
 # Slider와 RangeSlider
 
+2026-12-14 [공식 웹 재검토](../audit-web-inputs.md)를 적용했다. 아래의 과거 비교 기록과 구분한다.
+
 2026-10-29에 [공식 사용 지침](https://www.carbondesignsystem.com/building-blocks/core/components/slider/guidelines), [규격](https://www.carbondesignsystem.com/building-blocks/core/components/slider/specifications), [접근성](https://www.carbondesignsystem.com/building-blocks/core/components/slider/accessibility)과 [Svelte 문서](https://svelte.carbondesignsystem.com/components/Slider.md)를 직접 확인했다. RangeSlider도 같은 Svelte 문서에서 설명한다. 동작과 공개 계약은 고정 `carbon-components-svelte` **0.113.1**의 Slider·RangeSlider·두 Skeleton, `slider-value`, `resolve-slider-marks`, `numeric-format`, `field-status`, `reflect-default-value`, `dismiss` 원본을 기준으로 한다. 숨긴 숫자 입력의 값 Tooltip은 [React **1.118.0** Slider 원본](https://github.com/carbon-design-system/carbon/blob/44f90d8d6b24889af06cee1422ceb37f58e40bed/packages/react/src/components/Slider/Slider.tsx)의 `ThumbWrapper`와 Tooltip 계약을 적용한다. 외형은 같은 판 `@carbon/styles`의 Slider·Tooltip·TextInput·Form SCSS를 사용하며, v11에 없는 눈금과 세로 방향은 고정 Svelte CSS를 함께 확인했다.
 
 Slider는 연속된 수치 범위에서 값 하나를 선택하고 RangeSlider는 아래 값과 위 값을 선택한다. 날짜를 선택하는 용도로 사용하지 않는다. 공통 규격은 [기초](../foundations.md), 선택 방식과 입력 배치는 [입력 흐름](../patterns.md)을 따른다.
@@ -10,7 +12,7 @@ Slider는 연속된 수치 범위에서 값 하나를 선택하고 RangeSlider�
 
 | 영역          | 계약                                                                                                                                                                                                                                                                                           |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 수치          | 바인딩 가능한 `value=0`, `min=0`, `max=100`, `step=1`, `stepMultiplier=4`. RangeSlider는 바인딩 가능한 `valueUpper=100`, `minGap=0`을 추가한다.                                                                                                                                                |
+| 수치          | 바인딩 가능한 `value=0`, `min=0`, `max=100`, `step=1`, `stepMultiplier=10`. RangeSlider는 바인딩 가능한 `valueUpper=100`, `minGap=0`을 추가한다.                                                                                                                                               |
 | 눈금          | `marks=false`는 눈금을 숨기고 `true`는 각 단계의 눈금을 만든다. `{ value, label? }` 배열은 지정한 위치와 레이블을 표시하며 범위 밖 값과 NaN은 제외한다. Slider의 `snapToMarks=false`를 켜면 포인터와 방향키가 눈금에 맞춰 이동한다. 고정판 RangeSlider의 눈금은 시각 표시이며 스냅 API는 없다. |
 | 표시값        | `minLabel=""`, `maxLabel=""`, `formatValue`. 명시한 범위 레이블이 표시 함수보다 우선한다. 표시 함수는 양 끝 레이블과 `aria-valuetext`, 숨긴 입력의 값 Tooltip에 적용하며 모델과 숫자 입력은 숫자를 유지한다.                                                                                   |
 | 레이아웃      | `orientation="horizontal\|vertical"`, `fullWidth=false`, `hideTextInput=false`, `light=false`. `fullWidth`는 컨테이너를 채우고 트랙의 기본 최대 너비를 푼다. 최소 트랙 너비는 유지한다.                                                                                                        |
@@ -32,11 +34,11 @@ Svelte 4 슬롯은 Svelte 5 snippet으로, 전달·발생 이벤트는 같은 �
 
 ## 동작과 접근성
 
-- 방향키는 한 단계, Shift+방향키와 PageUp·PageDown은 전체 범위를 `stepMultiplier`로 나눈 만큼 이동한다. Home·End는 양 끝 값으로 이동한다. 이 키들은 페이지 스크롤을 막는다. 눈금 스냅에서는 큰 단계가 `stepMultiplier`개의 눈금을 건너뛴다.
+- 방향키는 한 단계, Shift+방향키와 PageUp·PageDown은 `stepMultiplier` 단계만큼 이동한다. Home·End는 양 끝 값으로 이동한다. 이 키들은 페이지 스크롤을 막는다. 눈금 스냅에서는 큰 단계가 `stepMultiplier`개의 눈금을 건너뛴다.
 - 고정판의 단계 계산을 유지한다. 포인터는 `min`에서 시작한 단계로 반올림하고, 일반 키보드 증감은 0을 기준으로 반올림한다. 숫자 입력을 직접 확정할 때는 단계에 강제로 맞추지 않고 허용 범위로 제한한다. locale 파싱 API는 없으며 표시 변환은 `formatValue`가 맡는다.
 - RangeSlider의 트랙을 누르면 가까운 핸들을 고르고 같은 거리에서는 아래 핸들을 고른다. 핸들 자체를 잡았을 때는 잡은 지점과 값의 기준점 사이 거리를 보존해 시작 순간 값이 뛰지 않는다. 값이 서로 교차하지 않도록 제한하고 `minGap`이 전체 범위보다 커도 값을 바깥으로 밀어내지 않는다.
 - 외부에서 `min`, `max`, 두 값과 `minGap`을 바꾸면 범위와 간격을 다시 맞춘다. 두 끝이 같을 때는 위치 비율을 0으로 처리한다. 눈금을 바꾼 것만으로 현재 값을 눈금에 맞추지는 않는다.
-- 단일 Slider의 탭 순서는 핸들 → 숫자 입력이다. RangeSlider는 아래 입력 → 아래 핸들 → 위 핸들 → 위 입력이다. 읽기 전용·비활성 핸들은 탭에서 제외한다. 읽기 전용 숫자 입력은 네이티브 포커스·선택 동작을 유지한다.
+- 단일 Slider의 탭 순서는 핸들 → 숫자 입력이다. RangeSlider는 아래 입력 → 아래 핸들 → 위 핸들 → 위 입력이다. 비활성 핸들은 탭에서 제외한다. 읽기 전용에서 숫자 입력을 숨겼다면 핸들로 이동해 값을 확인할 수 있다. 읽기 전용 숫자 입력은 네이티브 포커스·선택 동작을 유지한다.
 - 핸들은 `role="slider"`, 현재 값, 허용 범위, 방향과 상태 설명을 제공한다. RangeSlider의 ARIA 범위는 다른 핸들과 최소 간격을 반영한다. 숨긴 레이블도 이름 연결을 유지하고, 원본처럼 읽기 전용 설명을 별도 접근성 문구로 제공한다.
 - 폼 초기화 때는 최근 바인딩 값을 유지하도록 각 입력의 `defaultValue`를 갱신한다. `selectTextOnFocus`는 원본의 네이티브 `select()`를 사용하므로 해당 동작을 지원하는 `inputType`에서 텍스트가 선택된다.
 
@@ -50,7 +52,7 @@ Svelte 4 슬롯은 Svelte 5 snippet으로, 전달·발생 이벤트는 같은 �
 
 고정 Svelte 원본의 RTL에서는 범위 핸들만 논리 방향의 위치를 쓰고, 포인터 계산·채운 트랙·눈금은 물리적 왼쪽을 사용해 서로 어긋났다. 2026-10-28 독립 원본 화면에서 초기 20·80 상태의 트랙 왼쪽 70%를 누르면 값은 70·80으로 바뀌지만 두 핸들은 왼쪽에, 채운 트랙은 오른쪽에 남는 것을 재현했다. 이식본은 상속한 방향의 변경을 관찰해 수평 RTL의 최솟값을 오른쪽에 두고 포인터 보간, 핸들·눈금 위치, 채운 트랙과 좌우키를 함께 반전한다. LTR 증감과 세로의 아래→위 축은 유지한다.
 
-숫자 입력을 범위로 보정한 결과가 기존 모델 값과 같아도 실제 입력 문자열을 다시 맞춘다. 이 처리로 최대값 상태에서 더 큰 숫자를 입력했을 때 모델만 그대로이고 입력 문구가 벗어난 상태로 남지 않는다.
+범위 슬라이더는 숫자 입력을 보정하면 `correctionText`로 알린다. 숫자 입력을 범위로 보정한 결과가 기존 모델 값과 같아도 실제 입력 문자열을 다시 맞춘다. 이 처리로 최대값 상태에서 더 큰 숫자를 입력했을 때 모델만 그대로이고 입력 문구가 벗어난 상태로 남지 않는다.
 
 수평 눈금 그룹은 트랙과 같은 시작 위치를 사용한다. 고정 Svelte CSS의 `top:50%`는 눈금 레이블용 아래 여백이 늘어나면 트랙보다 아래에 놓였으므로, 레이블 여백과 값은 유지하면서 실제 눈금 중심을 트랙 중심에 맞췄다.
 

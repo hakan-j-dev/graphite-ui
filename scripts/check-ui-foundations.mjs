@@ -857,7 +857,11 @@ export function checkFoundationSources(
       if (named && !contract.breakpoints.has(named[1]))
         report(file, line, `${token}: 정의되지 않은 화면 전환점입니다.`);
     }
-    if (/^@container(?:[/-]|$)/.test(base))
+    const accordionContainer =
+      packageSources &&
+      file.startsWith("src/lib/accordion/") &&
+      base === "@container/accordion";
+    if (/^@container(?:[/-]|$)/.test(base) && !accordionContainer)
       report(
         file,
         line,

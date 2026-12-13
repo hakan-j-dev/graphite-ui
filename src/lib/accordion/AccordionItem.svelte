@@ -182,7 +182,9 @@
     <div
       class={[
         "cf-accordion-title type-body-01 z-1 inline-full min-inline-0 ps-05 text-start",
-        context.align === "start" && "me-05 rtl:me-0 rtl:ps-0",
+        context.align === "start"
+          ? "me-05 rtl:me-0 rtl:ps-0 accordion-content-medium:pe-08 accordion-content-wide:pe-[calc(25cqi-var(--cds-spacing-06))]"
+          : "accordion-content-medium:pe-07 accordion-content-wide:pe-[calc(25cqi-var(--cds-spacing-07))]",
       ]}
     >
       {#if titleChildren}{@render titleChildren()}{:else}{title ?? ""}{/if}

@@ -98,6 +98,16 @@ export default async function checkTag(page) {
         !bubbled && !(await events()).some((e) => e.type === "disabled-link"),
         "비활성 링크의 클릭과 전파 차단",
       );
+      for (const id of ["icon-small", "selectable-small"])
+        assert(
+          (await page.getByTestId(id).locator("svg").count()) === 0,
+          "작은 태그 장식 생략",
+        );
+      assert(
+        (await page.getByTestId("selectable-large").boundingBox()).height ===
+          32,
+        "큰 선택 태그 높이",
+      );
       assert(await page.getByTestId("slot-icon").isVisible(), "아이콘 snippet");
       const filter = page.getByTestId("filter-tag"),
         close = filter.getByRole("button");

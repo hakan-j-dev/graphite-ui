@@ -89,10 +89,10 @@ test("헤더 행동·패널 링크·그룹·구분자의 서버 계약은 고정
       ],
       HeaderPanelLink: [
         {},
-        { href: "#target", isSelected: true },
+        { href: "#target", "aria-current": "page" },
         { href: "https://example.com", target: "_blank" },
         { href: "#custom", target: "_blank", rel: "custom" },
-        { href: "#custom", "aria-current": "step", isSelected: true },
+        { href: "#custom", "aria-current": "step" },
       ],
       HeaderGlobalAction: [
         {},

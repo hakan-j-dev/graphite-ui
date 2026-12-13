@@ -1,5 +1,7 @@
 # 숫자 입력(NumberInput)
 
+2026-12-14 [공식 웹 재검토](../audit-web-inputs.md)를 적용했다. 아래의 과거 비교 기록과 구분한다.
+
 - 원본: `https://carbondesignsystem.com/components/number-input/usage/`(규격 `/style/`, 접근성 `/accessibility/`)
 - 확인: 2026-10-21, `carbon-components-svelte` 0.113.1 기준. 사용 안내, 규격, 접근성을 확인했다(AI 변형은 옮기지 않았다).
 
@@ -34,17 +36,17 @@
 
 ### 공개 API와 전달
 
-| 묶음            | 이식한 계약                                                                                                                                                                                               |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 값과 증감       | `bind:value`는 `number \| null`, 기본 `null`. `step` 기본 1, `min`, `max`, `stepStartValue`, `allowEmpty`, `allowDecimal`                                                                                 |
-| 숫자 표기       | `locale`, `formatOptions`, `validate(raw, locale)`                                                                                                                                                        |
-| 상태와 조작     | `disabled`, `readonly`, `hideSteppers`, `disableWheel`, `selectTextOnFocus`, `light`, `fluid`                                                                                                             |
-| 크기            | 원본 `sm`, `xl`과 기본 크기. `md`와 `lg`는 각각 기본과 `xl`에 대응하는 이름도 허용                                                                                                                        |
-| 레이블과 메시지 | `labelText`, `labelChildren` snippet, `hideLabel`, `helperText`, `invalid`, `invalidText`, `warn`, `warnText`                                                                                             |
-| 폼과 참조       | `id`, `name`, `bind:ref`, 기타 네이티브 입력 속성. `class`와 `style`도 입력 요소에 전달                                                                                                                   |
-| 번역            | `translateWithId("increment" \| "decrement")`, 컴포넌트 인스턴스의 `translationIds`. 기본 문구는 원본의 `Increment number`, `Decrement number`                                                            |
-| 이벤트          | `oninput`·`onchange`는 숫자 또는 `null`을 `CustomEvent.detail`로 전달. `onblur`의 detail은 `{ event, value }`. `onstepperclick`은 `{ value, direction }`, `onstepperblur`는 `{ event, value, direction }` |
-| 네이티브 이벤트 | 입력의 `onfocus`, `onkeydown`, `onkeyup`, `onpaste`와 래퍼의 `onclick`, `onmouseover`, `onmouseenter`, `onmouseleave`                                                                                     |
+| 묶음            | 이식한 계약                                                                                                                                                                                                                                                                                                                       |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 값과 증감       | `bind:value`는 `number \| null`, 생략하면 `stepStartValue` 또는 권장값 1을 최소·최대 범위에 맞춘다. 최솟값 기준의 단계가 맞지 않으면 그 이하의 가장 가까운 단계로 시작한다. `allowEmpty`가 참이면 생략 시 빈 값이다. 명시한 0과 `null`은 그대로 쓴다. `step` 기본 1, `min`, `max`, `stepStartValue`, `allowEmpty`, `allowDecimal` |
+| 숫자 표기       | `locale`, `formatOptions`, `validate(raw, locale)`                                                                                                                                                                                                                                                                                |
+| 상태와 조작     | `disabled`, `readonly`, `hideSteppers`, `disableWheel`, `selectTextOnFocus`, `light`, `fluid`                                                                                                                                                                                                                                     |
+| 크기            | 원본 `sm`, `xl`과 기본 크기. `md`와 `lg`는 각각 기본과 `xl`에 대응하는 이름도 허용                                                                                                                                                                                                                                                |
+| 레이블과 메시지 | `labelText`, `labelChildren` snippet, `hideLabel`, `helperText`, `invalid`, `invalidText`, `warn`, `warnText`                                                                                                                                                                                                                     |
+| 폼과 참조       | `id`, `name`, `bind:ref`, 기타 네이티브 입력 속성. `class`와 `style`도 입력 요소에 전달                                                                                                                                                                                                                                           |
+| 번역            | `translateWithId("increment" \| "decrement")`, 컴포넌트 인스턴스의 `translationIds`. 기본 문구는 원본의 `Increment number`, `Decrement number`                                                                                                                                                                                    |
+| 이벤트          | `oninput`·`onchange`는 숫자 또는 `null`을 `CustomEvent.detail`로 전달. `onblur`의 detail은 `{ event, value }`. `onstepperclick`은 `{ value, direction }`, `onstepperblur`는 `{ event, value, direction }`                                                                                                                         |
+| 네이티브 이벤트 | 입력의 `onfocus`, `onkeydown`, `onkeyup`, `onpaste`와 래퍼의 `onclick`, `onmouseover`, `onmouseenter`, `onmouseleave`                                                                                                                                                                                                             |
 
 원본의 `click:stepper`와 `blur:stepper` 구독 이름은 Svelte 5 콜백인 `onstepperclick`, `onstepperblur`로 옮겼다. 전달하는 CustomEvent의 `type`과 detail은 원본대로 유지한다. Skeleton은 네이티브 div 속성과 이벤트를 전달하며 일반 Skeleton은 `hideLabel`을 지원한다.
 

@@ -360,9 +360,8 @@
   const shouldVirtualize = $derived(
     shouldVirtualizeMenu({ items, virtualize }),
   );
-  const hasFluidMenuItems = $derived(
-    isFluid && !condensed && !effectivePortalMenu,
-  );
+  const hasFluidMenuItems = $derived(isFluid && !condensed);
+  const menuSize = $derived(isFluid ? "md" : (size ?? "md"));
   const menuState = $derived.by(() => {
     void measurementRevision;
     return menuWindow.update({
@@ -371,7 +370,7 @@
       shouldVirtualize,
       virtualize,
       wrapOptions: wrapOptions || grouped,
-      size,
+      size: menuSize,
       fluid: hasFluidMenuItems,
       scrollTop: listScrollTop,
     });
@@ -427,7 +426,7 @@
   });
   const appearance: ListBoxAppearance = $derived({
     ...defaultListBoxAppearance,
-    size: size ?? "md",
+    size: menuSize,
     inline: inline && !filterable,
     open,
     disabled,
@@ -1238,9 +1237,7 @@
         ]}
         style={menuState.isWindowed
           ? `max-height:${menuState.menuMaxHeight};overflow-y:auto`
-          : effectivePortalMenu
-            ? `max-height:${menuState.menuMaxHeight}`
-            : undefined}
+          : undefined}
       >
         {#if menuState.isVirtualized}<div
             style:height={`${menuState.totalHeight}px`}
@@ -1365,7 +1362,7 @@
             class={multiSelectOptionClasses({
               selected: selectionCount > 0,
               selectAll: hasSelectAll,
-              light: light && !effectivePortalMenu,
+              light,
               groupHeaderBefore:
                 !!groupRows &&
                 groupRows.itemIndexByRow[rowIndex - ITEM_INDEX_STEP] ===

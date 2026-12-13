@@ -38,7 +38,7 @@ Carbon v11의 [사용 지침](https://www.carbondesignsystem.com/building-blocks
 
 ### 호출자가 상태를 제어하는 헤더
 
-`HeaderBar`는 네이티브 header 속성·ref·콘텐츠를, `HeaderName`은 네이티브 링크 속성·ref·콘텐츠를 받는다. `HeaderMenuButton`은 `label`, `isActive`, 아이콘 교체, 네이티브 버튼 속성과 ref를 제공한다. `isActive`에서 아이콘과 기본 `aria-expanded`가 결정된다. `highlightActive`로 열린 버튼의 배경과 테두리 강조를 선택하며 고정 Svelte `Header`는 원본 외형에 맞춰 이 강조를 끈다. 표시 구간과 메뉴 상태는 조합하는 쪽에서 결정한다.
+`HeaderBar`는 네이티브 header 속성·ref·콘텐츠를, `HeaderName`은 네이티브 링크 속성·ref·콘텐츠를 받는다. `HeaderMenuButton`은 `label`, `isActive`, 아이콘 교체, 네이티브 버튼 속성과 ref를 제공한다. `isActive`에서 아이콘과 기본 `aria-expanded`가 결정된다. 메뉴 트리거는 [웹 규격](https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-header/specifications)에 따라 누르는 동안만 활성 배경을 쓴다. 단독과 Header 내부 모두 열린 뒤 선택 강조를 남기지 않는다. 표시 구간과 메뉴 상태는 조합하는 쪽에서 결정한다.
 
 ### Header·Content와 서비스 검증
 
@@ -80,7 +80,7 @@ HeaderSearch 전용 외형은 고정 Svelte 배포 CSS의 보조 검색 규칙�
 - `HeaderNavMenu`는 `expanded`, 기본 `href="/"`, `text`, `ref`, `children`과 네이티브 링크 속성·이벤트를 받는다. `expanded`와 `ref`를 바인딩할 수 있다. 트리거 클릭·Space·Enter로 열고 닫으며 방향키로 첫 항목이나 마지막 항목에 진입한다. 하위 링크의 Enter는 링크를 한 번 실행하고 메뉴를 닫는다. 항목 안에서는 방향키 순환, Home·End와 Escape를 제공한다. 선택한 하위가 있으면 묶음의 원본 표시선도 보인다.
 - `onclose`는 원본처럼 `CustomEvent.detail.trigger`에 `escape-key`·`outside-click`·`blur`를 전달한다. Escape와 마지막 등록 항목의 포커스 이탈은 접은 뒤 트리거로 포커스를 돌리며, 바깥 클릭은 포커스를 강제로 돌리지 않는다. 항목 클릭은 부모 `li`에서 메뉴를 닫고 별도의 선택 close 이벤트를 만들지 않는다. 링크의 네이티브 이동을 막을지는 호출자가 정한다.
 
-실제 고정 원본의 제약을 유지한다. Enter로 펼칠 때 원본 anchor의 네이티브 keydown과 부모 `li`의 tick 순서 때문에 포커스가 트리거에 남는다. 이식도 같은 이벤트 순서를 사용하며 Space·방향키 진입과 구분한다. 항목 탐색은 등록 순서를 사용해 DOM 재정렬만으로 순서를 바꾸지 않는다. 선택 registry는 제거한 키를 유지하므로, 선택한 항목을 제거할 때의 현재 표시와 마지막 항목 blur 판정도 원본의 영향을 받는다. 별도 포털·자동 화면 맞춤·새 typeahead를 추가하지 않는다.
+[메뉴 키보드 지침](https://www.carbondesignsystem.com/building-blocks/core/components/menu/accessibility)에 따라 Enter와 Space 모두 첫 항목으로 진입한다. 하위 항목이 바뀌면 표시 순서에 맞춰 탐색하고, 제거한 항목의 선택 표시를 해제한다.
 
 ### 헤더 탐색 검증
 

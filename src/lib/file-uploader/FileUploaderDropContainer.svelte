@@ -31,11 +31,12 @@
   import { motion, resolveDuration } from "@carbon/motion";
   import { filterIncomingFiles, syncInputFiles } from "./file-uploader.js";
 
+  const SINGLE_FILE_LIMIT = 1;
   const uid = $props.id();
   let {
     accept = [],
     files = $bindable([]),
-    multiple = false,
+    multiple = true,
     maxFileSize,
     preventDuplicate = false,
     validateFiles = (incoming) => incoming,
@@ -78,7 +79,9 @@
     ];
     if (rejected.length)
       onrejected?.(new CustomEvent("rejected", { detail: rejected }));
-    files = multiple ? [...files, ...validated] : validated;
+    files = multiple
+      ? [...files, ...validated]
+      : validated.slice(0, SINGLE_FILE_LIMIT);
     onadd?.(new CustomEvent("add", { detail: files }));
     onchange?.(new CustomEvent("change", { detail: files }));
   }

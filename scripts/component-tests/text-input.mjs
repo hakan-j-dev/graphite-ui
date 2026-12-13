@@ -97,7 +97,6 @@ export default async function checkTextInput(page) {
           (await password.inputValue()) === "External password",
         "외부 value 바인딩",
       );
-      await button("포커스 선택 전환").click();
       for (const [field, label] of [
         [text, "텍스트 ref 포커스"],
         [password, "비밀번호 ref 포커스"],
@@ -110,7 +109,7 @@ export default async function checkTextInput(page) {
               node.selectionStart === 0 &&
               node.selectionEnd === node.value.length,
           ),
-          "ref와 선택 옵션",
+          "한 줄 입력은 기본으로 포커스에서 전체 선택",
         );
       }
       await button("초기화 취소 전환").click();

@@ -232,6 +232,11 @@ export function scrollTabIntoView(
   tab: HTMLElement | undefined,
 ) {
   if (!node || !tab) return;
+  if (node.querySelector("[role=tab]") === tab) {
+    // RTL의 시작점에서 버튼 너비 변경과 반올림으로 1px이 남지 않게 한다.
+    node.scrollLeft = 0;
+    return;
+  }
   const margin = 48;
   const container = node.getBoundingClientRect();
   const target = tab.getBoundingClientRect();

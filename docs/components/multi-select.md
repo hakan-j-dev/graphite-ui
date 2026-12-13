@@ -1,5 +1,7 @@
 # 다중 목록 선택(MultiSelect)
 
+2026-12-14 [공식 웹 재검토](../audit-web-inputs.md)에 따라 포털 사용과 관계없이 일반 선택지는 필드 높이, 유동형은 64px, 유동형의 `condensed`는 40px을 쓴다.
+
 여러 값을 고르는 목록에 사용한다. 같은 자리의 검색은 선택지를 좁히며, 선택한 값과 검색어는 별도로 유지한다. 하나만 고르면 [Dropdown](dropdown.md), 직접 입력과 단일 선택을 함께 받으면 [ComboBox](combo-box.md), 펼쳐 둔 작은 선택지 묶음은 [Checkbox](checkbox.md)를 사용한다. 공통 규격과 확인 절차는 [디자인 시스템](../README.md), 입력 흐름 판단은 [패턴](../patterns.md)을 따른다.
 
 ## 원본과 이식 범위

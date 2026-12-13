@@ -14,12 +14,12 @@
 
 | 부품                 | 지원 범위                                                                                                                                                                |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Breadcrumb`         | `noTrailingSlash=false`, `skeleton=false`, `labelText="Breadcrumb"`, `size="md\|sm"`, `orientation`, `separator`, `children()`. `count`는 Skeleton 전환에 전달           |
+| `Breadcrumb`         | `noTrailingSlash=false`, `skeleton=false`, `labelText="Breadcrumb"`, `size="md\|sm"`, `separator`, `children()`. `count`는 Skeleton 전환에 전달                          |
 | `BreadcrumbItem`     | `href`, `isCurrentPage=false`, `icon`, `iconContent()`, `children({ props })`, 명시적인 `aria-current`                                                                   |
-| `BreadcrumbSkeleton` | `noTrailingSlash=false`, `count=3`, `size="md\|sm"`, `orientation`, `separator`                                                                                          |
+| `BreadcrumbSkeleton` | `noTrailingSlash=false`, `count=3`, `size="md\|sm"`, `separator`                                                                                                         |
 | 네이티브 속성·알림   | Breadcrumb는 `nav`, 항목은 `li`, Skeleton은 `div`에 `class`·`style`·`data-*`와 DOM 속성을 전달. 원본의 click·mouseover·mouseenter·mouseleave를 포함한 네이티브 콜백 지원 |
 
-`orientation`을 생략하면 원본 `md` 경계 전에는 항목을 세로로 쌓고 경계부터 줄바꿈 가능한 가로 행을 만든다. `horizontal`은 모든 너비에서 가로 행, `vertical`은 모든 너비에서 세로 열을 유지한다. 컴포넌트 너비로 별도 전환점을 만들지 않는다. Skeleton도 같은 규칙을 사용한다.
+화면 너비와 관계없이 경로와 Skeleton은 한 줄로 표시한다. 중간 경로는 조합하는 쪽에서 OverflowMenu로 묶는다.
 
 문자열 `separator`는 CSS 의사 요소로, 컴포넌트는 `aria-hidden` 구분자 요소로 표시한다. 문자열은 CSS 문자열로 인코딩해 따옴표와 역슬래시도 보존한다. `noTrailingSlash`는 두 방식 모두 마지막 구분자에만 적용한다. Skeleton은 문자열 구분자를 표시하지만 원본처럼 컴포넌트 구분자는 렌더링하지 않는다.
 
@@ -41,13 +41,15 @@
 
 탐색은 이름 있는 `nav`와 `ol`·`li` 구조를 유지한다. 링크는 네이티브 Tab·Shift+Tab·Enter를 사용하고 구분자는 포커스 대상이 아니다. Skeleton은 `aria-hidden`으로 탐색에서 제외하며, 원본 반복 모션과 동작 줄이기 설정을 따른다.
 
-`BreadcrumbItem`의 새 문맥과 고정 `carbon:BreadcrumbItem` 문맥을 함께 제공한다. OverflowMenu는 경로 문맥에서 가로 생략 아이콘과 작은 조작 치수, 링크 색·밑줄·안쪽 포커스, 전용 caret과 위치를 적용한다. Tooltip은 기존 공용 설명 본체를 소비하며 hover·키보드 포커스에서 메뉴 이름을 보여 준다. 메뉴 열기·화살표·Home·End·Escape와 링크 이동은 [Menu](menu.md)의 전체 계약을 유지한다.
+`BreadcrumbItem`의 문맥을 OverflowMenu와 공유한다. OverflowMenu는 경로 문맥에서 가로 생략 아이콘과 작은 조작 치수, 링크 색·밑줄·안쪽 포커스, 전용 caret과 위치를 적용한다. Tooltip은 기존 공용 설명 본체를 소비하며 hover·키보드 포커스에서 메뉴 이름을 보여 준다. 메뉴 열기·화살표·Home·End·Escape와 링크 이동은 [Menu](menu.md)의 전체 계약을 유지한다.
 
 ## 넘침과 좁은 화면 조합
 
 2026-10-29에 공식 사용·규격·접근성과 React 1.118.0의 [경로 조합 원본](../../references/carbon-reference/upstream/breadcrumb-stories-react-1.118.0.tsx)을 대조했다. 기본 조합은 BreadcrumbItem 안에 OverflowMenu·OverflowMenuItem을 넣는다. 현재 위치를 표시하는 경우 텍스트로 제공한다. 공용 Breadcrumb가 항목을 자동으로 숨기거나 경로를 고르지는 않는다.
 
-`BreadcrumbOverflowPreview.svelte`는 사용처가 경로를 고르는 예시다. 큰 화면은 처음 경로와 마지막 두 항목을 유지하고 중간을 메뉴로 묶으며, 작은 화면은 메뉴 뒤 한 항목을 표시한다. 이 조합에서는 원본의 `orientation="horizontal"`과 한 줄 유지를 선택한다. 기본 Breadcrumb의 세로 전환·줄바꿈 API도 계속 제공한다.
+`BreadcrumbOverflowPreview.svelte`는 사용처가 경로를 고르는 예시다. 큰 화면은 처음 경로와 마지막 두 항목을 유지하고 중간을 메뉴로 묶으며, 작은 화면은 메뉴 뒤 한 항목을 표시한다.
+
+## 이전 이식 검증 기록
 
 외형은 고정 v11 SCSS를 따른다. 설치된 Svelte 0.113.1의 실제 비교 화면에서는 기본 조작 너비와 작은 아이콘의 세로 보정이 이 SCSS와 다름을 확인했다. 경로의 고유 높이·밑줄·작은 아이콘 오프셋·caret은 `breadcrumb-overflow-rules.mjs`가 선택한 v11 원본에서 추출한다. 설명 wrapper나 선행 아이콘이 있어도 실제 트리거와 메뉴의 배치 좌표를 맞춘다.
 

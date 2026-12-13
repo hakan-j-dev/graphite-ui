@@ -1,6 +1,6 @@
 {
   "name": "graphite-ui",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "IBM Carbon Design System 기반 Svelte 5 UI 컴포넌트 라이브러리",
   "repository": {
     "type": "git",
@@ -1173,7 +1173,9 @@
     "lint": "eslint . --max-warnings 0 && npm run check:design-system && npm run check:component-parity && node scripts/cli.mjs check",
     "lint:fix": "eslint . --fix --max-warnings 0",
     "check:design-system": "node scripts/check-carbon-boundary.mjs && npm --prefix references/carbon-reference run check:packages && npm --prefix references/carbon-reference run check:tokens && node references/pictograms/export.mjs --check",
-    "check:contracts": "node scripts/component-reference/contracts.mjs",
+    "check:contracts": "node scripts/check-public-contracts.mjs",
+    "compare:contracts": "node scripts/component-reference/contracts.mjs",
+    "test:web": "npm run build && node scripts/check-web-browser.mjs",
     "test:carbon:header": "npm run build && node scripts/component-reference/check-carbon.mjs --header",
     "test:carbon": "npm run build && node scripts/component-reference/check-carbon.mjs",
     "check:component-parity": "node scripts/check-component-parity.mjs",
@@ -1184,7 +1186,7 @@
     "test:consumer": "node scripts/check-carbon-package.mjs",
     "verify:workspace": "npm run lint && npm run test && npm run build && npm run check:contracts && npm run check",
     "verify": "npm run format:check && npm run verify:workspace",
-    "verify:release": "npm run verify && npm run test:consumer && node scripts/component-reference/check-carbon.mjs",
+    "verify:release": "npm run verify && npm run test:consumer && node scripts/check-web-browser.mjs",
     "test:sveltekit": "node scripts/check-sveltekit-consumer.mjs"
   },
   "peerDependencies": {

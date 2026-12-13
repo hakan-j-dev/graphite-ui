@@ -57,6 +57,11 @@ export default async function checkCodeSnippet(page) {
         "펼침 ARIA",
       );
       await button("접기").click();
+      await page.waitForFunction(
+        () =>
+          getComputedStyle(document.querySelector("#full-snippet"))
+            .maxHeight === "64px",
+      );
       await button("여러 줄 복사").click();
       await page.waitForFunction(() =>
         document
@@ -169,6 +174,11 @@ export default async function checkCodeSnippet(page) {
             .maxHeight === "none",
       );
       await button("접기").click();
+      await page.waitForFunction(
+        () =>
+          getComputedStyle(document.querySelector("#full-snippet"))
+            .maxHeight === "64px",
+      );
       await page.locator("h2").hover();
       await page.getByLabel("테마", { exact: true }).focus();
       await page.waitForFunction(

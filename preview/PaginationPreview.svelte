@@ -46,7 +46,7 @@
     navSize = $state<PaginationNavSize>(
       initial.size === "sm" || initial.size === "md" || initial.size === "lg"
         ? initial.size
-        : "lg",
+        : "md",
     );
   let pageSizes = $state(initial.pageSizes ?? [10, 15, 20]);
   let loop = $state(initial.loop ?? false),

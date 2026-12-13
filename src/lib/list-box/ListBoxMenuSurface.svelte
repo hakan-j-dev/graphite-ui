@@ -72,7 +72,10 @@
       listBoxHeights[appearance.size],
       align === "end" ? "inset-s-auto inset-e-0" : "inset-x-0",
       appearance.direction === "top" && "inset-be-full",
-      appearance.open && listBoxMaximums[appearance.size],
+      appearance.open &&
+        (appearance.tallItems
+          ? "max-block-[calc(var(--cds-size-xl)*5.5)]"
+          : listBoxMaximums[appearance.size]),
       appearance.inline &&
         "min-inline-[calc(4*var(--cds-spacing-10)+var(--cds-spacing-07))] max-inline-[calc(3*var(--cds-spacing-13))]",
     ],

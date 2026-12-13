@@ -59,7 +59,7 @@
   let filterMode = $state<"remove" | "hide">("remove");
   let paged = $state(false);
   let page = $state(1);
-  let density = $state<DataTableSize>("medium");
+  let density = $state<DataTableSize>();
   let settings = $state("");
   let menuActions = $state(0);
   let refreshable = $state<{
@@ -75,7 +75,14 @@
     name: `항목 ${index}`,
     count: index,
   }));
-  const sizes: DataTableSize[] = ["compact", "short", "md", "medium", "tall"];
+  const sizes: DataTableSize[] = [
+    "compact",
+    "short",
+    "md",
+    "medium",
+    "lg",
+    "tall",
+  ];
   const control =
     "border border-border-strong bg-layer px-05 py-03 text-text-primary cursor-pointer focus-visible:outline-2 focus-visible:outline-focus";
 </script>

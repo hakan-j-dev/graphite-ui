@@ -44,15 +44,9 @@
   );
   const selection = context?.selection ?? readable(false);
   const icon = context?.icon ?? readable(CheckmarkFilled);
-  const multiple = context?.multiple ?? readable(false);
   const selectedValue =
     context?.selectedValue ?? writable<StructuredListValue>(undefined);
-  const isSelected = $derived(
-    value !== undefined &&
-      ($multiple
-        ? Array.isArray($selectedValue) && $selectedValue.includes(value)
-        : $selectedValue === value),
-  );
+  const isSelected = $derived(value !== undefined && $selectedValue === value);
   const Icon = $derived($icon);
   const classes = $derived([
     "cf-structured-list-row table-row [transition:background-color_var(--cf-structured-list-duration)_var(--cf-structured-list-easing)] motion-reduce:transition-none",

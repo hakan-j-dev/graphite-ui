@@ -244,21 +244,33 @@ export default async function checkAccordion(page) {
     }
   }
   const boundaries = [];
-  for (const width of [479, 480, 639, 640]) {
-    await page.setViewportSize({ width, height: 900 });
-    const metrics = await page
-      .getByRole("list", { name: "md end", exact: true })
-      .locator(".cf-accordion-content")
-      .first()
-      .evaluate((node) => ({
-        padding: parseFloat(getComputedStyle(node).paddingInlineEnd),
-        parent: node.parentElement.getBoundingClientRect().width,
-      }));
-    const expected =
-      width < 480 ? 16 : width < 640 ? 48 : metrics.parent * 0.25;
-    assert(Math.abs(metrics.padding - expected) < 0.1, `원본 경계 ${width}`);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const sample = page.getByRole("list", { name: "md end", exact: true });
+  for (const width of [419, 420, 479, 480, 639, 640, 641]) {
+    const metrics = await sample.evaluate((list, width) => {
+      list.style.inlineSize = width + "px";
+      const content = list.querySelector(".cf-accordion-content");
+      const title = list.querySelector(".cf-accordion-title");
+      return {
+        padding: parseFloat(getComputedStyle(content).paddingInlineEnd),
+        titleEnd:
+          list.getBoundingClientRect().right -
+          title.getBoundingClientRect().right +
+          parseFloat(getComputedStyle(title).paddingInlineEnd),
+      };
+    }, width);
+    const expected = width < 420 ? 16 : width < 640 ? 64 : width * 0.25;
+    assert(
+      Math.abs(metrics.padding - expected) < 0.1,
+      `패널 경계 ${width}: ${metrics.padding}`,
+    );
+    assert(
+      Math.abs(metrics.titleEnd - Math.max(32, expected)) < 0.1,
+      `제목 경계 ${width}: ${metrics.titleEnd}`,
+    );
     boundaries.push({ width, ...metrics });
   }
+  await sample.evaluate((list) => list.style.removeProperty("inline-size"));
   await page.getByRole("combobox", { name: "방향" }).selectOption("rtl");
   const rtl = await page
     .getByRole("button", { name: "md start 기본 항목", exact: true })

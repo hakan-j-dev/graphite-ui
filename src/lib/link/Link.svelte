@@ -10,7 +10,6 @@
     iconContent?: Snippet;
     disabled?: boolean;
     visited?: boolean;
-    muted?: boolean;
     ref?: HTMLAnchorElement | null;
     children?: Snippet;
   };
@@ -21,7 +20,6 @@
     iconContent,
     disabled = false,
     visited = false,
-    muted = false,
     ref = $bindable(null),
     children,
     target,
@@ -49,14 +47,10 @@
       : [
           "focus:outline-1 focus:outline-solid focus:outline-offset-0 focus:underline active:outline-1 active:outline-solid active:outline-offset-0 active:underline [@media_screen_and_(prefers-contrast)]:focus:outline-dotted [@media_screen_and_(prefers-contrast)]:active:outline-dotted",
           "outline-(--cds-link-focus-text-color,var(--cds-focus)) [@media(any-hover:hover)]:[&:hover]:underline",
-          muted
-            ? "text-inherit active:text-inherit visited:text-inherit"
-            : [
-                "text-(--cds-link-text-color,var(--cds-link-primary)) [@media(any-hover:hover)]:[&:hover:where(:not(:active))]:text-(--cds-link-hover-text-color,var(--cds-link-primary-hover)) active:text-(--cds-link-text-color,var(--cds-link-primary)) [@media(any-hover:hover)]:[&:visited:hover:where(:not(:active))]:text-(--cds-link-hover-text-color,var(--cds-link-primary-hover)) [@media(any-hover:hover)]:[&:active:visited:hover]:text-(--cds-link-text-color,var(--cds-link-primary))",
-                visited
-                  ? "visited:text-(--cds-link-visited-text-color,var(--cds-link-visited))"
-                  : "visited:text-(--cds-link-text-color,var(--cds-link-primary))",
-              ],
+          "text-(--cds-link-text-color,var(--cds-link-primary)) [@media(any-hover:hover)]:[&:hover:where(:not(:active))]:text-(--cds-link-hover-text-color,var(--cds-link-primary-hover)) active:text-(--cds-link-text-color,var(--cds-link-primary)) [@media(any-hover:hover)]:[&:visited:hover:where(:not(:active))]:text-(--cds-link-hover-text-color,var(--cds-link-primary-hover)) [@media(any-hover:hover)]:[&:active:visited:hover]:text-(--cds-link-text-color,var(--cds-link-primary))",
+          visited
+            ? "visited:text-(--cds-link-visited-text-color,var(--cds-link-visited))"
+            : "visited:text-(--cds-link-text-color,var(--cds-link-primary))",
         ],
     className,
   ]);

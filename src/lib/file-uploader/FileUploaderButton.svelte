@@ -62,7 +62,7 @@
     disabled = false,
     disableLabelChanges = false,
     kind = "primary",
-    size = "small",
+    size = "field",
     labelText = $bindable("Add file"),
     id = uid,
     name = "",

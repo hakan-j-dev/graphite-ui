@@ -101,6 +101,20 @@ export default async function check(page) {
         (await state()).files.join() === "picker.txt",
         "키보드 파일 선택기 입력",
       );
+      for (const selector of [
+        ".cf-file-uploader-button",
+        ".cf-file-selected",
+      ]) {
+        const height = await page
+          .getByTestId("uploader-main")
+          .locator(selector)
+          .first()
+          .evaluate((node) => node.getBoundingClientRect().height);
+        assert(
+          height === 40,
+          `기본 업로드 버튼과 파일 행의 높이 일치 ${selector} ${height}`,
+        );
+      }
       await button("메서드 비우기").click();
       assert((await events()).includes("clear"), "clearFiles의 clear 이벤트");
       await button("이벤트 비우기").click();
@@ -363,14 +377,17 @@ export default async function check(page) {
       await drop(zone, [["drop.txt"]]);
       assert((await state()).dropFiles.length === 2, "드롭 중복 거절");
       await drop(page.getByTestId("single-drop"), [["first.txt"]]);
-      await drop(page.getByTestId("single-drop"), [["last.txt"]]);
+      await drop(page.getByTestId("single-drop"), [
+        ["last.txt"],
+        ["extra.txt"],
+      ]);
       assert(
         (await state()).singleFiles.join() === "last.txt",
         "단일 드롭의 대체",
       );
       await page
         .getByTestId("static-items")
-        .getByRole("button", { name: "Remove file", exact: true })
+        .getByRole("button", { name: "Remove file 삭제.txt", exact: true })
         .click();
       assert(
         (await events()).includes("delete:deletable"),
@@ -397,7 +414,7 @@ export default async function check(page) {
         assert(
           Math.abs(
             height -
-              { small: 32, field: 40, default: 48, lg: 64, xl: 80 }[suffix],
+              { small: 32, field: 40, default: 48, lg: 48, xl: 48 }[suffix],
           ) < 1,
           `${label} 버튼 높이`,
         );

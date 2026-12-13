@@ -81,6 +81,33 @@ export default async function headerCombined(page) {
       await page.keyboard.press("Escape");
       await tip.waitFor({ state: "hidden" });
     }
+    const trigger = header.locator(".cf-ui-header-menu-button");
+    await page.mouse.move(0, 500);
+    await settle(trigger);
+    const triggerState = () =>
+      trigger.evaluate((n) => [
+        getComputedStyle(n).backgroundColor,
+        getComputedStyle(n).borderInlineStartColor,
+      ]);
+    await trigger.focus();
+    await settle(trigger);
+    const closed = await triggerState();
+    await trigger.press("Enter");
+    await settle(trigger);
+    check(
+      (await trigger.getAttribute("aria-expanded")) === "true" &&
+        (await trigger.getAttribute("aria-label")) === "Close menu",
+      "메뉴 열림",
+    );
+    check(
+      JSON.stringify(await triggerState()) === JSON.stringify(closed),
+      "열린 메뉴에 선택 배경·테두리 없음",
+    );
+    await trigger.press("Space");
+    check(
+      (await trigger.getAttribute("aria-expanded")) === "false",
+      "메뉴 닫힘",
+    );
     const icon = account.locator("svg");
     check(
       (await icon.isVisible()) &&

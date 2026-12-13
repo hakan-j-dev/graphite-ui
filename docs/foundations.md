@@ -24,7 +24,7 @@ AI 장식의 글자·그라데이션·표면과 배치 보정도 고정 원본�
 
 ## 간격과 2x 그리드
 
-2026-10-28 전체 원본 이식에서 공통 그리드와 별개인 부품 고유 규격을 확인했다. Accordion 콘텐츠의 원본 480·640px 전환은 원본 SCSS에서 `accordion-content-medium`·`accordion-content-wide` 변형으로 생성한다. 화면의 mobile·tablet·desktop 구분이나 그리드 전환점은 바꾸지 않는다. TreeView의 `type-tree-node-label`과 Loading의 `type-loading-small`, 회전·종료 시간과 곡선도 원본에서 추출한다. NumberInput·TextArea·Breadcrumb·Slider·StructuredList의 고유 치수와 ProgressBar의 진행률 미정 상태의 모션도 같은 방식으로 추출한다. ProgressIndicator의 라벨 행간과 FormLabel의 별도 행간은 각각 `type-progress-indicator-label`·`type-form-label`로 생성하며 공통 글자 역할을 바꾸지 않는다. FormGroup의 Svelte 전용 메시지와 Fluid label 위치도 고정 Svelte CSS에서 추출한다. Tabs·FileUploader·Portal의 고유 치수와 이전 Tooltip 트리거의 `type-tooltip-content-trigger`·`type-tooltip-icon-trigger`도 같은 원본 추출 경계를 따른다. ContainedList의 인접 행 구분선 겹침, DataTable의 고정 헤더 높이와 정렬 버튼 글자·모션, DatePicker의 입력·달력·Fluid 위치와 TimePicker의 고유 너비도 고정 SCSS에서 추출한다. Box의 공개 표시 조건과 PageHeader Grid의 최대 너비 전환도 고정 Svelte CSS에서 각 부품의 변형으로 생성한다. Text의 명시 글꼴 계열·굵기·기울임과 성공 색도 같은 원본 추출 경계를 따른다. 생성값의 출처와 형식은 참고 환경 검사에서 확인하며 소비하는 코드에서 재정의하지 않는다. 원본이 제공하는 선택적 Link·Button 색상과 Popover 위치 속성은 `initial`로 선언해 테마 fallback을 유지한다. 호출자는 여기에 Carbon 색상 토큰을 전달할 수 있으며, 고정된 기초 토큰과 원본 치수의 재정의는 계속 금지한다.
+[Accordion 패널 규격](https://www.carbondesignsystem.com/building-blocks/core/components/accordion/specifications)은 컴포넌트 자체 너비로 여백을 정한다. 이름 있는 accordion 컨테이너와 420·640px 변형을 사용한다.
 
 간격은 생성한 Carbon spacing·fluid spacing 토큰을 사용한다. 조합별 간격은 해당 컴포넌트의 규격과 [입력 흐름](patterns.md)에 따라 선택한다.
 
@@ -57,7 +57,7 @@ AI 장식의 글자·그라데이션·표면과 배치 보정도 고정 원본�
 - 별칭은 [theme.css](../src/styles/theme.css) 한곳에서 Carbon `md`·`lg`에 연결한다. 태블릿 이상은 `md:`, 데스크탑 이상은 `lg:`를 사용한다. 넓은 화면의 그리드·목차처럼 별도 단계가 필요한 경우에도 원본 `xlg`·`max` 전환점만 사용한다.
 - `sm`은 극히 좁은 화면의 보정이 필요한 예외적인 경우에만 검토한다. 일반적인 모바일·태블릿·데스크탑 구분에 새 경계로 사용하지 않는다.
 - 컴포넌트의 형태·표시·열 수를 너비에 따라 바꿀 때는 지정된 Tailwind 변형을 사용한다. 개별 컴포넌트에 직접 미디어 쿼리, 임의 너비 변형이나 별도의 반응형 별칭을 추가하지 않는다.
-- 컴포넌트가 놓인 칸을 기준으로 한 컨테이너 쿼리와 `clientWidth` 등의 개별 너비 분기는 사용하지 않는다. 같은 화면 너비에서는 왼쪽 메뉴나 주변 콘텐츠 때문에 칸이 좁아졌다는 이유로 버튼·입력·선택지의 형태를 다시 바꾸지 않는다. 열 수가 달라지는 `auto-fit`·`auto-fill` 대신 구간별 열 수를 정한다.
+- 웹이 너비 기준을 명시한 Accordion 외에는 컴포넌트가 놓인 칸을 기준으로 한 컨테이너 쿼리와 `clientWidth` 등의 개별 너비 분기는 사용하지 않는다. 같은 화면 너비에서는 왼쪽 메뉴나 주변 콘텐츠 때문에 칸이 좁아졌다는 이유로 버튼·입력·선택지의 형태를 다시 바꾸지 않는다. 열 수가 달라지는 `auto-fit`·`auto-fill` 대신 구간별 열 수를 정한다.
 - JavaScript에서 메뉴 상태나 네이티브 옵션을 동기화해야 할 때도 원본의 같은 화면 경계를 이상(`>=`)·미만(`<`)으로 비교한다. 다른 너비로 계산하거나 별도의 경계를 추가하지 않는다. 자동 검사는 원본에서 경계를 읽으며 이 수치표를 검사기에 복제하지 않는다.
 - 콘텐츠의 자연스러운 줄바꿈·가로 스크롤, 툴팁 위치와 긴 글자 높이의 측정은 형태를 바꾸는 반응형 분기와 구분한다. 모션 줄이기·기기 테마·호버 가능 여부의 조건은 그대로 유지한다.
 

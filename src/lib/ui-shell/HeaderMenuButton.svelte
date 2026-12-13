@@ -8,7 +8,6 @@
   let {
     label,
     isActive = false,
-    highlightActive = true,
     iconMenu = Menu,
     iconClose = Close,
     ref = $bindable<HTMLButtonElement | null>(null),
@@ -17,7 +16,6 @@
   }: Omit<HTMLButtonAttributes, "children"> & {
     label: string;
     isActive?: boolean;
-    highlightActive?: boolean;
     iconMenu?: Component<{ size?: number; "aria-hidden"?: boolean }>;
     iconClose?: Component<{ size?: number; "aria-hidden"?: boolean }>;
     ref?: HTMLButtonElement | null;
@@ -32,15 +30,12 @@
   type="button"
   aria-label={label}
   aria-expanded={rest["aria-expanded"] ?? isActive}
-  data-active={(highlightActive && isActive) || undefined}
   class={[
     "cf-ui-header-menu-button type-ui-shell-menu flex items-center justify-center appearance-none p-0 m-0 border border-transparent [background:none] cursor-pointer box-border block-size-lg inline-size-lg shrink-0 [transition:background-color_110ms,border-color_110ms] [&>svg]:fill-icon-primary focus:border-focus focus:[outline:none] active:bg-background-active motion-reduce:[transition:none]",
-    highlightActive
-      ? "type-sans data-active:bg-layer data-active:border-x-border-subtle data-active:border-be-transparent [@media(any-hover:hover)]:[&:hover:where(:not(:active))]:bg-background-hover [&.cf-ui-header-menu-button:focus]:border-focus"
-      : "[@media(any-hover:hover)]:hover:bg-background-hover",
+    "[@media(any-hover:hover)]:[&:hover:where(:not(:active))]:bg-background-hover",
     className,
   ]}
 >
-  <Icon size={20} aria-hidden={highlightActive || undefined} />
+  <Icon size={20} aria-hidden={true} />
 </button>
 <HeaderIconTooltip anchor={ref} {label} align="start" />

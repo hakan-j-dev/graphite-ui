@@ -344,7 +344,10 @@ export function generateFoundations(snapshot) {
     block(":root", root) +
     "\n" +
     entries(snapshot.componentStyles.variants ?? {})
-      .map(([name, query]) => `@custom-variant ${name} (@media ${query});`)
+      .map(
+        ([name, query]) =>
+          `@custom-variant ${name} (${query.startsWith("@container ") ? query : `@media ${query}`});`,
+      )
       .join("\n") +
     "\n" +
     entries(snapshot.componentStyles.utilities)

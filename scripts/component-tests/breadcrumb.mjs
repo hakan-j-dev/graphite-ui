@@ -62,8 +62,8 @@ export default async function checkBreadcrumb(page) {
       );
       assert(
         (await root.evaluate((node) => getComputedStyle(node).display)) ===
-          (width < 672 ? "inline" : "flex"),
-        "기본 md 경계 배치",
+          "flex",
+        "모든 너비에서 가로 배치",
       );
       const home = homeItem.getByRole("link", { name: "홈", exact: true });
       assert(
@@ -271,7 +271,6 @@ export default async function checkBreadcrumb(page) {
         (await currentItem.getAttribute("data-current")) === null,
         "현재 위치 해제",
       );
-      await select("경로 배치", "horizontal");
       assert(
         (await root.evaluate((node) => getComputedStyle(node).display)) ===
           "flex" &&
@@ -279,13 +278,6 @@ export default async function checkBreadcrumb(page) {
             (node) => getComputedStyle(node).flexDirection,
           )) === "row",
         "고정 가로 방향",
-      );
-      await select("경로 배치", "vertical");
-      assert(
-        (await root.evaluate(
-          (node) => getComputedStyle(node).flexDirection,
-        )) === "column",
-        "고정 세로 방향",
       );
       await page
         .getByRole("button", { name: "탐색 이름 전환", exact: true })
@@ -341,7 +333,6 @@ export default async function checkBreadcrumb(page) {
         (await events()).navClicks === before + 1,
         "Skeleton 클릭 이벤트 전달",
       );
-      await select("경로 배치", "horizontal");
       assert(
         (await root.evaluate(
           (node) => getComputedStyle(node).flexDirection,
@@ -352,7 +343,18 @@ export default async function checkBreadcrumb(page) {
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
-        "긴 경로 줄바꿈과 가로 넘침 없음",
+        "페이지 가로 넘침 없음",
+      );
+      assert(
+        await page
+          .getByTestId("breadcrumb-long")
+          .locator("li")
+          .evaluateAll(
+            (nodes) =>
+              nodes.length === 6 &&
+              new Set(nodes.map((n) => n.offsetTop)).size === 1,
+          ),
+        "긴 경로도 한 줄 유지",
       );
       results.push({ width, theme, result: "passed" });
     }
@@ -360,11 +362,10 @@ export default async function checkBreadcrumb(page) {
   for (const width of [671, 672]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.getByLabel("Skeleton 전환", { exact: true }).uncheck();
-    await select("경로 배치", "auto");
     assert(
       (await root.evaluate((node) => getComputedStyle(node).display)) ===
-        (width < 672 ? "inline" : "flex"),
-      "md 직전·경계 자동 배치",
+        "flex",
+      "md 직전·경계 한 줄 배치",
     );
     await homeItem.getByRole("link").focus();
     await page.keyboard.press("Enter");
@@ -372,7 +373,7 @@ export default async function checkBreadcrumb(page) {
     await page.getByLabel("Skeleton 전환", { exact: true }).check();
     assert(
       (await root.evaluate((node) => getComputedStyle(node).display)) ===
-        (width < 672 ? "inline" : "flex"),
+        "flex",
       "Skeleton md 직전·경계",
     );
   }
@@ -412,7 +413,6 @@ export default async function checkBreadcrumb(page) {
     );
   }
   await select("방향", "rtl");
-  await select("경로 배치", "horizontal");
   await select("경로 구분자", "slash");
   const boxes = await root
     .locator(".cf-breadcrumb-item")

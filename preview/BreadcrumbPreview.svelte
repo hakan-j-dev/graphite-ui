@@ -7,7 +7,6 @@
   import ChevronRight from "carbon-icons-svelte/lib/ChevronRight.svelte";
 
   let size = $state<"sm" | "md">("md");
-  let direction = $state<"auto" | "horizontal" | "vertical">("auto");
   let separatorMode = $state("slash");
   let noTrailingSlash = $state(false);
   let skeleton = $state(false);
@@ -36,7 +35,6 @@
       ? ChevronRight
       : separators[separatorMode as keyof typeof separators],
   );
-  const orientation = $derived(direction === "auto" ? undefined : direction);
   const ariaCurrent = $derived(
     currentMode === "auto" ? undefined : currentMode,
   );
@@ -53,17 +51,6 @@
           bind:value={size}
           class="bg-field text-text-primary border border-border-strong px-03 py-02"
           ><option value="md">md</option><option value="sm">sm</option></select
-        >
-      </label>
-      <label class="flex items-center gap-03 type-label-01"
-        >배치
-        <select
-          aria-label="경로 배치"
-          bind:value={direction}
-          class="bg-field text-text-primary border border-border-strong px-03 py-02"
-          ><option value="auto">auto</option><option value="horizontal"
-            >horizontal</option
-          ><option value="vertical">vertical</option></select
         >
       </label>
       <label class="flex items-center gap-03 type-label-01"
@@ -149,7 +136,6 @@
       {#if mounted}
         <Breadcrumb
           {size}
-          {orientation}
           {separator}
           {noTrailingSlash}
           {skeleton}
@@ -199,23 +185,20 @@
     </div>
   </section>
 
-  <section class="flex flex-col gap-07" aria-label="Breadcrumb 방향 비교">
-    <h2 class="type-heading-02">자동·고정 방향과 긴 경로</h2>
-    {#each [undefined, "horizontal", "vertical"] as layout (layout ?? "auto")}
-      <Breadcrumb
-        orientation={layout as typeof orientation}
-        labelText={`${layout ?? "자동"} 방향 경로`}
-        data-testid={`breadcrumb-${layout ?? "auto"}`}
-        noTrailingSlash
+  <section class="flex flex-col gap-07" aria-label="Breadcrumb 크기 비교">
+    <h2 class="type-heading-02">기본·작은 경로와 긴 경로</h2>
+    <Breadcrumb
+      labelText="기본 경로"
+      data-testid="breadcrumb-default"
+      noTrailingSlash
+    >
+      <BreadcrumbItem href="#breadcrumb-home" icon={Home}>홈</BreadcrumbItem>
+      <BreadcrumbItem href="#breadcrumb-reports">운영 보고서</BreadcrumbItem>
+      <BreadcrumbItem isCurrentPage
+        >{#snippet children({ props })}<span {...props}>연간 기록</span
+          >{/snippet}</BreadcrumbItem
       >
-        <BreadcrumbItem href="#breadcrumb-home" icon={Home}>홈</BreadcrumbItem>
-        <BreadcrumbItem href="#breadcrumb-reports">운영 보고서</BreadcrumbItem>
-        <BreadcrumbItem isCurrentPage
-          >{#snippet children({ props })}<span {...props}>연간 기록</span
-            >{/snippet}</BreadcrumbItem
-        >
-      </Breadcrumb>
-    {/each}
+    </Breadcrumb>
     <Breadcrumb
       size="sm"
       labelText="작은 경로"
@@ -231,7 +214,6 @@
       >
     </Breadcrumb>
     <Breadcrumb
-      orientation="horizontal"
       labelText="긴 경로"
       data-testid="breadcrumb-long"
       noTrailingSlash
@@ -261,7 +243,6 @@
     <h2 class="type-heading-02">독립 Skeleton</h2>
     <BreadcrumbSkeleton
       {size}
-      {orientation}
       {separator}
       {noTrailingSlash}
       {count}

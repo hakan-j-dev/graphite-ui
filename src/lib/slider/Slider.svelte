@@ -82,7 +82,7 @@
     step = 1,
     marks = false,
     snapToMarks = false,
-    stepMultiplier = 4,
+    stepMultiplier = 10,
     required = false,
     inputType = "number",
     disabled = false,
@@ -203,12 +203,13 @@
 {#snippet thumb(trigger: TooltipTriggerHandlers | undefined)}
   <div
     role="slider"
-    tabindex={readonly || disabled ? undefined : 0}
+    tabindex={disabled || (readonly && !hideTextInput) ? undefined : 0}
+    aria-disabled={disabled || undefined}
     class={[
       "cf-slider-thumb absolute z-3 rounded-max -translate-1/2 outline-none [transition:scale_var(--slider-duration)_var(--slider-easing),background-color_var(--slider-duration)_var(--slider-easing),box-shadow_var(--slider-duration)_var(--slider-easing)] motion-reduce:transition-none forced-colors:outline forced-colors:outline-solid forced-colors:outline-[CanvasText] forced-colors:focus:outline-[Highlight]",
       orientation === "vertical" ? "left-1/2" : "rtl:translate-x-1/2",
       readonly
-        ? "size-0"
+        ? "size-0 focus:inline-(--cds-slider-thumb-size) focus:block-(--cds-slider-thumb-size) focus:outline-2 focus:outline-focus"
         : "inline-(--cds-slider-thumb-size) block-(--cds-slider-thumb-size)",
       disabled
         ? "bg-border-disabled"

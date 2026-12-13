@@ -671,25 +671,25 @@ export default async function checkAILabel(page) {
       await close();
       await checkbox("자동 배치").check();
       await checkbox("원본 작업 배경 표식").uncheck();
-      await checkbox("키보드 콜백 대체").check();
+      await checkbox("키보드 콜백 연결").check();
       await open();
       await input.focus();
       await input.press("Escape");
-      await isOpen(true);
+      await isOpen(false);
       assert(
         (await page.getByTestId("ai-events").textContent()).includes(
           "key:Escape",
         ),
-        "전달한 native 키보드 콜백은 원본 내부 핸들러를 대체한다",
+        "콜백과 Escape 닫기를 함께 실행한다",
       );
-      await close();
-      await checkbox("키보드 콜백 대체").uncheck();
-      await checkbox("Blur 콜백 대체").check();
+
+      await checkbox("키보드 콜백 연결").uncheck();
+      await checkbox("Blur 콜백 연결").check();
       await open();
       await page.getByTestId("ai-outside").focus();
-      await isOpen(true);
-      await close();
-      await checkbox("Blur 콜백 대체").uncheck();
+      await isOpen(false);
+
+      await checkbox("Blur 콜백 연결").uncheck();
       await select("AI 요소", "div");
       assert(
         (await native().evaluate((node) => node.tagName)) === "DIV",
@@ -719,16 +719,16 @@ export default async function checkAILabel(page) {
       await page
         .getByRole("tooltip", { name: "AI 입력으로 되돌리기", exact: true })
         .waitFor({ state: "hidden" });
-      await checkbox("원래 클릭 콜백 대체").check();
+      await checkbox("클릭 콜백 연결").check();
       await revert.click();
       assert(
         (await page.getByTestId("ai-state").textContent()).includes(
-          "되돌리기 1",
+          "되돌리기 2",
         ) &&
           (await page.getByTestId("ai-events").textContent()).includes(
             "native-click",
           ),
-        "native onclick이 원본 되돌리기 콜백을 대체한다",
+        "클릭을 기록해도 AI 되돌리기가 실행된다",
       );
       await checkbox("비활성 되돌리기").check();
       assert(

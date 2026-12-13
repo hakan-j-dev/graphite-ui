@@ -482,7 +482,7 @@ export default async function checkComboBox(page) {
             .locator("#menu-combo-subject [role=option]")
             .first()
             .boundingBox()
-        ).height === 48,
+        ).height === 40,
         "Fluid condensed 행",
       );
       await field.press("Escape");

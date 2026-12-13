@@ -83,7 +83,17 @@ export function resolveShellLinkRel(target: string | undefined, rel?: string) {
   return target === "_blank" ? "noopener noreferrer" : undefined;
 }
 
-// 원본의 등록 순서와 한 microtask 안의 묶음 갱신을 유지한다.
+// 동적으로 재정렬한 뒤에도 화살표는 현재 항목의 화면 순서를 따른다.
+export function shellMenuOrder(items: readonly HTMLElement[]) {
+  return [...items].sort((a, b) =>
+    a === b
+      ? 0
+      : a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
+        ? -1
+        : 1,
+  );
+}
+
 export function createShellNodeRegistry() {
   const items = writable<readonly HTMLElement[]>([]);
   let pending: ((value: readonly HTMLElement[]) => readonly HTMLElement[])[] =

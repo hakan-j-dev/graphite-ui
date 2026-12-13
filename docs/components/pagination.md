@@ -6,7 +6,7 @@
 
 공개 계약과 동작은 설치된 `carbon-components-svelte` **0.113.1**의 세 공개 부품과 내부 PaginationItem·PaginationOverflow, 타입과 실제 렌더를 기준으로 한다. 외형은 고정 `@carbon/styles` **1.118.0**의 Pagination·PaginationNav SCSS, 작은 크기와 simple 조합은 고정 Svelte 배포 CSS를 함께 대조한다. 원본의 저작권과 Apache-2.0 라이선스를 표시하며 Svelte 5와 Tailwind로 구현한다.
 
-원본 Main과 Skeleton의 `xs`·`sm`·`md`·`lg`, 기본 `md`를 보존한다. 공식 지침과 규격에 있는 Nav의 `sm`·`md`·`lg` 세 크기를 추가하되 고정 Svelte의 기본 `lg`를 유지한다. 온라인 설명의 기본 크기와 고정 API의 기본값은 구분한다.
+공식 지침에 따라 Main과 Skeleton은 `xs·sm·md·lg`, Nav는 `sm·md·lg`를 제공한다. 기본은 모두 `md`(40px)다.
 
 Nav 화살표는 고정 Svelte의 Button 조합과 v11 React의 IconButton 조합이 다르다. Nav 내부의 비활성 SVG에는 공식 v11 외형의 `icon-disabled` 역할을 연결한다.
 

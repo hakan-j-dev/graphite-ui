@@ -25,11 +25,10 @@
     structuredListContext,
   );
   const selection = context?.selection ?? readable(false);
-  const multiple = context?.multiple ?? readable(false);
 </script>
 
 <div
-  role={$selection ? ($multiple ? "group" : "radiogroup") : "rowgroup"}
+  role={$selection ? "radiogroup" : "rowgroup"}
   {...rest}
   class={["cf-structured-list-tbody table-row-group align-middle", className]}
 >

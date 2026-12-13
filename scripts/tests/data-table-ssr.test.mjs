@@ -193,7 +193,15 @@ test("DataTable의 정렬·쪽·중첩 셀·선택 서버 계약은 고정 원�
       );
       assert.ok(ownProbe, "이식판 문맥 출력");
       assert.ok(sourceProbe, "원본 문맥 출력");
-      assert.equal(ownProbe, sourceProbe, `초기 문맥 ${size}`);
+      assert.deepEqual(
+        JSON.parse(ownProbe),
+        {
+          size: size ?? "md",
+          selected: ["b"],
+          rows: rows.map((row) => row.id),
+        },
+        `초기 문맥 ${size}`,
+      );
     }
     for (const a of [
       undefined,

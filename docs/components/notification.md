@@ -1,12 +1,14 @@
 # 알림(Notification)
 
+[2026-12-14 웹 기준 점검](../audit-web-content.md)에 현재 판정과 변경 근거를 정리했다. 아래 고정 구현 비교는 이전 이식 기록이다.
+
 시스템 상태의 갱신과 작업 결과를 알릴 때 쓴다. 폼 안의 확인과 실패는 인라인, 화면 전체의 작업 결과는 토스트로 표시한다. 즉시 행동이 필요한 알림은 ActionableNotification, 페이지와 함께 유지되는 문맥 안내는 Callout을 검토한다. 모달 알림의 판단은 [패턴](../patterns.md)을 따른다.
 
 ## 원본과 이식 범위
 
 2026-10-29에 Carbon 공식 [사용 안내](https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines), [규격](https://www.carbondesignsystem.com/building-blocks/core/components/notification/specifications), [접근성](https://www.carbondesignsystem.com/building-blocks/core/components/notification/accessibility)을 확인했다. 고정 `carbon-components-svelte` 0.113.1의 InlineNotification, ToastNotification, NotificationActionButton, NotificationButton, NotificationIcon, NotificationQueue와 타입, `dismissible-notification`·`timeout-dismiss`·`pause-on-hover-focus`를 공용 부품에 이식했다. 외형은 `@carbon/styles` 1.118.0의 Inline·Toast·Actionable notification SCSS와 토큰을 따른다.
 
-고정 Svelte에 없는 ActionableNotification과 Callout은 공식 `@carbon/react` 1.118.0을 기준으로 구현했다. npm 배포의 `gitHead`는 `44f90d8d6b24889af06cee1422ceb37f58e40bed`이며 [원본 사본과 출처](../../references/carbon-reference/upstream/README.md)를 보관한다. React 전용 feature flag를 앱에 추가하지 않고 Svelte 5의 snippet·콜백과 키보드 포커스 순환으로 계약을 제공한다. 원본 저작권과 Apache-2.0 라이선스는 코드에 표시한다.
+ActionableNotification과 Callout의 과거 이식 때는 `@carbon/react` 1.118.0을 비교했다. npm 배포의 `gitHead`는 `44f90d8d6b24889af06cee1422ceb37f58e40bed`이며 [원본 사본과 출처](../../references/carbon-reference/upstream/README.md)를 보관한다. React 전용 feature flag를 앱에 추가하지 않고 Svelte 5의 snippet·콜백과 키보드 포커스 순환으로 계약을 제공한다. 원본 저작권과 Apache-2.0 라이선스는 코드에 표시한다.
 
 공통 글자·색상·간격과 검증 기준은 [디자인 시스템](../README.md)과 [기초 규격](../foundations.md)을 따른다. 원본 전체 계약과 아래 서비스 조합의 선택을 구분한다.
 
@@ -31,9 +33,9 @@ NotificationQueue는 여섯 화면 위치, 네 방향 offset, `zIndex`와 `maxNo
 ### Actionable과 Callout
 
 - ActionableNotification은 `inline=false`인 Toast 형태와 Inline 형태, 여섯 상태와 대비를 제공한다. 제목·설명·캡션·기본 콘텐츠와 단일 행동 버튼을 받는다. Inline은 ghost, Toast는 tertiary 행동을 사용하며 고대비 Toast의 반전 색·호버·활성·포커스를 원본 토큰에 연결한다.
-- 기본 `role="alertdialog"`와 `hasFocus=true`에서는 행동 버튼으로 포커스를 보내고 내부 조작의 첫·마지막 Tab을 순환한다. 다른 역할에서는 순환하지 않는다. `hasFocus=false`는 초기 이동을 생략하는 원본 호환 속성이다. 포커스 검색은 해당 알림 내부에 한정한다.
+- 행동형은 표시될 때 행동 버튼이나 첫 조작 요소에 포커스를 보낸다. 역할을 별도로 지정해도 Tab은 내부에서 순환한다. 포커스를 생략하던 `hasFocus`는 제거했다.
 - `closeOnEscape=true`가 기본이며 포커스가 알림 안에 있을 때 Escape로 닫는다. `onclosebuttonclick` 뒤 `onclose`를 호출하며 `onclose`가 `false`를 반환하면 닫지 않는다. 닫기 버튼 숨김과 Escape 선택은 독립적이다. `aria-label`과 `ariaLabel`은 닫기 버튼 이름이며 알림의 이름은 제목, 제목이 없으면 설명 ID에 연결한다. 행동 실행만으로 자동으로 닫거나 시간을 정하지 않는다.
-- Callout은 기본 낭독 역할·aria-live·닫기·자동 닫힘·포커스 이동을 추가하지 않는다. 공식 권장 종류는 info와 warning이며 고정 React가 호환하는 나머지 종류도 받을 수 있다. 제목은 선택이며 `titleId`를 행동의 `aria-describedby`에 연결한다. 호출자가 넣는 링크도 같은 제목 ID를 설명으로 지정할 수 있다.
+- Callout은 정보와 경고만 표시한다. 자체 행동 버튼, 자동 낭독, 자동 닫기와 포커스 이동이 없다. 관련 안내 링크에는 제목 ID를 `aria-describedby`로 연결할 수 있다.
 
 제목은 가장 중요한 상황을 짧게 알리고 끝에 마침표를 찍지 않는다. 본문은 제목을 반복하지 않고 다음 행동을 설명하며 오류에는 해결 방법을 담는다. 행동 라벨은 짧게, 링크는 도착할 곳을 알 수 있게 쓴다. 긴 안내는 문맥에 맞는 별도 내용과 연결하며 글자 꾸밈에만 의미를 의존하지 않는다.
 
@@ -56,6 +58,6 @@ NotificationQueue는 여섯 화면 위치, 네 방향 offset, `zIndex`와 `maxNo
 
 - 기본 알림은 여섯 종류·대비, 네이티브 속성·이벤트, 모든 콘텐츠 snippet과 행동, 기본·전체 너비, 닫기 숨김·재열기, 수동·시간 만료의 닫기 취소와 이벤트 순서, Space·Enter 닫기, 남은 시간의 호버·포커스 정지/재개와 서비스의 독립 포커스 정지를 확인했다.
 - 큐는 순서·중복·수정·ID 유지·반환값·제거·비우기와 여섯 위치를 확인했다. 저대비 행동 호버의 토큰과 g100의 layer 1·2 색, Actionable Toast의 고대비 tertiary 호버·포커스와 이중 포커스 경계도 확인했다.
-- 공식 변형은 초기 행동 포커스와 이동 생략, 제목·설명 이름과 상태 설명, Tab 순환과 다른 역할에서의 해제, Escape 선택과 취소·콜백 순서, Inline·Toast의 폭·닫기 위치, Callout의 기본 비라이브·무닫기와 행동 설명 ID, RTL을 확인했다. 넓은 화면의 Toast 너비와 Inline·Callout 최대 너비는 원본 전환점 양쪽에서 대조했다.
+- 공식 변형은 초기 행동 포커스, 제목·설명 이름과 상태 설명, 역할 변경 후 Tab 순환, Escape 선택과 취소·콜백 순서, Inline·Toast의 폭·닫기 위치, Callout의 기본 비라이브·무닫기와 링크 설명 ID, RTL을 확인했다. 넓은 화면의 Toast 너비와 Inline·Callout 최대 너비는 원본 전환점 양쪽에서 대조했다.
 
 `notification-ssr.test.mjs`는 Inline·Toast의 종류·대비·닫기·open 96개 조합과 기본값·역할 등 6개 상태, 아이콘·닫기·행동 부품 13개 상태로 총 115개를 고정 Svelte 원본의 서버 의미 구조·네이티브 속성·이름과 대조한다. React 변형의 서버 렌더링 대조는 포함하지 않는다.

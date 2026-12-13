@@ -29,10 +29,7 @@
     ...rest
   }: Props = $props();
   const context = getContext<BreadcrumbContext>(breadcrumbContext);
-  const itemContext = {};
-  setContext(breadcrumbItemContext, itemContext);
-  // 전환 중인 OverflowMenu의 기존 문맥 계약도 유지합니다.
-  setContext("carbon:BreadcrumbItem", itemContext);
+  setContext(breadcrumbItemContext, true);
   const current = $derived(isCurrentPage || ariaCurrent === "page");
   const Separator = $derived(
     typeof context.separator === "string" ? null : context.separator,

@@ -18,6 +18,26 @@ export default async function checkNumberInput(page) {
       const increase = controlled.getByRole("button", { name: "수량 증가" });
       const decrease = controlled.getByRole("button", { name: "수량 감소" });
       await input.waitFor();
+      assert(
+        (await page.locator("#implicit-number").inputValue()) === "1",
+        "값 생략 시 기본 수량",
+      );
+      assert(
+        (await page.locator("#implicit-bounded-number").inputValue()) === "3",
+        "최솟값을 지키는 기본 수량",
+      );
+      const defaults = await page
+        .locator("#number-defaults")
+        .evaluate((form) => Object.fromEntries(new FormData(form)));
+      assert(
+        defaults.default === "1" &&
+          defaults.bounded === "3" &&
+          defaults.even === "0" &&
+          defaults.zero === "0" &&
+          defaults.empty === "" &&
+          defaults.null === "",
+        "생략·제한·명시한 값과 빈 값의 폼 제출",
+      );
       assert((await input.inputValue()) === "4", "초기 숫자 값");
       assert(
         (await input.getAttribute("type")) === "number",
@@ -386,6 +406,13 @@ export default async function checkNumberInput(page) {
     "RTL 읽기 전용 아이콘의 논리 방향",
   );
   await page.emulateMedia({ reducedMotion: "reduce", forcedColors: "active" });
+  // 미디어 쿼리 변경 이벤트가 전달돼 기존 애니메이션이 취소될 때까지 기다린다.
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('[data-testid="fluid-number-skeleton"]')
+        ?.getAnimations({ subtree: true }).length === 0,
+  );
   assert(
     (await page
       .getByTestId("fluid-number-skeleton")

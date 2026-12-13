@@ -230,7 +230,7 @@ export function virtualListState({
       }
     : null;
   const config =
-    resolved?.measured && isUsableEstimate(estimate)
+    resolved?.measured && resolved.itemHeight > 0 && isUsableEstimate(estimate)
       ? { ...resolved, itemHeight: estimate }
       : resolved;
 

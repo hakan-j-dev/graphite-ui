@@ -9,14 +9,24 @@
     DataTableContext,
     ToolbarContext,
   } from "./data-table-context.js";
-  import type { DataTableSize } from "./data-table.js";
-  const FIRST_CHARACTER_END = 1;
+  import { tableRowHeights, type DataTableSize } from "./data-table.js";
+
   let {
     size = $bindable<DataTableSize | undefined>(undefined),
     icon = RowExpand,
-    sizes = ["compact", "short", "medium", "tall"],
+    sizes = ["xs", "sm", "md", "lg", "xl"],
     formatLabel = (value: DataTableSize) =>
-      value[0].toUpperCase() + value.slice(FIRST_CHARACTER_END),
+      ({
+        xs: "Extra small",
+        sm: "Small",
+        md: "Medium",
+        lg: "Large",
+        xl: "Extra large",
+        compact: "Compact",
+        short: "Short",
+        medium: "Medium",
+        tall: "Tall",
+      })[value],
     labelText = "Row height",
     direction = "bottom",
     open = $bindable(false),
@@ -35,9 +45,15 @@
   } = $props();
   const context = getContext<DataTableContext | undefined>("carbon:DataTable"),
     toolbar = getContext<ToolbarContext | undefined>("carbon:Toolbar");
-  const tableSize = context?.tableSize ?? writable<DataTableSize>("medium"),
+  const tableSize = context?.tableSize ?? writable<DataTableSize>("md"),
     toolbarSize = toolbar?.toolbarSize ?? writable("default");
-  const selectedId = $derived(size ?? $tableSize ?? "medium");
+  const selectedId = $derived.by(() => {
+    const current = size ?? $tableSize ?? "md";
+    if (sizes.includes(current)) return current;
+    return sizes.find(
+      (item) => tableRowHeights[item] === tableRowHeights[current],
+    );
+  });
   function select(nextSize: DataTableSize) {
     size = nextSize;
     onchange?.(new CustomEvent("change", { detail: { size: nextSize } }));

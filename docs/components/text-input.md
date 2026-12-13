@@ -1,5 +1,7 @@
 # 텍스트 입력(TextInput, PasswordInput)
 
+2026-12-14 [공식 웹 재검토](../audit-web-inputs.md)를 적용했다. 아래의 과거 비교 기록과 구분한다.
+
 - 원본: `https://carbondesignsystem.com/components/text-input/usage/`(규격 `/style/`, 접근성 `/accessibility/`). 텍스트 영역(TextArea)은 같은 페이지에 있다.
 - 확인: 2026-10-28, `carbon-components-svelte` 0.113.1의 두 입력과 Skeleton 3개 전체 계약을 대조했다. 여러 줄 입력은 [TextArea](text-area.md)에 따로 기록한다.
 
@@ -30,14 +32,14 @@
 
 ## 동작과 접근성
 
-- 입력칸마다 탭 정지이며 비밀번호는 Enter나 Space로 보이기를 바꾼다. 고정 Svelte의 `selectTextOnFocus` 기본값은 `false`다. `true`를 명시하면 포커스를 받은 다음 기존 텍스트를 선택한다.
+- 입력칸마다 탭 정지이며 비밀번호는 Enter나 Space로 보이기를 바꾼다. 한 줄 입력과 비밀번호는 포커스를 받을 때 기존 텍스트를 선택한다. 여러 줄은 자동 선택하지 않는다.
 - 라벨, 도움말, 오류 메시지는 보조 기술에 연결되어 낭독된다.
 
 ## 공용 입력 전체 계약 이식(2026-10-28)
 
 동작은 고정 `carbon-components-svelte` 0.113.1의 `src/TextInput/` 아래 `TextInput`, `PasswordInput`, `TextInputSkeleton`, `FluidTextInputSkeleton`, `PasswordInputSkeleton` 소스·타입과 `field-status`, `form-reset`, `grapheme-count`, `PortalTooltip` 의존성을 기준으로 한다. 외형은 고정 `@carbon/styles` 1.118.0의 TextInput·FluidTextInput·Form SCSS와 공식 [사용 지침](https://www.carbondesignsystem.com/building-blocks/core/components/text-input/guidelines), [규격](https://www.carbondesignsystem.com/building-blocks/core/components/text-input/specifications), [접근성](https://www.carbondesignsystem.com/building-blocks/core/components/text-input/accessibility)을 대조했다. 두 공개 입력과 Skeleton은 Carbon Svelte를 실행 중 불러오지 않는다.
 
-- 공통 API는 `size` 기본 미지정과 `xs`·`sm`·`xl`, `value=""`, `placeholder=""`, `light=false`, `disabled=false`, `helperText=""`, `labelText=""`, `hideLabel=false`, 생성 ID, 선택적 `name`, `invalid=false`·`invalidText=""`, `warn=false`·`warnText=""`, `inline=false`, `readonly=false`, `fluid=false`, `selectTextOnFocus=false`다. `value`와 입력 DOM `ref`는 바인딩하며 `labelChildren` snippet은 레이블 내용을 대체한다.
+- 공통 API는 `size` 기본 미지정과 `xs`·`sm`·`xl`, `value=""`, `placeholder=""`, `light=false`, `disabled=false`, `helperText=""`, `labelText=""`, `hideLabel=false`, 생성 ID, 선택적 `name`, `invalid=false`·`invalidText=""`, `warn=false`·`warnText=""`, `inline=false`, `readonly=false`, `fluid=false`, `selectTextOnFocus=true`다. `value`와 입력 DOM `ref`는 바인딩하며 `labelChildren` snippet은 레이블 내용을 대체한다.
 - `TextInput`은 `maxCount`를 네이티브 `maxlength`와 grapheme 계수기에 연결한다. 계수기는 레이블이 있을 때 표시하며 네이티브 제한의 UTF-16 단위는 바꾸지 않는다. 예를 들어 `maxCount=2`에서 이모지 하나는 `1/2`로 표시되지만 UTF-16 두 단위를 차지하므로 추가 입력은 제한된다. `type="number"`의 값은 숫자이며 빈 입력은 `null`이다.
 - `TextInput`의 `oninput`·`onchange`는 문자열·숫자·`null`을 `CustomEvent.detail`로 전달한다. input 콜백에서는 갱신한 바인딩 값을 읽는다. `PasswordInput`의 같은 콜백은 네이티브 이벤트를 그대로 받고 input 콜백은 원본처럼 바인딩 갱신 전에 호출된다.
 - `PasswordInput`은 `bind:type="password" | "text"`, `showPasswordLabel="Show password"`, `hidePasswordLabel="Hide password"`, `tooltipPosition="bottom"`, `tooltipAlignment="end"`, 선택적 `portalTooltip`을 제공한다. 읽기 전용에서도 보기·숨기기를 할 수 있으며 비활성에서는 버튼도 비활성이다. 인라인 Tooltip은 네 방향과 세 정렬을 지원한다. 포털은 고정판처럼 `top`만 위쪽이고 나머지는 아래쪽으로 요청한다. `portalTooltip`을 생략하면 Modal 문맥을 따른다.

@@ -4,7 +4,7 @@
 
 ## 원본 선택
 
-**공식 웹을 우선한다.** 아래 부품 표의 세부 수치·조합에는 고정 구현의 비교값도 포함된다. 웹에서 정한 조건과 나눠 확인한다.
+**판정 기준은 공식 웹이다.** 최신 [검토 결과](audit-web-shell.md)를 따른다. 아래 부품 표의 세부 수치·조합에는 고정 구현의 비교값도 포함된다. 웹에서 정한 조건과 나눠 확인한다.
 
 - **규격**. 헤더 높이는 48px, 메뉴와 전역 도구의 조작 영역은 각각 48×48px이다. 제품명은 14px·600, 접두어와 탐색은 14px·400이다. 전역 도구는 기본 `icon-secondary`, 호버·누름·선택은 `icon-primary`다. 현재 링크와 열린 하위 메뉴의 부모는 다른 상태다.
 - **조작**. 첫 Tab에서 본문 건너뛰기가 나타나고, 링크는 Enter, 아이콘 버튼은 Enter·Space로 실행한다. 아이콘만 있는 버튼은 마우스를 올리거나 포커스를 주면 이름이 보여야 한다. 하위 메뉴 제목은 이동 없이 열고 닫는다. 항목 선택과 바깥 클릭도 닫기를 검사한다. [오른쪽 전환 패널](https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-right-panel/accessibility)은 링크 실행·Escape·버튼 재실행으로 닫는다.
@@ -18,7 +18,7 @@
 | [styles 1.118.0](https://github.com/carbon-design-system/carbon/tree/571cd549545dd156e11f06fd046eb14efa6a61c3/packages/styles/scss/components/ui-shell)                                                                                                                                                                               | 테마별 토큰, 선택자 우선순위, 크기와 모션. 이 버전의 배포 패키지에서 확인한 커밋은 `571cd54`다.               |
 | [carbon-components-svelte 0.113.1](../references/carbon-reference/node_modules/carbon-components-svelte/src/UIShell/)과 [동봉 CSS](../references/carbon-reference/node_modules/carbon-components-svelte/css/all.css)                                                                                                                  | 공개 속성, 슬롯, 바인딩, 이벤트와 Svelte 전용 조합. 로컬 원본은 패키지 루트에서 `npm run setup`으로 설치한다. |
 
-IBM의 기본 전역 도구는 아이콘 버튼이다. 이름이 표시되는 탐색 링크, 일반 Ghost 버튼, 메뉴 버튼과 자동 패널 버튼은 각각 다른 비교 대상이다. IBM에 대응하는 조합이 없으면 Svelte 원본과 대조하고 그 범위를 표시한다. 원본에서도 발생하는 문제와 이식 중 생긴 문제를 구분한다.
+IBM의 기본 전역 도구는 아이콘 버튼이다. 이름이 표시되는 탐색 링크, 일반 Ghost 버튼, 메뉴 버튼과 자동 패널 버튼은 각각 다른 비교 대상이다. 공식 웹에 대응하는 조합이 없으면 미확인으로 기록한다. 원본에서도 발생하는 문제와 이식 중 생긴 문제를 구분한다.
 
 ## 공통 검사 방법
 

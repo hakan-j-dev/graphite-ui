@@ -35,8 +35,8 @@ test("부품 고유 전환점·글자·로딩 모션은 원본 값을 생성하�
   const snapshot = await createSnapshot();
   const css = generateRuntimeCss(snapshot);
   assert.deepEqual(snapshot.componentStyles.variants, {
-    "accordion-content-medium": "(width >= 480px)",
-    "accordion-content-wide": "(width >= 640px)",
+    "accordion-content-medium": "@container accordion (width >= 420px)",
+    "accordion-content-wide": "@container accordion (width >= 640px)",
     "box-hide-above-lg": "(width >= 82rem)",
     "box-hide-above-md": "(width >= 66rem)",
     "box-hide-above-sm": "(width >= 42rem)",
@@ -75,7 +75,7 @@ test("부품 고유 전환점·글자·로딩 모션은 원본 값을 생성하�
   );
   assert.match(
     css["foundations.css"],
-    /@custom-variant accordion-content-medium \(@media \(width >= 480px\)\);/,
+    /@custom-variant accordion-content-medium \(@container accordion \(width >= 420px\)\);/,
   );
   assert.match(css["type.css"], /@utility type-tree-node-label/);
   assert.match(css["type.css"], /@utility type-loading-small/);

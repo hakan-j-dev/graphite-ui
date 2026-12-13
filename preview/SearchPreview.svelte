@@ -19,7 +19,7 @@
   let customLabel = $state(false);
   let skeleton = $state(false);
   let cancelReset = $state(false);
-  let size = $state<SearchSize>("xl");
+  let size = $state<SearchSize | undefined>();
   let debounce = $state(0);
   let expanded = $state(false);
   let expandableValue = $state<SearchValue>("");
@@ -93,9 +93,10 @@
       >{/each}
     <label
       >검색 크기<select aria-label="검색 크기" bind:value={size}
-        ><option value="xs">xs</option><option value="sm">sm</option><option
-          value="lg">lg</option
-        ><option value="xl">xl</option></select
+        ><option value={undefined}>기본</option><option value="xs">xs</option
+        ><option value="sm">sm</option><option value="lg">lg</option><option
+          value="xl">xl</option
+        ></select
       ></label
     >
     <label

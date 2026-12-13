@@ -19,6 +19,7 @@
     class: className,
     ...rest
   }: SelectableTagProps = $props();
+  const showIcon = $derived(size !== "sm" && (Icon || iconChildren));
   const generatedId = $props.id();
 </script>
 
@@ -34,7 +35,8 @@
   class={[
     tagBase,
     tagSizes[size],
-    "cf-selectable-tag px-03 border cursor-pointer focus:outline-2 focus:outline-solid focus:outline-focus focus:outline-offset-1 [@media(any-hover:hover)]:enabled:hover:outline-none",
+    size === "lg" ? "px-04" : "px-03",
+    "cf-selectable-tag border cursor-pointer focus:outline-2 focus:outline-solid focus:outline-focus focus:outline-offset-1 [@media(any-hover:hover)]:enabled:hover:outline-none",
     disabled
       ? "border-border-disabled bg-layer text-text-disabled cursor-not-allowed shadow-none"
       : [
@@ -48,7 +50,7 @@
             ? "[@media(any-hover:hover)]:enabled:hover:bg-layer-selected-inverse"
             : "[@media(any-hover:hover)]:enabled:hover:bg-layer-hover",
         ],
-    (Icon || iconChildren) && "ps-02",
+    showIcon && (size === "lg" ? "ps-03" : "ps-02"),
     className,
   ]}
   onclick={(event) => {
@@ -58,7 +60,7 @@
     onchange?.(new CustomEvent("change", { detail: { selected } }));
   }}
 >
-  {#if Icon || iconChildren}<div
+  {#if showIcon}<div
       class="cf-tag-custom-icon [&_svg]:fill-current me-02 flex size-05 shrink-0 items-center justify-center"
     >
       {#if iconChildren}{@render iconChildren()}{:else if Icon}<Icon />{/if}

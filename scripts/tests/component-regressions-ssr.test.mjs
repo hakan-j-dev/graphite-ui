@@ -626,11 +626,10 @@ test("HeaderBar와 HeaderName은 네이티브 속성과 콘텐츠를 공개 요�
   assert.match(name, /<span>CareFlow<\/span>/);
 });
 
-test("HeaderMenuButton은 활성 상태의 ARIA와 시각 강조를 따로 제어한다", async () => {
+test("HeaderMenuButton은 열림을 알리고 선택 표시를 적용하지 않는다", async () => {
   for (const props of [
     { isActive: false },
     { isActive: true },
-    { isActive: true, highlightActive: false },
     { isActive: true, "aria-expanded": false },
   ]) {
     const label = props.isActive ? "메뉴 닫기" : "메뉴 열기";
@@ -647,10 +646,8 @@ test("HeaderMenuButton은 활성 상태의 ARIA와 시각 강조를 따로 제�
       attrs["aria-expanded"],
       String(props["aria-expanded"] ?? props.isActive),
     );
-    assert.equal(
-      "data-active" in attrs,
-      props.isActive && props.highlightActive !== false,
-    );
+    assert.equal("data-active" in attrs, false);
+    assert.doesNotMatch(attrs.class, /data-active:|bg-layer/);
   }
 });
 

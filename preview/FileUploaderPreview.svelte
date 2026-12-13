@@ -233,7 +233,6 @@
       bind:files={dropFiles}
       bind:ref={dropRef}
       name="dropped"
-      multiple
       {disabled}
       maxFileSize={32}
       preventDuplicate
@@ -257,6 +256,7 @@
   <button class={action} onclick={() => (dropFiles = [])}>드롭 비우기</button>
   <FileUploaderDropContainer
     data-testid="single-drop"
+    multiple={false}
     bind:files={singleFiles}
     labelText="단일 드롭"
     onadd={(event) => log("single-add", event.detail)}

@@ -206,6 +206,7 @@
       />
       <RangeSlider
         id="range-basic"
+        correctionText="허용 범위에서 가장 가까운 값으로 조정했습니다."
         labelText="기본 범위 값"
         ariaLabelInput="범위 최솟값"
         ariaLabelInputUpper="범위 최댓값"

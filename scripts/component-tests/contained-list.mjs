@@ -28,6 +28,12 @@ export default async function checkContainedList(page) {
           .getAttribute("aria-labelledby")) === null,
         "제목 없는 목록",
       );
+      assert(
+        (await page
+          .getByTestId("contained-empty")
+          .getAttribute("data-size")) === "lg",
+        "기본 크기",
+      );
       for (const kind of ["on-page", "disclosed"]) {
         await page.getByLabel("목록 종류").selectOption(kind);
         for (const [size, height] of [
@@ -44,15 +50,17 @@ export default async function checkContainedList(page) {
             line: getComputedStyle(node).lineHeight,
           }));
           assert(
-            css.height === height && css.font === "14px" && css.line === "20px",
+            css.height === (kind === "disclosed" ? 48 : height) &&
+              css.font === "14px" &&
+              css.line === "20px",
             `${kind}/${size} 원본 행 규격 ${JSON.stringify(css)}`,
           );
           assert(
             (await main
               .locator(".cf-contained-list-header")
               .evaluate((node) => node.getBoundingClientRect().height)) ===
-              (kind === "disclosed" ? 32 : height),
-            "고정 SCSS 머리글 높이",
+              (kind === "disclosed" ? 32 : Math.min(48, height)),
+            "웹 크기 표 머리글 높이",
           );
         }
       }

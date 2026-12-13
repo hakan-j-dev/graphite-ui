@@ -1,13 +1,14 @@
 # 아코디언(Accordion)
 
+[2026-12-14 웹 기준 점검](../audit-web-content.md)에 현재 판정과 변경 근거를 정리했다. 아래 고정 구현 비교는 이전 이식 기록이다.
+
 2026-10-28에 공식 [사용 지침](https://www.carbondesignsystem.com/building-blocks/core/components/accordion/guidelines), [규격](https://www.carbondesignsystem.com/building-blocks/core/components/accordion/specifications), [접근성](https://www.carbondesignsystem.com/building-blocks/core/components/accordion/accessibility), [Svelte API와 예시](https://svelte.carbondesignsystem.com/components/Accordion.md)를 직접 확인했다. 디자인 문서의 갱신일은 2026-09-09다. 온라인 문서와 설치한 패키지의 버전은 구분한다.
 
 내용에 포커스가 있을 때 외부에서 항목을 닫으면 다음 프레임에 제목 버튼으로 포커스를 돌린다. 이미 다른 요소로 이동했거나 항목이 비활성화된 경우에는 이동하지 않는다.
 
 ## 기준과 구현
 
-- 동작 기준은 `carbon-components-svelte` 0.113.1의 `Accordion.svelte`, `AccordionItem.svelte`, `AccordionSkeleton.svelte`다. 열림 문맥, 그룹·개별 비활성, 지연 마운트와 이벤트 경로를 대조했다.
-- 외형 기준은 고정한 `@carbon/styles` 1.118.0의 `scss/components/accordion/_accordion.scss`다. 제목·아이콘·내용·테두리, 상태, Flush와 RTL을 이식한다. 원본 `SkeletonText`의 막대와 로딩 모션도 함께 구현한다.
+- 동작과 외형은 공식 웹의 사용 지침·규격·접근성을 따른다.
 - 실행 코드는 `ui/Accordion.svelte`, `AccordionItem.svelte`, `AccordionSkeleton.svelte`다. Svelte 5 props·바인딩·snippet과 Tailwind를 사용하며 Carbon Svelte와 원본 CSS를 실행 의존성으로 가져오지 않는다. 앱에서 아직 쓰지 않는 공개 변형도 제공한다.
 - 기본 크기는 원본 `md`다. Svelte의 기존 `xl`은 v11의 `lg`와 같은 크기로 유지하고, 온라인 Svelte API의 `md`·`lg` 별칭도 받는다. 공통 글자·색상·간격·모션은 [기초 규격](../foundations.md)을 따른다.
 
@@ -32,7 +33,7 @@
 
 ## 원본 버전 차이와 구현 수단
 
-현재 온라인 사양의 본문 여백 표와 고정 SCSS의 특수 전환점은 값이 다르다. 실행 기준은 고정 SCSS이며, 원본에서 추출한 `accordion-content-medium`·`accordion-content-wide` 변형을 사용한다. 전환점이나 값을 이 컴포넌트에서 재정의하지 않는다. 추출과 검사 기준은 [기초 규격](../foundations.md)을 따른다.
+[공식 여백 사양](https://www.carbondesignsystem.com/building-blocks/core/components/accordion/specifications#margin-right)에 따라 아코디언 너비가 420px 미만이면 본문 끝 여백 16px, 420px부터 64px, 640px부터 25%다. 제목은 끝 아이콘과 겹치지 않도록 아이콘 영역을 확보한다. 640px 경계는 표의 초과 기호와 본문의 이상 표현이 달라 본문을 적용했다.
 
 고정 Svelte는 내용을 직접 감싸고 구형 CSS의 펼침 상태 클래스를 사용한다. 이식본은 v11의 별도 wrapper 구조를 사용하고, 펼침·접힘은 같은 원본 시간·곡선을 Web Animations API로 실제 내용 높이에 적용한다. 끝나면 고정 높이를 제거해 내용과 화면 크기 변경을 자연스럽게 따른다. `onanimationend`는 네이티브 CSS 애니메이션 이벤트를 전달하는 API이며 Web Animations의 완료 이벤트를 인위적으로 만들어 발행하지 않는다.
 
@@ -44,6 +45,6 @@
 
 2026-10-28 실제 Chromium에서 기본 배율의 390·768·1280px와 `white`·`g100`을 각각 확인했다. 모든 조합에서 클릭, Enter·Space·Tab, 여러 항목 펼침, `single` 전환, 외부 `open` 제어, 그룹·개별 비활성, `bind:ref` 포커스, 지연 마운트와 입력 보존, 동적 항목 추가·제거, 중첩 문맥, 제목 snippet·접근성 이름, Skeleton 전환과 기본 항목 수를 조작했다. 모든 크기의 계산 높이와 긴 문구, 가로 넘침도 확인했다.
 
-원본 특수 전환점의 직전·경계인 479/480px와 639/640px에서 실제 본문 여백을 확인했다. RTL의 시작 여백, 동작 줄이기의 Skeleton 정지, 고대비의 포커스 윤곽선도 브라우저에서 확인했다. 자동 진단은 전체 tsconfig의 `svelte-check` 오류·경고 0개와 해당 파일의 ESLint 오류·경고 0개를 확인했다. 전체 저장소 검증은 이식 작업의 통합 검증 결과와 구분한다.
+컨테이너 너비를 419·420·479·480·639·640·641px로 바꾸어 제목과 본문 여백을 검사한다. RTL의 시작 여백, 동작 줄이기의 Skeleton 정지, 고대비의 포커스 윤곽선도 브라우저에서 확인했다. 자동 진단은 전체 tsconfig의 `svelte-check` 오류·경고 0개와 해당 파일의 ESLint 오류·경고 0개를 확인했다. 전체 저장소 검증은 이식 작업의 통합 검증 결과와 구분한다.
 
 물리 기기의 터치와 화면 낭독기 실사용은 이번 검증에 포함하지 않았다. 원본과 픽셀 단위 이미지 차이를 자동 비교한 결과도 아니다.

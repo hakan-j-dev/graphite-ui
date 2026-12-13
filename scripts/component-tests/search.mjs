@@ -27,6 +27,12 @@ export default async function checkSearch(page) {
         root = page.getByTestId("search-root");
       await input.waitFor();
       assert(
+        (await input.evaluate(
+          (node) => node.getBoundingClientRect().height,
+        )) === 40,
+        "기본 검색 높이",
+      );
+      assert(
         (await input.getAttribute("title")) === "네이티브 검색 속성" &&
           (await input.getAttribute("class")).includes("preview-search-input"),
         "네이티브 속성과 입력 class 전달",
@@ -288,7 +294,7 @@ export default async function checkSearch(page) {
       assert(
         await contained.evaluate((n) => {
           const css = getComputedStyle(n.closest(".cf-search"));
-          return css.position === "sticky" && css.top === "40px";
+          return css.position === "sticky" && css.top === "48px";
         }),
         "ContainedList의 헤더 아래 고정 검색",
       );

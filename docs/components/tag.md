@@ -1,10 +1,12 @@
 # Tag, SelectableTag와 TagSet
 
+[2026-12-14 웹 기준 점검](../audit-web-content.md)에 현재 판정과 변경 근거를 정리했다. 아래 고정 구현 비교는 이전 이식 기록이다.
+
 ## 원본과 적용 범위
 
 확인일: 2026-10-29. 공식 [사용 지침](https://www.carbondesignsystem.com/building-blocks/core/components/tag/guidelines), [규격](https://www.carbondesignsystem.com/building-blocks/core/components/tag/specifications), [접근성](https://www.carbondesignsystem.com/building-blocks/core/components/tag/accessibility)과 Svelte의 [Tag](https://svelte.carbondesignsystem.com/components/Tag), [TagSet](https://svelte.carbondesignsystem.com/components/TagSet), [TooltipDefinition](https://svelte.carbondesignsystem.com/components/TooltipDefinition)을 확인했다. 공개 계약은 고정 `carbon-components-svelte` **0.113.1**의 실제 소스와 타입을 따른다. 외형은 고정 `@carbon/styles` **1.118.0**의 Tag SCSS와 현재 테마를 사용하며, 고유 치수는 참고 환경에서 추출한 토큰으로 연결한다. 공통 규격은 [기초 규격](../foundations.md)을 따른다.
 
-공용 구현은 Svelte 5의 바인딩·snippet·콜백을 사용한다. 고정 Svelte 계약을 유지하며, 공식 AI 변형은 아래의 `decorator`·`slug` snippet으로 연결한다. React의 `as`·`text` 같은 별도 기본 계약은 추가하지 않는다.
+공용 구현은 Svelte 5의 바인딩·snippet·콜백을 사용한다. 공식 AI 변형은 아래의 `decorator`·`slug` snippet으로 연결한다. React의 `as`·`text` 같은 별도 기본 계약은 추가하지 않는다.
 
 ## Tag 공개 계약
 
@@ -15,7 +17,7 @@
 - `maxWidth`에서는 실제 라벨을 측정한다. v11의 기본 최대 너비도 같은 측정을 수행해 잘린 문구를 확인할 수 있게 한다. 잘린 일반·필터 라벨은 포털 `TooltipDefinition`을 사용하고, 링크·버튼은 중첩 버튼을 피하도록 네이티브 `title`을 사용한다. 기본 최대 너비 측정은 Svelte API와 v11 스타일을 연결하는 보정이다.
 - `TagSkeleton`은 세 크기와 네이티브 속성·마우스 이벤트를 제공한다. 공용 Skeleton 키프레임, 동작 줄이기와 Safari 보정을 유지한다. 필터 ×의 내부 포커스, 고대비 역상 포커스와 outline 색상의 경계 안쪽 hover도 원본을 따른다.
 
-React 1.118.0의 Tag는 `size="sm"`일 때 추가 아이콘을 생략한다. Graphite는 고정 Svelte의 계약을 유지해 이 크기에도 호출자가 지정한 아이콘을 표시한다.
+[웹 권고](https://www.carbondesignsystem.com/building-blocks/core/components/tag/guidelines)에 따라 작은 태그에서는 장식 아이콘을 생략한다. 닫기 버튼은 표시한다.
 
 ## AI 표시와 설명
 
@@ -31,7 +33,7 @@ React의 요소 타입 검사·복제는 Svelte의 snippet 문맥과 직접 자�
 
 `selected`는 양방향 바인딩이며 `aria-pressed`에 반영한다. click 뒤 상태를 토글하고 `onchange`에 `CustomEvent<{ selected: boolean }>`을 보낸다. 원본 순서대로 네이티브 `onclick`을 먼저 호출한다. Enter·Space는 네이티브 버튼으로 동작하며 `disabled`에서는 상태를 바꾸지 않고 탭 순서에서도 제외한다.
 
-`type`, `size`(`sm`·`default`), `disabled`, `icon`, `id`, `children`·`iconChildren` snippet과 네이티브 버튼 속성·이벤트를 제공한다. 기본 선택형은 v11의 표면·역상 선택·경계 토큰을 사용한다. 고정 Svelte의 `type`도 보존하며, 명시하면 v11의 해당 색상 규칙이 적용된다. 현재 공식 사용 지침의 선택형은 기본 핵심 색상을 권장하므로 새 사용처에서 색상형 분류와 선택 상태를 혼용하지 않는다. 이 부품은 원본처럼 TagSet에 항목을 등록하지 않는다.
+`type`, `size`(`sm`·`default`·`lg`), `disabled`, `icon`, `id`, `children`·`iconChildren` snippet과 네이티브 버튼 속성·이벤트를 제공한다. 기본 선택형은 v11의 표면·역상 선택·경계 토큰을 사용한다. 고정 Svelte의 `type`도 보존하며, 명시하면 v11의 해당 색상 규칙이 적용된다. 현재 공식 사용 지침의 선택형은 기본 핵심 색상을 권장하므로 새 사용처에서 색상형 분류와 선택 상태를 혼용하지 않는다. 이 부품은 원본처럼 TagSet에 항목을 등록하지 않는다.
 
 ## TagSet 공개 계약
 

@@ -156,10 +156,7 @@ export function sliderKeyboardValue(
     );
     return stops[nextIndex].value;
   }
-  const delta =
-    step *
-    (large ? (max - min) / step / stepMultiplier : SINGLE_STEP) *
-    direction;
+  const delta = step * (large ? stepMultiplier : SINGLE_STEP) * direction;
   return clampSlider(Math.round((value + delta) / step) * step, min, max);
 }
 

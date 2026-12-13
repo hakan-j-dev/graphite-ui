@@ -181,6 +181,19 @@
       bind:value={stepStart}
     />
     <output data-testid="start-value">{String(stepStart)}</output>
+    <form id="number-defaults">
+      <NumberInput id="implicit-number" name="default" labelText="기본값" />
+      <NumberInput
+        id="implicit-bounded-number"
+        name="bounded"
+        min={3}
+        labelText="최솟값 제한"
+      />
+      <NumberInput name="even" min={0} step={2} labelText="짝수" />
+      <NumberInput name="zero" value={0} labelText="명시한 영" />
+      <NumberInput name="empty" allowEmpty labelText="빈 값 허용" />
+      <NumberInput name="null" value={null} labelText="명시한 빈 값" />
+    </form>
     <NumberInput labelText="빈 값 기본" id="default-number" min={3} value={5} />
   </section>
 

@@ -8,13 +8,11 @@
     lowContrast = $state(false),
     hideCloseButton = $state(false),
     closeOnEscape = $state(true),
-    hasFocus = $state(true),
     cancel = $state(false),
     titleVisible = $state(true),
     customRole = $state(false);
   let kind = $state<NotificationKind>("error");
   let count = $state(0),
-    calloutCount = $state(0),
     events = $state<string[]>([]);
   const kinds: NotificationKind[] = [
     "error",
@@ -37,7 +35,6 @@
     <label
       ><input type="checkbox" bind:checked={closeOnEscape} />Escape 닫기</label
     >
-    <label><input type="checkbox" bind:checked={hasFocus} />초기 포커스</label>
     <label><input type="checkbox" bind:checked={cancel} />닫기 취소</label>
     <label><input type="checkbox" bind:checked={titleVisible} />제목 표시</label
     >
@@ -63,7 +60,6 @@
     {lowContrast}
     {hideCloseButton}
     {closeOnEscape}
-    {hasFocus}
     {kind}
     title={titleVisible ? "변경을 확인하세요" : ""}
     subtitle="계속하려면 내용을 확인하세요"
@@ -84,14 +80,12 @@
     <a href="#variant-target">본문 링크</a>
   </ActionableNotification>
   <Callout
-    {kind}
+    kind={kind === "error" || kind === "success" ? "info" : kind}
     {lowContrast}
     title="지정 전에 확인하세요"
     titleId="callout-title"
     subtitle="이 정보는 페이지에 계속 표시됩니다"
-    actionButtonLabel="안내 확인"
     statusIconDescription="안내 상태"
-    onactionbuttonclick={() => calloutCount++}
     data-testid="callout"
   >
     <a href="#variant-target" aria-describedby="callout-title">관련 안내</a>
@@ -102,7 +96,6 @@
     data-testid="variant-state">{JSON.stringify({
       open,
       count,
-      calloutCount,
       events,
     })}</pre>
 </section>

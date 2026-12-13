@@ -35,7 +35,7 @@ export type SelectableTagProps = Omit<
 > & {
   selected?: boolean;
   type?: TagType;
-  size?: "sm" | "default";
+  size?: TagSize;
   icon?: Component;
   iconChildren?: Snippet;
   children?: Snippet;

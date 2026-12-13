@@ -13,7 +13,7 @@
 
 <script lang="ts" generics="Value extends string = string">
   import { getContext, untrack } from "svelte";
-  import { readable, writable } from "svelte/store";
+  import { writable } from "svelte/store";
   import {
     structuredListContext,
     type CarbonStructuredListWrapperContext,
@@ -39,7 +39,6 @@
   const context = getContext<CarbonStructuredListWrapperContext | undefined>(
     structuredListContext,
   );
-  const multiple = context?.multiple ?? readable(false);
   const selectedValue =
     context?.selectedValue ??
     writable<StructuredListValue>(
@@ -48,13 +47,23 @@
   const update = context?.update ?? ((next: string) => selectedValue.set(next));
   const inputName = context?.inputName ?? writable("");
   if (initialChecked && context) untrack(() => update(value));
-  const isChecked = $derived(
-    $multiple
-      ? Array.isArray($selectedValue) && $selectedValue.includes(value)
-      : $selectedValue === value,
-  );
+  const isChecked = $derived($selectedValue === value);
   const groupName = $derived(name || $inputName);
   checked = untrack(() => isChecked);
+  const defaultChecked = untrack(() => isChecked);
+  $effect(() => {
+    const form = ref?.form;
+    if (!form) return;
+    function reset(event: Event) {
+      queueMicrotask(() => {
+        if (event.defaultPrevented) return;
+        if (context) context.resetSelection?.();
+        else selectedValue.set(initialChecked ? value : undefined);
+      });
+    }
+    form.addEventListener("reset", reset);
+    return () => form.removeEventListener("reset", reset);
+  });
   $effect.pre(() => {
     checked = isChecked;
   });
@@ -66,9 +75,10 @@
   data-checked={checked}
 >
   <input
-    type={$multiple ? "checkbox" : "radio"}
+    type="radio"
     tabindex={tabindex == null ? undefined : Number(tabindex)}
     {checked}
+    {defaultChecked}
     id={inputId}
     name={groupName}
     {title}
@@ -81,7 +91,7 @@
     ]}
     onclick={(event) => {
       onclick?.(event);
-      if (!event.defaultPrevented && context && !$multiple && isChecked)
+      if (!event.defaultPrevented && context && isChecked)
         selectedValue.set(undefined);
     }}
     onchange={(event) => {
@@ -91,14 +101,13 @@
     onkeydown={(event) => {
       onkeydown?.(event);
       if (event.defaultPrevented) return;
-      if (context && !$multiple && isChecked && event.key === " ") {
+      if (context && isChecked && event.key === " ") {
         event.preventDefault();
       } else if (event.key === "Enter") {
         event.preventDefault();
         ref?.click();
       } else if (
         context &&
-        !$multiple &&
         !event.altKey &&
         !event.ctrlKey &&
         !event.metaKey &&

@@ -127,8 +127,8 @@ export const fileButtonSizeClass: Record<FileButtonSize, string> = {
   small: "[--file-button-height:var(--cds-size-sm)]",
   field: "[--file-button-height:var(--cds-size-md)]",
   default: "[--file-button-height:var(--cds-size-lg)]",
-  lg: "[--file-button-height:var(--cds-size-xl)]",
-  xl: "[--file-button-height:var(--cds-size-2xl)]",
+  lg: "[--file-button-height:var(--cds-size-lg)]",
+  xl: "[--file-button-height:var(--cds-size-lg)]",
 };
 export const fileButtonKindClass: Record<FileButtonKind, string> = {
   primary:

@@ -181,9 +181,8 @@
     new Map(filteredItems.map((item, index) => [item.id, index])),
   );
   const menuItems = $derived(hideMode && open ? items : filteredItems);
-  const hasFluidMenuItems = $derived(
-    isFluid && !condensed && !effectivePortalMenu,
-  );
+  const hasFluidMenuItems = $derived(isFluid && !condensed);
+  const menuSize = $derived(isFluid ? "md" : (size ?? "md"));
   let fieldRef = $state<HTMLDivElement | null>(null);
   let fieldFocused = $state(false);
   let selectedItem = $state.raw<Item | undefined>(
@@ -219,7 +218,7 @@
       shouldVirtualize,
       virtualize,
       wrapOptions,
-      size,
+      size: menuSize,
       fluid: hasFluidMenuItems,
       scrollTop: listScrollTop,
     });
@@ -241,7 +240,7 @@
   });
   const appearance: ListBoxAppearance = $derived({
     ...defaultListBoxAppearance,
-    size: size ?? "md",
+    size: menuSize,
     open,
     disabled: !!disabled,
     invalid: showInvalid,
@@ -585,14 +584,14 @@
     event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement },
   ) {
     onfocus?.(event);
-    if (isFluid) fieldFocused = true;
+    fieldFocused = true;
     if (selectTextOnFocus && !disabled) void tick().then(() => ref?.select());
   }
   function handleNativeBlur(
     event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement },
   ) {
     onblur?.(event);
-    if (isFluid) fieldFocused = false;
+    fieldFocused = false;
     if (!open || !event.relatedTarget) return;
     if (
       fieldRef?.contains(event.relatedTarget as Node) ||
@@ -901,9 +900,7 @@
         }}
         style={menuState.isWindowed
           ? `max-height:${menuState.menuMaxHeight};overflow-y:auto`
-          : effectivePortalMenu
-            ? `max-height:${menuState.menuMaxHeight}`
-            : undefined}
+          : undefined}
       >
         {#if menuState.isVirtualized}<div
             style:height={`${menuState.totalHeight}px`}

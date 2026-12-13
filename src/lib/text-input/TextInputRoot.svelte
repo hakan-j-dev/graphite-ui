@@ -63,7 +63,7 @@
     inline = false,
     readonly = false,
     fluid = false,
-    selectTextOnFocus = false,
+    selectTextOnFocus = true,
     labelChildren,
     hidePasswordLabel = "Hide password",
     showPasswordLabel = "Show password",

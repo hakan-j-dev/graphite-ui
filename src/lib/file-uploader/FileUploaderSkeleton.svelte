@@ -44,7 +44,7 @@
   <div
     aria-hidden="true"
     class={[
-      "cf-file-button-skeleton overflow-hidden inline-(--cds-file-uploader-skeleton-button-size) min-block-size-lg",
+      "cf-file-button-skeleton overflow-hidden inline-(--cds-file-uploader-skeleton-button-size) min-block-size-md",
       skeletonBaseClass,
     ]}
   >

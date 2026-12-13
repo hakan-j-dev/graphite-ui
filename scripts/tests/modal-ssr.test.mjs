@@ -305,7 +305,7 @@ test("Modal 계열의 서버 계약은 고정 Svelte 원본과 같다", async (t
       );
     }
     await t.test(
-      "모바일 네 행동은 서버에서도 기존 DOM 순서와 종류를 유지한다",
+      "모달의 네 행동은 좁은 화면에서도 입력 순서와 버튼별 종류를 바꾸지 않는다",
       () => {
         const Fixture = fixtureFiles.modal.at(-1);
         const html = render(Fixture, {
@@ -335,20 +335,21 @@ test("Modal 계열의 서버 계약은 고정 Svelte 원본과 같다", async (t
           actions.map((raw) => raw.match(/\bdata-button-kind="([^"]+)"/)?.[1]),
           ["ghost", "danger-tertiary", "secondary", "danger"],
         );
-        const [cancel, disabledAction, otherAction, main] = actions;
+        // https://www.carbondesignsystem.com/building-blocks/core/components/modal/specifications#button-structure
+        // 웹 규격은 1~3개를 다룬다. 4개는 별도 모바일 순서·색 규칙 없이 같은 버튼 묶음을 사용한다.
         assert.match(
           html,
-          /cf-button-group[^"]* col-span-4 [^"]*mobile:grid-flow-row mobile:grid-cols-1 mobile:auto-rows-auto/,
+          /cf-button-group[^"]*grid-flow-col auto-cols-fr[^"]* col-span-4 /,
         );
-        assert.doesNotMatch(html, /mobile:col-start-|mobile:col-span-/);
-        assert.match(html, /mobile:\*:order-2/);
-        assert.match(cancel, /order-3/);
-        assert.match(cancel, /bg-button-secondary!/);
-        assert.match(disabledAction, /data-button-disabled="true"/);
-        assert.match(disabledAction, /text-text-disabled!/);
-        assert.match(otherAction, /text-link-primary!/);
-        assert.match(main, /order-1/);
-        assert.match(main, /text-button-danger-secondary!/);
+        assert.doesNotMatch(
+          html,
+          /mobile:(?:col-start-|col-span-|grid-flow-row|grid-cols-1|auto-rows-auto|\*:order-)/,
+        );
+        for (const action of actions) {
+          assert.doesNotMatch(action, /\border-\d+|(?:bg|text|border)-[\w-]+!/);
+        }
+        assert.match(actions[1], /data-button-disabled="true"/);
+        assert.match(actions[3], /data-modal-primary/);
       },
     );
   } finally {

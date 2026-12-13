@@ -169,38 +169,17 @@ export default async function checkModal(page) {
     const count = secondaryCount + 1;
     const detail = `행동 ${count}개의 배치 (${width}px) ${JSON.stringify(rows)}`;
     assert(rows.length === count, detail);
-    if (count === 3 || width >= MOBILE_BREAKPOINT_PX) {
-      const columnWidth = frame.width / 4;
-      assert(
-        frame.height >= FOOTER_ROW_PX &&
-          rows.every(
-            (row, index) =>
-              near(row.x, frame.x + (4 - count + index) * columnWidth) &&
-              near(row.y, frame.y) &&
-              near(row.width, columnWidth) &&
-              row.height === frame.height,
-          ),
-        detail,
-      );
-      return;
-    }
-    const cancel = rows[0];
-    const main = rows.at(-1);
-    const actions = rows.slice(1, -1);
-    const visualOrder = [main, ...actions, cancel];
+
+    const columnWidth = frame.width / 4;
     assert(
-      rows.map((row) => row.text).join() === "임시 저장,나중에,계속,저장" &&
-        cancel.kind === "ghost" &&
-        main.kind === "primary" &&
-        actions.every((row) => row.kind === "secondary") &&
-        visualOrder.every(
+      frame.height >= FOOTER_ROW_PX &&
+        rows.every(
           (row, index) =>
-            near(row.x, frame.x) &&
-            near(row.y, frame.y + index * FOOTER_ROW_PX) &&
-            near(row.width, frame.width) &&
-            row.height === FOOTER_ROW_PX,
-        ) &&
-        frame.height === count * FOOTER_ROW_PX,
+            near(row.x, frame.x + (4 - count + index) * columnWidth) &&
+            near(row.y, frame.y) &&
+            near(row.width, columnWidth) &&
+            row.height === frame.height,
+        ),
       detail,
     );
   }
@@ -226,9 +205,9 @@ export default async function checkModal(page) {
   }
   async function checkMobileFooterStates() {
     const [cancel, , action] = await secondary.all();
-    assert(await active(primary), "모바일 스택의 주 행동 초기 포커스");
+    assert(await active(primary), "모바일 푸터의 주 행동 초기 포커스");
     await page.keyboard.press("Shift+Tab");
-    assert(await active(action), "모바일 스택의 역방향 Tab은 DOM 순서를 따름");
+    assert(await active(action), "모바일 푸터의 역방향 Tab은 DOM 순서를 따름");
     await captureReady(footer);
     await checkButtonColors(action, { borderTopColor: "focus" });
     assert(
@@ -239,13 +218,10 @@ export default async function checkModal(page) {
     await closeButton.focus();
     await surface.locator("h3").hover();
     await captureReady(footer);
-    await checkButtonColors(cancel, {
+    await checkButtonColors(cancel, { color: "link-primary" });
+    await checkButtonColors(action, {
       backgroundColor: "button-secondary",
       color: "text-on-color",
-    });
-    await checkButtonColors(action, {
-      color: "link-primary",
-      borderTopColor: "border-subtle",
     });
     const padded = await primary.evaluate((node) => {
       const style = getComputedStyle(node);
@@ -263,11 +239,15 @@ export default async function checkModal(page) {
     assert(padded, "모바일 아이콘 여백과 글자색을 따르는 아이콘 채움");
     await action.hover();
     await captureReady(footer);
-    await checkButtonColors(action, { backgroundColor: "layer-hover" });
+    await checkButtonColors(action, {
+      backgroundColor: "button-secondary-hover",
+    });
     await page.mouse.down();
     try {
       await captureReady(footer);
-      await checkButtonColors(action, { backgroundColor: "layer-active" });
+      await checkButtonColors(action, {
+        backgroundColor: "button-secondary-active",
+      });
       await surface.locator("h3").hover();
     } finally {
       await page.mouse.up();
@@ -669,19 +649,18 @@ export default async function checkModal(page) {
         await openSource();
         assert(
           await active(secondary.nth(1)),
-          "모바일 스택의 위험 모달은 기존 secondary 종류에 초기 포커스",
+          "모바일 푸터의 위험 모달은 secondary 종류에 초기 포커스",
         );
-        await checkButtonColors(primary, { color: "button-danger-secondary" });
+        await checkButtonColors(primary, {
+          backgroundColor: "button-danger-primary",
+        });
         await closeSource();
         await setting("주 행동 비활성").check();
         await openSource();
-        await checkButtonColors(primary, { color: "text-disabled" });
-        assert(
-          (await primary.evaluate(
-            (node) => getComputedStyle(node).backgroundColor,
-          )) === "rgba(0, 0, 0, 0)",
-          "모바일 비활성 액션의 배경은 투명",
-        );
+        await checkButtonColors(primary, {
+          color: "text-on-color-disabled",
+          backgroundColor: "button-disabled",
+        });
         await closeSource();
         await setting("주 행동 비활성").uncheck();
         await setting("위험 모달").uncheck();

@@ -1,7 +1,7 @@
 import type { Component } from "svelte";
 import type { Readable, Writable } from "svelte/store";
 
-export type StructuredListValue = string | string[] | undefined;
+export type StructuredListValue = string | undefined;
 export type StructuredListIcon = Component<{ class?: string }>;
 export type StructuredListSortDirection = "none" | "ascending" | "descending";
 export type StructuredListCellTranslationId =
@@ -10,9 +10,9 @@ export type StructuredListCellTranslationId =
 // 원본의 store 문맥은 외부 자식 부품과 독립 사용도 지원한다.
 export type CarbonStructuredListWrapperContext<Value extends string = string> =
   {
-    selectedValue: Writable<Value | Value[] | undefined>;
+    selectedValue: Writable<Value | undefined>;
     update(value: Value): void;
-    multiple: Readable<boolean>;
+    resetSelection?(): void;
     selection: Readable<boolean>;
     icon: Readable<StructuredListIcon>;
     inputName: Writable<string>;

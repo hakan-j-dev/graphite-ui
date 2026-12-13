@@ -13,7 +13,7 @@
   let loading = $state(false);
   let clicks = $state(0);
   let linkClicks = $state(0);
-  let selected = $state(false);
+  let current = $state(false);
   let actionRef = $state<HTMLButtonElement | HTMLAnchorElement | null>(null);
   let linkRef = $state<HTMLAnchorElement | null>(null);
 </script>
@@ -31,7 +31,9 @@
     <label><input type="checkbox" bind:checked={badgeVisible} />배지 표시</label
     >
     <label><input type="checkbox" bind:checked={loading} />도구 처리 중</label>
-    <label><input type="checkbox" bind:checked={selected} />선택한 링크</label>
+    <label
+      ><input type="checkbox" bind:checked={current} />현재 페이지 표시</label
+    >
   </div>
   <output class="block wrap-anywhere" data-testid="header-action-events"
     >{JSON.stringify({ clicks, linkClicks })}</output
@@ -100,7 +102,7 @@
     <HeaderPanelLinks>
       <HeaderPanelLink
         href="#first"
-        isSelected={selected}
+        aria-current={current ? "page" : undefined}
         data-testid="header-panel-first">첫째 링크</HeaderPanelLink
       >
       <HeaderPanelDivider>관련 서비스</HeaderPanelDivider>

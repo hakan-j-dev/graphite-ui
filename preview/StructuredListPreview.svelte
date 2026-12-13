@@ -30,8 +30,8 @@
     },
   ];
   let rows = $state([...initialRows]);
-  let selected = $state<string | string[] | undefined>("alpha");
-  let multiple = $state(false);
+  let selected = $state<string | undefined>("alpha");
+
   let selection = $state(true);
   let condensed = $state(false);
   let flush = $state(false);
@@ -53,14 +53,14 @@
     };
   } | null>(null);
   let clearCount = $state(0);
-  let changeDetails = $state<(string | string[])[]>([]);
+  let changeDetails = $state<string[]>([]);
   let nativeChanges = $state(0);
   let nativeKeydowns = $state(0);
   let cellClicks = $state(0);
   let rootClicks = $state(0);
   let sortedEvents = $state<StructuredListSortDirection[]>([]);
   let submitted = $state<string[]>([]);
-  let initialCheckedValue = $state<string | string[] | undefined>();
+  let initialCheckedValue = $state<string | undefined>();
   let standaloneChecked = $state(false);
   let standaloneRef = $state<HTMLInputElement | null>(null);
   let skeletonRows = $state(5);
@@ -95,11 +95,6 @@
       <Button
         expressive={true}
         layout="inline"
-        onclick={() => (multiple = !multiple)}>다중 선택 전환</Button
-      >
-      <Button
-        expressive={true}
-        layout="inline"
         onclick={() => (selection = !selection)}>선택 의미 전환</Button
       >
       <Button
@@ -113,8 +108,7 @@
       <Button
         expressive={true}
         layout="inline"
-        onclick={() => (selected = multiple ? ["beta"] : "beta")}
-        >외부 값 beta</Button
+        onclick={() => (selected = "beta")}>외부 값 beta</Button
       >
       <Button
         expressive={true}
@@ -196,7 +190,6 @@
     >
       <StructuredList
         bind:selected
-        {multiple}
         {selection}
         {condensed}
         {flush}

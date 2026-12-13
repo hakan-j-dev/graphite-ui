@@ -112,7 +112,6 @@
       bind:ref={hamburger}
       label={hamburgerLabel}
       isActive={isSideNavOpen}
-      highlightActive={false}
       iconMenu={IconMenu}
       iconClose={IconClose}
       onclick={() => {

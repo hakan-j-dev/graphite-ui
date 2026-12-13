@@ -1,5 +1,7 @@
 # ComboBox
 
+2026-12-14 [공식 웹 재검토](../audit-web-inputs.md)에 따라 포털 사용과 관계없이 일반 선택지는 필드 높이, 유동형은 64px, 유동형의 `condensed`는 40px을 쓴다.
+
 2026-10-29에 [공식 Dropdown 사용 지침](https://www.carbondesignsystem.com/building-blocks/core/components/dropdown/guidelines), [규격](https://www.carbondesignsystem.com/building-blocks/core/components/dropdown/specifications), [접근성](https://www.carbondesignsystem.com/building-blocks/core/components/dropdown/accessibility)을 확인했다. 공개 속성과 동작은 고정 `carbon-components-svelte` **0.113.1**의 ComboBox·Skeleton 두 개와 타입·폼·가상 목록·탐색 유틸, 외형은 `@carbon/styles` **1.118.0**의 ComboBox·ListBox·Fluid 규격을 따른다. AI 장식은 고정 `@carbon/react` **1.118.0** 원본과 대조한다.
 
 ComboBox는 목록을 검색하며 하나를 고르는 입력이다. 정해진 목록만 고르는 [Dropdown](dropdown.md), 여러 값을 고르는 MultiSelect와 값의 의미를 합치지 않는다. 공통 규격은 [기초](../foundations.md), 입력 순서는 [입력 흐름](../patterns.md)을 따른다.

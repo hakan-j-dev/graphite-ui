@@ -22,7 +22,7 @@
   let {
     kind = "on-page",
     labelText = "",
-    size = "md",
+    size = "lg",
     inset = false,
     hideLabel = false,
     id = generatedId,
@@ -33,6 +33,7 @@
     ...rest
   }: ContainedListProps = $props();
   const labelId = $derived(`label-${id}`);
+  const rowSize = $derived(kind === "disclosed" ? "lg" : size);
   const heights = {
     sm: "[--cf-contained-row-height:var(--cds-spacing-07)]",
     md: "[--cf-contained-row-height:var(--cds-spacing-08)]",
@@ -46,7 +47,7 @@
   {...rest}
   class={[
     "cf-contained-list min-inline-0 inline-full",
-    heights[size],
+    heights[rowSize],
     inset
       ? "[--cf-contained-ruler-inset:var(--cds-spacing-05)]"
       : "[--cf-contained-ruler-inset:0px]",
@@ -54,7 +55,7 @@
     className,
   ]}
   data-kind={kind}
-  data-size={size}
+  data-size={rowSize}
 >
   {#if hideLabel && !action && (labelText || labelChildren)}
     <span id={labelId} class="sr-only">
@@ -65,7 +66,7 @@
       class={[
         "cf-contained-list-header sticky inset-bs-0 z-1 flex box-border items-center px-05",
         kind === "on-page"
-          ? "type-heading-compact-01 bg-layer-background text-text-primary border-be border-border-subtle block-(--cf-contained-row-height)"
+          ? "type-heading-compact-01 bg-layer-background text-text-primary border-be border-border-subtle block-(--cf-contained-row-height) max-block-09"
           : "type-label-01 bg-layer text-text-secondary block-07",
       ]}
     >

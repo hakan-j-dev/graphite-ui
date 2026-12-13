@@ -26,12 +26,12 @@ Carbon 공식 [사용 지침](https://www.carbondesignsystem.com/building-blocks
 | `HeaderActionLink`   | `linkIsActive`, `href`, `icon`·`iconChildren`, `bind:ref`와 네이티브 링크 속성·이벤트. 클릭을 전달하며 패널을 만들지 않는다.                                                                                                                                                 |
 | `HeaderAction`       | `bind:isOpen`, `icon`·`closeIcon`·`text`·`iconDescription`, `tooltipAlignment`, `bind:ref`, `transition`, `preventCloseOnClickOutside`, `id`, 네이티브 버튼 속성·이벤트와 `children`·`iconChildren`·`closeIconChildren`·`textChildren`. 아래 원본 자동 패널 계약을 제공한다. |
 | `HeaderPanelLinks`   | `children`을 목록에 배치한다. 원본처럼 추가 HTML 속성을 전달하는 API는 없다.                                                                                                                                                                                                 |
-| `HeaderPanelLink`    | `href`, `isSelected`, `children`·`bind:ref`, 네이티브 링크 속성과 이벤트. 선택되면 기본 `aria-current=page`를 연결하며 명시적인 네이티브 값이 우선한다.                                                                                                                      |
+| `HeaderPanelLink`    | `href`, `children`·`bind:ref`, 네이티브 링크 속성과 이벤트. 명시적인 `aria-current`는 접근성 정보로 전달한다.                                                                                                                                                                |
 | `HeaderPanelDivider` | 선택 `children`으로 묶음 제목을 표시하고 구분선은 항상 렌더링한다. 추가 HTML 속성 전달 API는 없다.                                                                                                                                                                           |
 
 `HeaderActionLink`와 `HeaderPanelLink`는 `_blank`에 기본 `noopener noreferrer`를 주며 명시적인 rel이 우선한다. 사용자 class·style과 네이티브 이벤트를 유지한다. 링크가 없는 상태도 고정 원본처럼 허용한다.
 
-온라인 지침은 오른쪽 패널 항목에 선택 상태를 두지 않지만 고정 Svelte의 HeaderPanelLink는 `isSelected`를 제공한다. 공개 API를 축소하지 않고 이 차이를 구분한다. 패널 목록의 고정 높이와 구분선 너비도 고정 원본을 따른다. 일반 본문 목록처럼 자동 높이로 바꾸지 않는다.
+[오른쪽 패널 지침](https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-right-panel/guidelines)은 현재 위치에도 선택 표시를 금지한다. 색상 규격의 Selected 행을 항목 상태로 적용하지 않는다.
 
 ### 원본 자동 패널
 

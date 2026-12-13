@@ -244,14 +244,19 @@
     "cf-ai-label-toggletip inline-block [--cds-popover-offset:var(--cds-ai-label-popover-offset)]",
     !autoAlign && "relative",
   ]}
-  onkeydown={onkeydown ?? keyboard}
+  onkeydown={(
+    event: KeyboardEvent & { currentTarget: EventTarget & HTMLElement },
+  ) => {
+    onkeydown?.(event);
+    if (!event.defaultPrevented) keyboard(event);
+  }}
   onfocusout={(
     event: FocusEvent & { currentTarget: EventTarget & HTMLElement },
   ) => {
     requestFocusClose(event);
     if (onfocusout) onfocusout(event);
     else if (onblur) onblur(event);
-    else focusout(event);
+    focusout(event);
   }}
   onmousedown={(
     event: MouseEvent & { currentTarget: EventTarget & HTMLElement },

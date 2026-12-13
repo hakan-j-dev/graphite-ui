@@ -1,4 +1,4 @@
-// 공식 React 고정판에서 Svelte로 옮긴 두 변형의 이름·행동·포커스를 확인한다.
+// 웹에서 정의한 두 변형의 이름·행동·포커스를 확인한다.
 export default async function checkNotificationVariants(page) {
   const assert = (value, message) => {
     if (!value) throw new Error(message);
@@ -52,12 +52,14 @@ export default async function checkNotificationVariants(page) {
       );
       assert(
         (await callout
-          .getByRole("button", { name: "안내 확인" })
+          .getByRole("link", { name: "관련 안내" })
           .getAttribute("aria-describedby")) === "callout-title",
-        "Callout 행동의 설명 연결",
+        "Callout 링크의 설명 연결",
       );
-      await callout.getByRole("button", { name: "안내 확인" }).click();
-      assert((await state()).calloutCount === 1, "Callout 행동");
+      assert(
+        (await callout.getByRole("button").count()) === 0,
+        "안내형은 자체 행동 없음",
+      );
       await button("행동 알림 열기").click();
       const action = button("내용 확인"),
         close = button("행동 알림 닫기");
@@ -216,7 +218,8 @@ export default async function checkNotificationVariants(page) {
         await page.getByLabel("알림 종류", { exact: true }).selectOption(kind);
         assert(
           (await actionable.getAttribute("data-kind")) === kind &&
-            (await callout.getAttribute("data-kind")) === kind,
+            (await callout.getAttribute("data-kind")) ===
+              (["success", "error"].includes(kind) ? "info" : kind),
           "원본 상태 종류",
         );
       }
@@ -227,23 +230,22 @@ export default async function checkNotificationVariants(page) {
           .textContent()) === "계속하려면 내용을 확인하세요",
         "제목이 없으면 설명으로 이름 연결",
       );
+      await button("외부에서 닫기").click();
       await option("일반 상태 역할").check();
+      await button("행동 알림 열기").click();
+      assert(
+        await actionable
+          .locator("[data-actionable-action]")
+          .evaluate((n) => document.activeElement === n),
+        "역할 변경 후 행동 포커스",
+      );
       await close.focus();
       await page.keyboard.press("Tab");
       assert(
         await actionable
           .getByRole("link", { name: "본문 링크" })
-          .evaluate((n) => document.activeElement !== n),
-        "다른 role은 포커스를 순환하지 않음",
-      );
-      await button("외부에서 닫기").click();
-      await option("초기 포커스").uncheck();
-      await button("행동 알림 열기").click();
-      assert(
-        await button("행동 알림 열기").evaluate(
-          (n) => document.activeElement === n,
-        ),
-        "hasFocus=false 초기 포커스 유지",
+          .evaluate((n) => document.activeElement === n),
+        "역할과 무관하게 포커스 순환",
       );
       await page.getByLabel("방향", { exact: true }).selectOption("rtl");
       assert(

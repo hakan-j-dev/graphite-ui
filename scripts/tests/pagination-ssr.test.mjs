@@ -154,6 +154,7 @@ test("Pagination 세 부품의 고정 Svelte 공개 계약과 슬롯을 서버�
     const { default: Nav } = await server.ssrLoadModule(
       join(root, "src/lib/pagination/PaginationNav.svelte"),
     );
+    assert.match(render(Nav).body, /data-pagination-nav-size="md"/);
     for (const size of ["sm", "md", "lg"]) {
       const result = paginationSemantic(
         render(Nav, { props: { size, total: 5, page: 3 } }).body,

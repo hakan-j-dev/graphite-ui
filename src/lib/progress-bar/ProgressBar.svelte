@@ -128,7 +128,7 @@
       />
     {/if}
     {#if valueText.trim() || valueChildren}
-      <span class="cf-progress-bar__value-text ml-auto text-text-secondary">
+      <span class="cf-progress-bar__value-text ms-auto text-text-secondary">
         {#if valueChildren}{@render valueChildren()}{:else}{valueText}{/if}
       </span>
     {/if}

@@ -399,7 +399,6 @@
       "@carbon/styles/scss/components/button/_mixins.scss",
       "@carbon/styles/scss/components/badge-indicator/_badge-indicator.scss",
       "carbon-components-svelte/css/white.css",
-      "@carbon/styles/scss/components/accordion/_accordion.scss",
       "@carbon/styles/scss/components/toggle/_toggle.scss",
       "carbon-components-svelte/css/white.css",
       "@carbon/styles/scss/components/code-snippet/_code-snippet.scss",
@@ -474,8 +473,8 @@
       }
     },
     "variants": {
-      "accordion-content-medium": "(width >= 480px)",
-      "accordion-content-wide": "(width >= 640px)",
+      "accordion-content-medium": "@container accordion (width >= 420px)",
+      "accordion-content-wide": "@container accordion (width >= 640px)",
       "box-hide-above-lg": "(width >= 82rem)",
       "box-hide-above-md": "(width >= 66rem)",
       "box-hide-above-sm": "(width >= 42rem)",

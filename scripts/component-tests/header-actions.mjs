@@ -162,7 +162,11 @@ export default async function checkHeaderActions(page) {
         (await first.getAttribute("aria-current")) === null,
         "초기 링크 상태",
       );
-      await checkbox("선택한 링크").check();
+      const background = () =>
+        first.evaluate((node) => getComputedStyle(node).backgroundColor);
+      const initial = await background();
+      await checkbox("현재 페이지 표시").check();
+      assert((await background()) === initial, "현재 위치에도 선택 배경 없음");
       assert(
         (await first.getAttribute("aria-current")) === "page",
         "선택된 페이지",
@@ -207,7 +211,7 @@ export default async function checkHeaderActions(page) {
         ),
         "패널 링크 포커스",
       );
-      await checkbox("선택한 링크").uncheck();
+      await checkbox("현재 페이지 표시").uncheck();
       await checkbox("활성 도구").uncheck();
       await page.mouse.move(0, 0);
       assert(

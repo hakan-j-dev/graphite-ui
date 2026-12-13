@@ -17,7 +17,7 @@ Tooltip 화살표의 고정 px 치수는 컴포넌트 CSS 변수로 연결해 �
 
 공통 역할과 척도는 [기초 규칙](../foundations.md)을 따른다. 고정 Svelte Button의 공개 속성과 named slot, ButtonSet·ButtonSkeleton·ActionSet·BadgeIndicator를 같은 구현에 이식했다. 메뉴 버튼은 별도 공식 범주로 [전체 이식 목록](../component-parity.md)에서 관리한다. 원본의 기본값을 공용 Button에 적용하고 기존 화면의 표현형 글자는 사용처에서 명시한다.
 
-아이콘 전용 버튼의 기본 툴팁 위치는 고정 `carbon-components-svelte` 0.113.1의 `bottom`을 유지한다. `@carbon/react` 1.118.0의 일반 Button은 `top`, 전역 헤더 도구는 `bottom`이다. 위치를 비교할 때 같은 `tooltipPosition`을 지정한다.
+[아이콘 설명 지침](https://www.carbondesignsystem.com/building-blocks/core/components/tooltip/accessibility)에 따라 아이콘 버튼의 이름은 포커스·호버에서 표시한다. 웹에서 모든 버튼에 공통인 방향은 확인하지 못했다. 기본 bottom은 패키지 배치값이다.
 
 ## 언제 쓰나
 

@@ -67,7 +67,7 @@
     loadingDescription?: string;
     badge?: Snippet;
     children?: Snippet<[{ props: ButtonNativeProps }]>;
-    // 이미 사용하는 화면의 배치 문맥과 명시적 IconButton 조합을 유지한다.
+    // 배치 방식과 children이 아이콘인 버튼을 구분한다.
     layout?: ControlLayout;
     hasIconOnly?: boolean;
     tooltipHighContrast?: boolean;

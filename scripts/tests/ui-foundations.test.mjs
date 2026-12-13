@@ -92,16 +92,24 @@ test("배경 gradient·크기의 정식 표기는 색상과 구분하고 직접�
 test("원본 부품 전환점은 생성한 변형만 제공하며 재정의와 임의 경계는 거부한다", () => {
   assert.equal(
     contract.componentVariants.get("accordion-content-medium"),
-    "accordion-content-medium (@media (width >= 480px))",
+    "accordion-content-medium (@container accordion (width >= 420px))",
   );
   assert.deepEqual(
     check(
-      '<div class="accordion-content-medium:pe-09 accordion-content-wide:pe-[25%]"></div>',
+      '<div class="accordion-content-medium:pe-10 accordion-content-wide:pe-[25%]"></div>',
     ),
     [],
   );
+  assert.deepEqual(
+    check(
+      '<ul class="@container/accordion"></ul>',
+      "src/lib/accordion/Accordion.svelte",
+    ),
+    [],
+  );
+  reject('<div class="@container/accordion"></div>', /컴포넌트 너비/);
   reject(
-    "@custom-variant accordion-content-medium (@media (width >= 480px));",
+    "@custom-variant accordion-content-medium (@container accordion (width >= 420px));",
     /생성한 컴포넌트 전환점/,
     "src/example.css",
   );

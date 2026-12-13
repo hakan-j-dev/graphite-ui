@@ -1,7 +1,6 @@
 <script lang="ts" module>
   export type {
     BreadcrumbSize,
-    BreadcrumbOrientation,
     BreadcrumbSeparator,
   } from "./breadcrumb-context.js";
 </script>
@@ -16,7 +15,6 @@
     breadcrumbRootClass,
     breadcrumbSeparatorValue,
     type BreadcrumbContext,
-    type BreadcrumbOrientation,
     type BreadcrumbSeparator,
     type BreadcrumbSize,
   } from "./breadcrumb-context.js";
@@ -27,7 +25,6 @@
     count?: number;
     labelText?: string;
     size?: BreadcrumbSize;
-    orientation?: BreadcrumbOrientation;
     separator?: BreadcrumbSeparator;
     children?: Snippet;
   };
@@ -37,7 +34,6 @@
     count = 3,
     labelText = "Breadcrumb",
     size = "md",
-    orientation,
     separator = "/",
     children,
     ...rest
@@ -57,20 +53,12 @@
 
 <!-- Copyright IBM Corp. 2018, 2026. Apache-2.0: LICENSE -->
 {#if skeleton}
-  <BreadcrumbSkeleton
-    {noTrailingSlash}
-    {count}
-    {size}
-    {orientation}
-    {separator}
-    {...rest}
-  />
+  <BreadcrumbSkeleton {noTrailingSlash} {count} {size} {separator} {...rest} />
 {:else}
   <nav aria-label={labelText} {...rest}>
     <ol
-      class={breadcrumbRootClass(size, orientation)}
+      class={breadcrumbRootClass(size)}
       data-size={size}
-      data-orientation={orientation ?? "auto"}
       data-no-trailing-slash={noTrailingSlash || undefined}
       style:--cf-breadcrumb-separator={breadcrumbSeparatorValue(separator)}
       style:--breadcrumb-duration={resolveDuration("fast-01")}

@@ -19,7 +19,7 @@ export type AccordionContext = {
 };
 
 export const accordionBase =
-  "cf-accordion m-0 inline-full list-none p-0 text-text-primary";
+  "cf-accordion @container/accordion m-0 inline-full list-none p-0 text-text-primary";
 export const accordionHeights = {
   sm: "min-block-07",
   md: "min-block-08",
@@ -35,4 +35,4 @@ export const accordionHeadingBase =
 export const accordionArrowBase =
   "cf-accordion-arrow size-05 shrink-0 basis-05 text-icon-primary outline-none transition-transform duration-(--cf-accordion-duration) ease-(--cf-accordion-easing) motion-reduce:transition-none";
 export const accordionContentBase =
-  "cf-accordion-content px-05 accordion-content-medium:pe-09 accordion-content-wide:pe-[25%] [&>p]:type-body-01";
+  "cf-accordion-content px-05 accordion-content-medium:pe-10 accordion-content-wide:pe-[25cqi] [&>p]:type-body-01";

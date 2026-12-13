@@ -5,7 +5,7 @@
   let {
     columns = 5,
     rows = 5,
-    size = undefined,
+    size = "md",
     zebra = false,
     showHeader = true,
     headers = [],
@@ -43,7 +43,7 @@
       aria-hidden="true"
     >
       <thead class="bg-layer-accent"
-        ><tr class={tableSizeClasses[size ?? "medium"]}
+        ><tr class={tableSizeClasses[size]}
           >{#each Array.from({ length: cols }, (_, index) => index) as col (col)}<th
               class="px-05"
               >{#if typeof headers[col] === "string"}{headers[
@@ -56,7 +56,7 @@
       ><tbody
         >{#each Array.from({ length: rows }, (_, index) => index) as row (row)}<tr
             class={[
-              tableSizeClasses[size ?? "medium"],
+              tableSizeClasses[size],
               zebra && row % ZEBRA_PERIOD === ZEBRA_ODD && "bg-layer-accent",
             ]}
             >{#each Array.from({ length: cols }, (_, index) => index) as col (col)}<td

@@ -26,7 +26,7 @@
   const uid = $props.id();
   let {
     status = "uploading",
-    size = "default",
+    size = "field",
     iconDescription,
     invalid = false,
     errorSubject = "",

@@ -27,7 +27,7 @@
 
   let {
     value = $bindable<SearchValue>(""),
-    size = "xl",
+    size = "lg",
     searchClass = "",
     skeleton = false,
     light = false,

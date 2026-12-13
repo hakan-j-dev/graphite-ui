@@ -3,7 +3,6 @@
 </script>
 
 <script lang="ts">
-  import NotificationActionButton from "./NotificationActionButton.svelte";
   import NotificationIcon from "./NotificationIcon.svelte";
   import { notificationColors } from "./notification.js";
   import {
@@ -11,9 +10,7 @@
     type CalloutProps,
   } from "./actionable-notification.js";
   let {
-    actionButtonLabel,
     children,
-    onactionbuttonclick,
     title = "",
     titleId,
     subtitle = "",
@@ -64,11 +61,5 @@
         </div>{/if}
       {@render children?.()}
     </div>
-  </div>
-  <div class="flex">
-    {#if actionButtonLabel}<NotificationActionButton
-        onclick={onactionbuttonclick}
-        aria-describedby={titleId}>{actionButtonLabel}</NotificationActionButton
-      >{/if}
   </div>
 </div>

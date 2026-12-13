@@ -13,6 +13,7 @@
   import { dismiss, isOutsideClick } from "../portal/portal.js";
   import {
     createShellNodeRegistry,
+    shellMenuOrder,
     headerNavItemClasses,
     type HeaderNavMenuProps,
     type CarbonHeaderNavMenuContext,
@@ -71,55 +72,30 @@
     event.preventDefault();
     expanded = !expanded;
   }
-  function keyboardFromContainer(event: KeyboardEvent) {
-    // 하위 링크의 Enter는 네이티브 click에서 한 번만 처리한다.
-    if (event.key === "Enter" && event.target === ref) {
-      event.stopPropagation();
-      expanded = !expanded;
-    }
-  }
   async function keyboard(
     event: KeyboardEvent & { currentTarget: EventTarget & HTMLAnchorElement },
   ) {
     onkeydown?.(event);
-    if (event.key === " ") {
+    if (event.key === " " || event.key === "Enter") {
       event.preventDefault();
       event.stopPropagation();
       const wasExpanded = expanded;
       expanded = !expanded;
       if (!wasExpanded && expanded && $menuItems.length > 0) {
         await tick();
-        $menuItems[0]?.focus();
-      }
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      if (!expanded && $menuItems.length > 0) {
-        await tick();
-        $menuItems[0]?.focus();
+        shellMenuOrder($menuItems)[0]?.focus();
       }
     } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       if (!expanded) expanded = true;
       await tick();
-      $menuItems[
+      shellMenuOrder($menuItems)[
         event.key === "ArrowDown" ? 0 : $menuItems.length - 1
       ]?.focus();
     } else if (event.key === "Escape") {
       event.preventDefault();
       await closeMenu("escape-key");
     }
-  }
-  // 원본 anchor의 네이티브 keydown과 부모 li의 버블 순서를 유지한다.
-  // Enter의 tick은 li가 열림을 토글하기 전에 진행하므로 트리거 포커스가 남는다.
-  function nativeKeyboard(node: HTMLAnchorElement) {
-    const handle = (event: KeyboardEvent) =>
-      void keyboard(
-        event as KeyboardEvent & {
-          currentTarget: EventTarget & HTMLAnchorElement;
-        },
-      );
-    node.addEventListener("keydown", handle);
-    return { destroy: () => node.removeEventListener("keydown", handle) };
   }
 </script>
 
@@ -134,11 +110,14 @@
       "after:pointer-events-none after:absolute after:inset-0 after:inline-full after:border-be-(length:--cds-header-nav-current-indicator-size) after:border-be-border-interactive after:content-['']",
   ]}
   onclick={toggleFromContainer}
-  onkeydown={keyboardFromContainer}
+  onkeydown={(event) => {
+    if (event.target === ref && (event.key === "Enter" || event.key === " "))
+      event.preventDefault();
+  }}
 >
   <a
     bind:this={ref}
-    use:nativeKeyboard
+    onkeydown={keyboard}
     role="menuitem"
     tabindex="0"
     aria-haspopup="menu"

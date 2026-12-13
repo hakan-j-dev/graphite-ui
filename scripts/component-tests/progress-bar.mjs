@@ -31,8 +31,13 @@ export default async function checkProgressBar(page) {
               const valueRect = value.getBoundingClientRect();
               const iconRect = icon?.getBoundingClientRect();
               const valueStyle = getComputedStyle(value);
+              const row = value.parentElement;
+              const rowRect = row.getBoundingClientRect();
+              const rowStyle = getComputedStyle(row);
               return {
                 status: node.dataset.status,
+                left: rowRect.left + parseFloat(rowStyle.paddingLeft),
+                right: rowRect.right - parseFloat(rowStyle.paddingRight),
                 color: valueStyle.color,
                 marginLeft: parseFloat(valueStyle.marginLeft),
                 marginRight: parseFloat(valueStyle.marginRight),
@@ -59,16 +64,16 @@ export default async function checkProgressBar(page) {
                 : layout.label.left - layout.icon.right;
             assert(Math.abs(gap - 16) < 0.5, `${context} 라벨 옆 상태 아이콘`);
           }
-          if (direction === "rtl") {
-            const previousLeft = layout.icon?.left ?? layout.label.left;
-            assert(
-              Math.abs(layout.value.right - previousLeft) < 0.5 &&
-                layout.marginRight === 0,
-              `${context} 원본의 물리적 왼쪽 자동 여백`,
-            );
-            if (kind !== "inline")
-              assert(layout.marginLeft > 0, `${context} 남은 왼쪽 공간 유지`);
-          }
+          const rtl = direction === "rtl";
+          const endGap = rtl
+            ? layout.value.left - layout.left
+            : layout.right - layout.value.right;
+          assert(Math.abs(endGap) < 0.5, `${context} 값의 실제 끝 위치`);
+          const startMargin = rtl ? layout.marginRight : layout.marginLeft;
+          const endMargin = rtl ? layout.marginLeft : layout.marginRight;
+          assert(endMargin === 0, `${context} 값은 끝에 정렬`);
+          if (kind !== "inline")
+            assert(startMargin > 0, `${context} 라벨과 값 사이 자동 여백`);
         }
       }
     }

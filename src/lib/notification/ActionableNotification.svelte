@@ -30,7 +30,7 @@
     kind = "error",
     lowContrast = false,
     hideCloseButton = false,
-    hasFocus = true,
+
     closeOnEscape = true,
     title = "",
     subtitle = "",
@@ -79,7 +79,7 @@
       close(event);
       return;
     }
-    if (event.key !== "Tab" || role !== "alertdialog") return;
+    if (event.key !== "Tab") return;
     const elements = controls(),
       first = elements.at(FIRST_CONTROL_INDEX),
       last = elements.at(-1);
@@ -93,12 +93,14 @@
     }
   }
   $effect(() => {
-    if (open && hasFocus && role === "alertdialog" && ref) {
+    if (open && ref) {
       tick().then(() => {
-        if (open && hasFocus && role === "alertdialog")
-          ref
-            ?.querySelector<HTMLButtonElement>("[data-actionable-action]")
-            ?.focus();
+        if (open && ref)
+          (
+            ref.querySelector<HTMLButtonElement>(
+              "[data-actionable-action]:enabled",
+            ) ?? controls()[0]
+          )?.focus();
       });
     }
   });

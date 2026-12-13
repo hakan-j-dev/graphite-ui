@@ -230,7 +230,8 @@
   const portaled = $derived(
     portalMenu ?? (!!modal || !!host?.closest("dialog")),
   );
-  const tallItems = $derived(isFluid && !condensed && !portaled);
+  const tallItems = $derived(isFluid && !condensed);
+  const menuSize = $derived(isFluid ? "md" : size);
   const normalizedDecorator = $derived(slug ?? decorator);
   const aiState: ListBoxAIState = $derived({
     slug: !!slug,
@@ -255,7 +256,7 @@
     direction,
   });
   const rowHeight = $derived(
-    tallItems ? FLUID_ROW_HEIGHT_PX : ROW_HEIGHT_PX[size],
+    tallItems ? FLUID_ROW_HEIGHT_PX : ROW_HEIGHT_PX[menuSize],
   );
   const windowState = $derived(
     dropdownWindow({
@@ -911,7 +912,9 @@
             isInline
               ? "inline-max min-inline-[calc(4*var(--cds-spacing-10)+var(--cds-spacing-07))] max-inline-[calc(3*var(--cds-spacing-13))]"
               : "inline-full",
-            maximums[size],
+            tallItems
+              ? "max-block-[calc(var(--cds-size-xl)*5.5)]"
+              : maximums[menuSize],
           ]}
           style={windowState.configured
             ? `max-height:${windowState.config.containerHeight}px`
@@ -971,10 +974,12 @@
               class={[
                 "group/option relative box-border select-none outline-2 -outline-offset-2 [transition:background-color_var(--dropdown-duration)_var(--dropdown-easing)] motion-reduce:transition-none",
                 wrapOptions
-                  ? minimums[size]
+                  ? tallItems
+                    ? "min-block-size-xl"
+                    : minimums[menuSize]
                   : tallItems
                     ? "block-size-xl"
-                    : dimensions[size],
+                    : dimensions[menuSize],
                 selected && "bg-layer-selected",
                 item.disabled
                   ? "cursor-not-allowed text-text-disabled outline-transparent"
@@ -996,10 +1001,13 @@
                 wrapOptions
                   ? [
                       "whitespace-normal wrap-break-word",
-                      optionPadding[size],
-                      minimums[size],
+                      optionPadding[menuSize],
+                      tallItems ? "min-block-size-xl" : minimums[menuSize],
                     ]
-                  : [dimensions[size], "overflow-hidden whitespace-nowrap"],
+                  : [
+                      tallItems ? "block-size-xl" : dimensions[menuSize],
+                      "overflow-hidden whitespace-nowrap",
+                    ],
                 index === 0 || selected || highlighted
                   ? "border-t-transparent"
                   : undefined,

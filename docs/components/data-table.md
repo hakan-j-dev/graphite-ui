@@ -1,5 +1,7 @@
 # 데이터 테이블(DataTable)
 
+[2026-12-14 웹 기준 점검](../audit-web-content.md)에 현재 판정과 변경 근거를 정리했다. 아래 고정 구현 비교는 이전 이식 기록이다.
+
 여러 열의 데이터를 비교하고 정렬·검색·선택·확장과 일괄 행동을 제공할 때 쓴다. 표는 본문의 주된 영역에 충분한 폭으로 두고 표 안의 표나 좁은 컨테이너는 피한다. 스프레드시트의 대체가 필요하거나 셀 자체보다 복잡한 상호작용이 중심이면 다른 구성을 검토한다.
 
 ## 열 필터와 행 작업
@@ -17,7 +19,7 @@
 
 공용 `DataTable`은 원본 API를 제공한다. 업무 입력·필터·선택의 추가 정책은 소비자가 조합한다. 공통 글자·색상·간격·모션과 검증 기준은 [디자인 시스템](../README.md)과 [기초 규격](../foundations.md)을 따른다.
 
-AI 표시와 설명 조합은 고정 `@carbon/react` 1.118.0의 Table 부품과 같은 버전의 전체 SCSS를 추가 기준으로 사용한다. Svelte 본체와 하위 부품의 이식, React의 프레임워크 전용 API 적응과 공식 범주 전체 집계는 [전체 이식 현황](../component-parity.md)에서 구분한다.
+AI 표시와 설명 조합은 고정 `@carbon/react` 1.118.0의 Table 부품과 같은 버전의 전체 SCSS를 과거 이식 시 비교했다. Svelte 본체와 하위 부품의 이식, React의 프레임워크 전용 API 적응과 공식 범주 전체 집계는 [전체 이식 현황](../component-parity.md)에서 구분한다.
 
 ## 공용 API와 동작
 
@@ -25,7 +27,7 @@ AI 표시와 설명 조합은 고정 `@carbon/react` 1.118.0의 Table 부품과 
 
 - `headers`는 원본 `key`, `value`, 중첩 키, `display`, 빈 머리글과 숨긴 열, 정렬·메뉴·정렬 방향·너비 설정을 제공한다. 셀과 이벤트에 전달하는 `cell`은 `key`, `value`, `display`와 `empty`·`columnMenu`·`columnAlign` 메타데이터를 유지한다.
 - `rows`는 고유한 ID를 갖는 객체 목록이다. 공용 API와 선택·확장·문맥의 ID 타입은 행의 타입을 따르며 문자열로 제한하거나 변환하지 않는다. `rowClass`, 강조 행, zebra와 정적·고정 배치를 제공한다.
-- `size`와 문맥의 `tableSize` 기본값은 원본처럼 `undefined`다. 원본 이름 `compact`·`short`·`medium`·`tall`과 공식 크기·업무 연결의 `xs`·`sm`·`md`·`lg`·`xl`을 제공한다. 생략한 경우의 표시·가상화 계산은 고정판의 `medium`에 맞춘다. 공식 온라인 기본 크기와 고정 Svelte의 기본 계산을 혼동하지 않는다.
+- [웹 크기 표](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines)에 따라 `size`와 문맥의 기본값은 `md`다. 행은 xs·sm·md·lg·xl 순으로 24·32·40·48·64px다. `compact`, `short`, `medium`, `tall`은 각각 xs·sm·md·xl에 대응한다. `medium`의 이전 48px이 필요하면 `lg`를 지정한다. 기본 도구 막대 높이는 같은 순서로 24·32·48·48·48px이다. 웹은 md에 대응하는 도구 막대 크기를 명시하지 않는다.
 - 네이티브 table·thead·tbody와 열 머리글을 사용하며 제목·설명은 접근성 이름에 연결한다. 제목과 설명이 없을 때 표 이름은 호출자가 제공한다. 읽기 전용 셀에는 별도 탭 정지를 추가하지 않는다. 머리글과 행은 같은 크기를 사용하며 여러 줄의 내용에는 큰 행을 선택한다.
 - `stickyHeader`, 최대 높이, `scrollContainerRef`, 제목·설명·푸터와 네이티브 속성·이벤트를 제공한다. 본체의 속성은 바깥 컨테이너에, `tableProps`는 실제 table에 전달한다.
 

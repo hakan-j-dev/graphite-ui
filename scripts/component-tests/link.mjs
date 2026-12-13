@@ -179,27 +179,13 @@ export default async function checkLink(page) {
       await page
         .getByRole("button", { name: "인라인 전환", exact: true })
         .click();
+      assert((await style()).color === idleColor, "인라인 기본 링크 색");
       assert((await style()).display === "inline", "인라인 흐름");
       assert((await style()).decoration === "underline", "인라인 밑줄");
       assert(
         (await link.locator(".cf-link-icon").count()) === 0,
         "인라인 아이콘 생략",
       );
-      await page
-        .getByRole("button", { name: "색상 상속 전환", exact: true })
-        .click();
-      await page.waitForFunction(() => {
-        const node = document.querySelector('[data-testid="controlled-link"]');
-        return (
-          node &&
-          getComputedStyle(node).color ===
-            getComputedStyle(node.parentElement).color
-        );
-      });
-      const muted = await style();
-      assert(muted.color === muted.parentColor, "muted 주변 글자 색 상속");
-      await link.hover();
-      assert((await style()).color === muted.parentColor, "muted hover도 상속");
       assert(
         (await page.getByTestId("external-link").getAttribute("rel")) ===
           "noopener noreferrer",
@@ -240,7 +226,7 @@ export default async function checkLink(page) {
             .trim(),
         }));
       assert(
-        custom.color === muted.parentColor && custom.token.length > 0,
+        custom.color === (await style()).parentColor && custom.token.length > 0,
         "사용자 색상 변수 연결",
       );
       assert(

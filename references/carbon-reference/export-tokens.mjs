@@ -64,7 +64,6 @@ import {
   extractProgressIndicatorTypography,
 } from "./progress-indicator-rules.mjs";
 import {
-  extractAccordionVariants,
   extractTreeTypography,
   extractLoadingRules,
   extractListBoxTypography,
@@ -755,11 +754,12 @@ export async function createSnapshot() {
       svelte: await componentSource("carbon-components-svelte/css/white.css"),
     }),
   );
-  componentStyles.variants = extractAccordionVariants(
-    await componentSource(
-      "@carbon/styles/scss/components/accordion/_accordion.scss",
-    ),
-  );
+  // 공식 Accordion 규격은 배치된 컨테이너의 너비를 사용한다.
+  // https://www.carbondesignsystem.com/building-blocks/core/components/accordion/specifications
+  componentStyles.variants = {
+    "accordion-content-medium": "@container accordion (width >= 420px)",
+    "accordion-content-wide": "@container accordion (width >= 640px)",
+  };
   Object.assign(componentStyles.variants, layoutPrimitives.variants);
   Object.assign(
     componentStyles.properties,

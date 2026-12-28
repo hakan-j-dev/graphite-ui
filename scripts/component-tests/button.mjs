@@ -327,6 +327,8 @@ export default async function checkButton(page) {
       .count()) === 0,
     "Modal 닫힘의 포털 정리",
   );
+  // 포커스 이동으로 화면이 스크롤될 때 다른 버튼의 호버 설명이 Escape를 먼저 받지 않게 한다.
+  await page.mouse.move(0, 0);
   await item("explicit-icon").focus();
   await page
     .getByRole("tooltip", { name: "기존 헤더 설명", exact: true })
@@ -335,7 +337,6 @@ export default async function checkButton(page) {
   await page
     .getByRole("tooltip", { name: "기존 헤더 설명", exact: true })
     .waitFor({ state: "hidden" });
-  await page.mouse.move(0, 0);
   await item("selected").focus();
   await page.waitForFunction(() => {
     const tooltip = document.querySelector(

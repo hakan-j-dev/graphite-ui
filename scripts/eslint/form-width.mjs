@@ -1,4 +1,4 @@
-import { relative } from "node:path";
+import { sourcePath } from "../source-path.mjs";
 import { checkFormWidthSources } from "../check-form-width.mjs";
 
 export default {
@@ -14,7 +14,7 @@ export default {
     const root = context.cwd;
     return {
       "Program:exit"() {
-        const file = relative(root, context.filename);
+        const file = sourcePath(root, context.filename);
         const sources = new Map([[file, context.sourceCode.text]]);
         for (const error of checkFormWidthSources(sources)) {
           context.report({

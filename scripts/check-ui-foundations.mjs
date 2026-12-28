@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { resolve, relative } from "node:path";
+import { resolve } from "node:path";
+import { sourcePath } from "./source-path.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import postcss from "postcss";
 import { parse as parseSvelte } from "svelte/compiler";
@@ -705,7 +706,7 @@ export function readApplicationSources(base = root) {
         /\.(?:css|svelte|html|ts|js)$/.test(file) &&
         !file.endsWith(".d.ts")
       )
-        files.set(relative(base, file), readFileSync(file, "utf8"));
+        files.set(sourcePath(base, file), readFileSync(file, "utf8"));
     }
   }
   visit(resolve(base, "src"));

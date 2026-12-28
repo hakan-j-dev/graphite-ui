@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
-import { resolve, relative } from "node:path";
+import { resolve } from "node:path";
+import { sourcePath } from "./source-path.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import postcss from "postcss";
 
@@ -96,7 +97,7 @@ export function checkTypography(base = fileURLToPath(root)) {
   const visit = (directory) => {
     for (const entry of readdirSync(directory, { withFileTypes: true })) {
       const path = resolve(directory, entry.name);
-      const name = relative(base, path);
+      const name = sourcePath(base, path);
       if (entry.isDirectory()) visit(path);
       else if (entry.name.endsWith(".css"))
         found.push(...checkCss(readFileSync(path, "utf8"), name));

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ESLint } from "eslint";
+import { sourcePath } from "../source-path.mjs";
 import { checkLayoutSpacingSources } from "../check-layout-spacing.mjs";
 
 const formStyles = "src/lib/styles/form-spacing.css";
@@ -292,4 +293,27 @@ test("실제 ESLint 설정이 Svelte 소스의 줄과 규칙 이름을 보고한
       .length,
     0,
   );
+});
+
+test("Windows와 POSIX에서 폼 기준 파일을 인식하고 실제 위반은 유지한다", () => {
+  for (const separator of ["\\", "/"]) {
+    const key = (file) =>
+      sourcePath(process.cwd(), file.replaceAll("/", separator));
+    const file = key("src/routes/Example.svelte");
+    const sources = new Map([
+      [key(formStyles), formCss],
+      [
+        file,
+        `${fields}<form data-form-spacing="compact"><Field /><Field /></form>`,
+      ],
+    ]);
+    assert.equal(file, "src/routes/Example.svelte");
+    assert.equal(key(formStyles), formStyles);
+    assert.deepEqual(checkLayoutSpacingSources(sources), []);
+    sources.set(file, `${fields}<section><Field /><Field /></section>`);
+    assert.deepEqual(
+      checkLayoutSpacingSources(sources).map((error) => error.rule),
+      ["form-context"],
+    );
+  }
 });

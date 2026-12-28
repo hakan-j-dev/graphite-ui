@@ -1,4 +1,4 @@
-import { relative } from "node:path";
+import { sourcePath } from "../source-path.mjs";
 import { readApplicationSources } from "../check-ui-foundations.mjs";
 import { checkLayoutSpacingSources } from "../check-layout-spacing.mjs";
 
@@ -16,7 +16,7 @@ export default {
     const root = context.cwd;
     return {
       "Program:exit"() {
-        const file = relative(root, context.filename);
+        const file = sourcePath(root, context.filename);
         const sources = new Map(
           [...readApplicationSources(root)].filter(([path]) =>
             path.endsWith(".css"),
